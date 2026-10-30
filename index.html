@@ -754,6 +754,16 @@ body.has-mx .bulkbar{bottom:max(130px, calc(env(safe-area-inset-bottom, 0px) + 1
 .toclist button{border:0; background:none; text-align:left; padding:8px 10px; border-radius:8px; font-size:14px; color:var(--ink)}
 .toclist button:hover{background:var(--sunk)}
 
+.playico{position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); width:46px; height:46px; border-radius:50%; background:rgba(12,13,18,.62); color:#fff; display:flex; align-items:center; justify-content:center; pointer-events:none; backdrop-filter:blur(2px)}
+.playico svg{width:22px; height:22px; margin-left:3px}
+.collage video, .wall video, .cmp-img video{width:100%; height:100%; object-fit:cover; display:block; background:#111}
+.wall button, .cmp-img, .vthumb{position:relative}
+.collage.n1 video{max-height:520px; height:auto; aspect-ratio:16/9}
+.vthumb{width:84px; height:84px; border-radius:8px; overflow:hidden; flex:none; background:#111; display:block}
+.vthumb video{width:100%; height:100%; object-fit:cover}
+.vthumb .playico{width:30px; height:30px} .vthumb .playico svg{width:14px; height:14px}
+.lb-vid{max-width:100%; max-height:100%; min-width:0; background:#000; border-radius:8px}
+
 /* customize groups */
 .czg{border-top:1px solid var(--line); padding-top:12px}
 .czg summary{font-weight:700; font-size:14px; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center}
@@ -1114,6 +1124,8 @@ function errText(e){
   if (c === 'quota_exceeded' || c === 'quota_or_state') return '저장 공간이 가득 찼어요. 쓰지 않는 기록이나 사진을 지운 뒤 다시 시도해 주세요.';
   if (c === 'invalid_argument' || c === 'not_granted') return '이 페이지를 수정할 권한이 없어요. 보기만 할 수 있어요.';
   if (c === 'too_large') return '파일이 너무 커요. 20MB 이하로 줄여서 올려 주세요.';
+  if (c === 'too_large_video') return B.remote ? '동영상이 너무 커요. claude.ai 화면에서는 20MB까지 올릴 수 있어요.' : '동영상이 너무 커요. GitHub에 저장할 수 있게 70MB 이하로 줄여서 올려 주세요.';
+  if (c === 'unsupported_video') return 'claude.ai 화면에서는 MP4와 WebM 동영상만 올릴 수 있어요.';
   if (c === 'unsupported_type') return '지원하지 않는 파일 형식이에요. JPG, PNG, GIF, WEBP, PDF를 올려 주세요.';
   if (c === 'rate_limited' || c === 'resource_exhausted') return '요청이 너무 많아요. 잠시 후 다시 시도해 주세요.';
   if (c === 'no_assets') return '이 화면에서는 파일을 올릴 수 없어요. 편집 권한이 있는 계정으로 열어 주세요.';
@@ -1217,6 +1229,12 @@ async function normalizeFile(file, {localSmall=false}={}){
     return new File([file], file.name, {type: mime});
   }
   if (file.type === 'application/pdf'){ if (file.size > 20*1024*1024) throw {code:'too_large'}; return file; }
+  if (isVideoFile(file)){
+    const ve = extOf(file.name); const mime = (file.type || '').startsWith('video/') ? file.type : ({mp4:'video/mp4', m4v:'video/mp4', webm:'video/webm', mov:'video/quicktime', ogv:'video/ogg'}[ve] || 'video/mp4');
+    if (B.remote){ if (!['video/mp4', 'video/webm'].includes(mime)) throw {code:'unsupported_video'}; if (file.size > 20*1024*1024) throw {code:'too_large_video'}; }
+    else if (file.size > 70*1024*1024) throw {code:'too_large_video'};
+    return new File([file], file.name, {type: mime});
+  }
   const dm = /\.(epub|html?|xhtml|docx|txt|md|markdown)$/i.exec(file.name || '');
   if (dm){
     const ext = dm[1].toLowerCase(); const mime = DOC_MIME[ext] || 'application/octet-stream';
@@ -1471,7 +1489,6 @@ function pairCard(id, p){
     <div class="cover ${cover ? 'img' : ''}">${p.since ? `<span class="dd">${dday(p.since)}</span>` : ''}${p.pinned ? `<span class="pinmark" title="고정됨">${I.pin}</span>` : ''}</div>
     <div class="body">
       <h3 style="font-family:${(FONTS[(p.theme||{}).font]||FONTS.plex).css}">${esc(pairTitle(p))}</h3>
-      <div class="names">${(p.chars||[]).map(c => `<span style="display:inline-flex;align-items:center;gap:5px"><span class="dot" style="--dc:${safeColor(c.color)}"></span>${esc(c.name || '이름 없음')}</span>`).join('<span>×</span>')}</div>
       <div class="counts">${TYPE_ORDER.map(t => `<span>${TYPES[t]} ${cnt[t]||0}</span>`).join('')}</div>
     </div></button></div>`;
 }
@@ -1590,7 +1607,7 @@ function tlCover(its){
     const d = it.data || {};
     const imgs = it.type === 'photo' ? d.images : it.type === 'tweet' ? (d.tweets || []).flatMap(t => [...(t.images || []), ...(t.replyImages || []), ...((t.quote && t.quote.images) || [])]) : [];
     if (isHidden(it)) continue;
-    const x = (imgs || []).find(i => imgSrc(i.ref)); if (x) return imgSrc(x.ref);
+    const x = (imgs || []).find(i => imgSrc(i.ref) && !i.video); if (x) return imgSrc(x.ref);
   }
   return '';
 }
@@ -1627,7 +1644,7 @@ function tlFolderHTML(list, p, tabs){
 function folderSection(p, items){
   const folders = p.folders || [];
   const inF = (id) => items.filter(it => id === '_none' ? (!it.folder || !folders.some(f => f.id === it.folder)) : it.folder === id);
-  const coverOf = (its) => { for (const it of [...its].sort((a, b) => itemDate(b).localeCompare(itemDate(a)))){ const x = (it.data?.images || []).find(i => imgSrc(i.ref)); if (x) return imgSrc(x.ref); } return ''; };
+  const coverOf = (its) => { for (const it of [...its].sort((a, b) => itemDate(b).localeCompare(itemDate(a)))){ const x = (it.data?.images || []).find(i => imgSrc(i.ref) && !i.video); if (x) return imgSrc(x.ref); } return ''; };
   const nImgs = (its) => its.reduce((n, it) => n + (it.data?.images || []).length, 0);
   if (S.photoFolder){
     const f = folders.find(x => x.id === S.photoFolder);
@@ -1647,9 +1664,9 @@ function fcard(id, name, nImg, nItem, cover){
   return `<button class="fcard" data-act="folder" data-folder="${esc(id)}"><span class="fcover">${cover ? `<img src="${esc(cover)}" alt="" loading="lazy">` : I.folder}</span><span class="fname">${esc(name)}</span><span class="fmeta mono">사진 ${nImg} · 묶음 ${nItem}</span></button>`;
 }
 function wallHTML(list){
-  const imgs = []; list.forEach(it => (it.data?.images || []).forEach(x => { if (imgSrc(x.ref)) imgs.push({ref:x.ref, caption: x.caption || it.data.desc || '', title: it.title}); }));
+  const imgs = []; list.forEach(it => (it.data?.images || []).forEach(x => { if (imgSrc(x.ref)) imgs.push({ref:x.ref, video: !!x.video, caption: x.caption || it.data.desc || '', title: it.title}); }));
   LB_SETS.wall = imgs;
-  return `<div class="wall">${imgs.map((x, i) => `<button data-act="lb" data-set="wall" data-i="${i}" aria-label="사진 크게 보기"><img src="${esc(imgSrc(x.ref))}" alt="${esc(x.caption)}" loading="lazy"></button>`).join('')}</div>`;
+  return `<div class="wall">${imgs.map((x, i) => `<button data-act="lb" data-set="wall" data-i="${i}" aria-label="${x.video ? '동영상 재생' : '사진 크게 보기'}">${thumbTag(imgSrc(x.ref), x.video, x.caption)}</button>`).join('')}</div>`;
 }
 function emptyFeed(total){
   const filtered = total > 0;
@@ -1678,11 +1695,19 @@ function colorFor(t, p){
   const h = (t.handle || '').replace(/^@/, ''); const ch = (p.chars||[]).find(c => (h && c.handle && c.handle.replace(/^@/, '') === h) || (t.name && c.name === t.name));
   return ch ? ch.color : '#8A90A2';
 }
+const VIDEO_EXT = /\.(mp4|m4v|webm|mov|ogv)$/i;
+const isVideoFile = (f) => !!f && ((f.type || '').startsWith('video/') || VIDEO_EXT.test(f.name || ''));
+const isMediaFile = (f) => (f.type || '').startsWith('image/') || /\.(jpe?g|png|gif|webp|heic|heif)$/i.test(f.name || '') || isVideoFile(f);
+const isVid = (x) => !!(x && (x.video || isVideoFile(x.file)));
+function thumbTag(src, video, alt=''){
+  return video ? `<video src="${esc(src)}#t=0.1" muted playsinline preload="metadata" aria-label="${esc(alt || '동영상')}"></video><span class="playico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>`
+    : `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">`;
+}
 function collageHTML(images, key, max=4){
   const imgs = (images||[]).filter(x => imgSrc(x.ref)); if (!imgs.length) return '';
   LB_SETS[key] = imgs;
   const shown = imgs.slice(0, max); const n = shown.length;
-  return `<div class="collage n${n}">${shown.map((x, i) => `<button data-act="lb" data-set="${esc(key)}" data-i="${i}" aria-label="사진 크게 보기"><img src="${esc(imgSrc(x.ref))}" alt="${esc(x.caption || '')}" loading="lazy">${i === max - 1 && imgs.length > max ? `<span class="more">+${imgs.length - max}</span>` : ''}</button>`).join('')}</div>`;
+  return `<div class="collage n${n}">${shown.map((x, i) => `<button data-act="lb" data-set="${esc(key)}" data-i="${i}" aria-label="${x.video ? '동영상 재생' : '사진 크게 보기'}">${thumbTag(imgSrc(x.ref), x.video, x.caption || '')}${i === max - 1 && imgs.length > max ? `<span class="more">+${imgs.length - max}</span>` : ''}</button>`).join('')}</div>`;
 }
 function footHTML(it){
   return `<div class="card-foot">
@@ -1899,12 +1924,12 @@ function photoForm(pairId, id){
       <div class="field"><label for="f-title">제목 (선택)</label><input type="text" id="f-title" placeholder="예: 생일 합작" value="${esc(old?.title || '')}"></div>
     </div>
     <div class="field"><span class="flabel">사진</span>
-      <div class="drop" id="f-drop">사진을 여기에 끌어다 놓거나
+      <div class="drop" id="f-drop">사진이나 동영상을 여기에 끌어다 놓거나
         <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px">
-          <label class="btn small" for="f-files">${I.plus}사진 고르기</label>
+          <label class="btn small" for="f-files">${I.plus}사진·동영상 고르기</label>
           ${old ? '' : `<label class="btn small" for="f-dir">${I.folder}폴더째 올리기</label>`}
         </div>
-        <input type="file" id="f-files" accept="image/*" multiple class="sr">
+        <input type="file" id="f-files" accept="image/*,video/*" multiple class="sr">
         ${old ? '' : '<input type="file" id="f-dir" class="sr" webkitdirectory multiple>'}
       </div>
       <div id="f-groups"></div>
@@ -1924,9 +1949,9 @@ function photoForm(pairId, id){
           ${g.map(n => `<div class="grouprow">${I.folder}<span class="gname">${esc(n)}</span><span class="mono hint">${st.images.filter(x => x.group === n).length}장</span></div>`).join('')}</div>` : '';
       };
       const draw = () => {
-        list.innerHTML = st.images.map((x, i) => `<div class="imgrow"><img src="${esc(x.preview || imgSrc(x.ref))}" alt="">
+        list.innerHTML = st.images.map((x, i) => `<div class="imgrow">${isVid(x) ? `<span class="vthumb">${thumbTag(x.preview || imgSrc(x.ref), true)}</span>` : `<img src="${esc(x.preview || imgSrc(x.ref))}" alt="">`}
           <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">${x.group && groups().length > 1 ? `<span class="hint">${I.folder} ${esc(x.group)}</span>` : ''}
-          <textarea id="f-cap-${i}" placeholder="이 사진 설명 (선택)" style="width:100%">${esc(x.caption || '')}</textarea></div>
+          <textarea id="f-cap-${i}" placeholder="${isVid(x) ? '이 동영상 설명 (선택)' : '이 사진 설명 (선택)'}" style="width:100%">${esc(x.caption || '')}</textarea></div>
           <div class="ops"><button class="mini" data-op="up" data-i="${i}" title="위로">${I.arrowUp}</button><button class="mini" data-op="down" data-i="${i}" title="아래로">${I.arrowDown}</button><button class="mini" data-op="rm" data-i="${i}" title="빼기">${I.x}</button></div></div>`).join('');
         drawGroups();
       };
@@ -1937,15 +1962,15 @@ function photoForm(pairId, id){
         if (b.dataset.op === 'down' && i < st.images.length - 1) [st.images[i+1], st.images[i]] = [st.images[i], st.images[i+1]];
         draw();
       });
-      const isImg = (f) => f.type.startsWith('image/') || /\.(jpe?g|png|gif|webp|heic|heif)$/i.test(f.name);
+      const isImg = isMediaFile;
       const addFiles = (files, fromDir) => {
         sync();
         const imgs = files.filter(isImg).sort((a, b) => (a.webkitRelativePath || a.name).localeCompare(b.webkitRelativePath || b.name, 'ko', {numeric:true}));
-        if (!imgs.length){ toast('사진 파일을 찾지 못했어요.'); return; }
+        if (!imgs.length){ toast('사진이나 동영상 파일을 찾지 못했어요.'); return; }
         imgs.forEach(f => {
           let group = '';
           if (fromDir && f.webkitRelativePath){ const seg = f.webkitRelativePath.split('/'); group = seg.length >= 3 ? seg[1] : seg[0]; }
-          st.images.push({file:f, preview:URL.createObjectURL(f), caption:'', group});
+          st.images.push({file:f, preview:URL.createObjectURL(f), caption:'', group, video: isVideoFile(f)});
         });
         if (fromDir && !sel.value){
           const g = groups(); const rootName = (imgs[0].webkitRelativePath || '').split('/')[0];
@@ -1959,7 +1984,7 @@ function photoForm(pairId, id){
       $('[data-m=cancel]', root).onclick = () => closeModal();
       $('#f-save', root).onclick = async (ev) => {
         sync(); const btn = ev.currentTarget;
-        if (!st.images.length && !$('#f-desc', root).value.trim()){ toast('사진을 한 장 이상 넣어 주세요.'); return; }
+        if (!st.images.length && !$('#f-desc', root).value.trim()){ toast('사진이나 동영상을 하나 이상 넣어 주세요.'); return; }
         if (sel.value === '_new' && !nf.value.trim()){ toast('새 폴더 이름을 적어 주세요.'); return; }
         try {
           const counter = {n:0, total:countPending(st.images)};
@@ -1969,16 +1994,16 @@ function photoForm(pairId, id){
           if (split && split.checked){
             for (const g of groups()){
               const fid = await ensureFolder(pairId, g);
-              const it = {...baseItem(pairId, 'photo', null), ...common, title: title || g, folder: fid, data:{desc, images: st.images.filter(x => x.group === g).map(x => ({ref:x.ref, caption:(x.caption || '').trim()}))}};
+              const it = {...baseItem(pairId, 'photo', null), ...common, title: title || g, folder: fid, data:{desc, images: st.images.filter(x => x.group === g).map(x => ({ref:x.ref, caption:(x.caption || '').trim(), ...(x.video ? {video:true} : {})}))}};
               await put('items', uid(), it);
             }
             const loose = st.images.filter(x => !x.group);
-            if (loose.length) await put('items', uid(), {...baseItem(pairId, 'photo', null), ...common, title, folder:'', data:{desc, images: loose.map(x => ({ref:x.ref, caption:(x.caption || '').trim()}))}});
+            if (loose.length) await put('items', uid(), {...baseItem(pairId, 'photo', null), ...common, title, folder:'', data:{desc, images: loose.map(x => ({ref:x.ref, caption:(x.caption || '').trim(), ...(x.video ? {video:true} : {})}))}});
             closeModal(); toast(`폴더 ${groups().length}개로 나눠 저장했어요.`); return;
           }
           const folder = sel.value === '_new' ? await ensureFolder(pairId, nf.value) : sel.value;
           const it = {...baseItem(pairId, 'photo', old), ...common, title, folder,
-            data:{desc, images: st.images.map(x => ({ref:x.ref, caption:(x.caption || '').trim()}))}};
+            data:{desc, images: st.images.map(x => ({ref:x.ref, caption:(x.caption || '').trim(), ...(x.video ? {video:true} : {})}))}};
           const removed = old ? [...collectRefs(old.data)].filter(r => !collectRefs(it.data).has(r)) : [];
           await put('items', id || uid(), it); dropAssets(removed); closeModal(); toast('사진을 저장했어요.');
         } catch(e){ setBusy(btn); toast(errText(e)); }
@@ -1998,12 +2023,12 @@ function twWeight(s){
 }
 function cmpThumbs(t, i, k){
   const arr = t[TW_IMG_KEY[k]] || []; if (!arr.length) return '';
-  return `<div class="cmp-media n${Math.min(arr.length, 4)}">${arr.map((x, j) => `<span class="cmp-img"><img src="${esc(x.preview || imgSrc(x.ref))}" alt=""><button type="button" data-op="rmimg" data-i="${i}" data-k="${k}" data-j="${j}" aria-label="사진 빼기">${I.x}</button></span>`).join('')}</div>`;
+  return `<div class="cmp-media n${Math.min(arr.length, 4)}">${arr.map((x, j) => `<span class="cmp-img">${isVid(x) ? thumbTag(x.preview || imgSrc(x.ref), true) : `<img src="${esc(x.preview || imgSrc(x.ref))}" alt="">`}<button type="button" data-op="rmimg" data-i="${i}" data-k="${k}" data-j="${j}" aria-label="사진 빼기">${I.x}</button></span>`).join('')}</div>`;
 }
 function cmpImgBtn(t, i, k, label){
   const arr = t[TW_IMG_KEY[k]] || [];
   if (arr.length >= 4) return '';
-  return `<label class="cmp-tool" for="f-img-${k}-${i}" title="${label}">${I.image}<span>${label}</span></label><input type="file" id="f-img-${k}-${i}" class="sr" accept="image/*" multiple data-img="${k}" data-i="${i}">`;
+  return `<label class="cmp-tool" for="f-img-${k}-${i}" title="${label}">${I.image}<span>${label}</span></label><input type="file" id="f-img-${k}-${i}" class="sr" accept="image/*,video/*" multiple data-img="${k}" data-i="${i}">`;
 }
 function tweetForm(pairId, id){
   const old = id ? S.items[id] : null;
@@ -2072,9 +2097,9 @@ function tweetForm(pairId, id){
       };
       const addImgs = (i, k, files) => {
         const t = st.tweets[i]; const key = TW_IMG_KEY[k];
-        const imgs = files.filter(f => f.type.startsWith('image/') || /\.(heic|heif)$/i.test(f.name));
+        const imgs = files.filter(isMediaFile);
         if (!imgs.length) return false;
-        const room = 4 - t[key].length; imgs.slice(0, room).forEach(f => t[key].push({file:f, preview:URL.createObjectURL(f)}));
+        const room = 4 - t[key].length; imgs.slice(0, room).forEach(f => t[key].push({file:f, preview:URL.createObjectURL(f), video: isVideoFile(f)}));
         if (imgs.length > room) toast('사진은 4장까지만 넣었어요.');
         return true;
       };
@@ -2128,7 +2153,7 @@ function tweetForm(pairId, id){
           setBusy(btn, '저장 중…');
           const pend = []; keep.forEach(t => { [t.images, t.showR ? t.rImages : [], t.showQ ? t.qImages : []].forEach(a => a.forEach(x => { if (x.file) pend.push(x); })); });
           await uploadPending(pend, btn, {n:0, total:pend.length});
-          const refs = (a) => a.filter(x => x.ref).map(x => ({ref:x.ref}));
+          const refs = (a) => a.filter(x => x.ref).map(x => ({ref:x.ref, ...(x.video ? {video:true} : {})}));
           const tweets = keep.map(t => {
             const out = {text: t.text.trim()};
             if (t.showR && (t.reply.trim() || t.rImages.length)){ out.reply = t.reply.trim(); if (t.rImages.length) out.replyImages = refs(t.rImages); }
@@ -3578,9 +3603,9 @@ function openLB(setKey, i, meta){
   const st = {i};
   const draw = () => {
     const x = set[st.i];
-    $('#lb-root').innerHTML = `<div class="lb" role="dialog" aria-modal="true" aria-label="사진 보기">
+    $('#lb-root').innerHTML = `<div class="lb" role="dialog" aria-modal="true" aria-label="사진·동영상 보기">
       <div class="lb-top"><span>${st.i + 1} / ${set.length}</span><button id="lb-x" aria-label="닫기">${I.x}</button></div>
-      <div class="lb-stage">${set.length > 1 ? `<button class="lb-nav" id="lb-p" aria-label="이전">${I.left}</button>` : ''}<img src="${esc(imgSrc(x.ref))}" alt="${esc(x.caption || '')}">${set.length > 1 ? `<button class="lb-nav" id="lb-n" aria-label="다음">${I.right}</button>` : ''}</div>
+      <div class="lb-stage">${set.length > 1 ? `<button class="lb-nav" id="lb-p" aria-label="이전">${I.left}</button>` : ''}${x.video ? `<video class="lb-vid" src="${esc(imgSrc(x.ref))}" controls autoplay playsinline></video>` : `<img src="${esc(imgSrc(x.ref))}" alt="${esc(x.caption || '')}">`}${set.length > 1 ? `<button class="lb-nav" id="lb-n" aria-label="다음">${I.right}</button>` : ''}</div>
       ${x.caption || (meta && (meta.title || meta.desc)) || x.title ? `<div class="lb-cap">${(meta && meta.title) || x.title ? `<div class="t">${esc((meta && meta.title) || x.title)}</div>` : ''}${x.caption ? esc(x.caption) : (meta && meta.desc ? esc(meta.desc) : '')}</div>` : ''}
     </div>`;
     $('#lb-x').onclick = closeLB;
@@ -3627,7 +3652,7 @@ async function settings(){
       }).catch(() => { stEl.innerHTML = '<span class="hint">사용량을 불러오지 못했어요.</span>'; });
     }});
 }
-const EXT = {'image/png':'png','image/jpeg':'jpg','image/gif':'gif','image/webp':'webp','application/pdf':'pdf','image/svg+xml':'svg','audio/mpeg':'mp3','audio/mp4':'m4a','audio/aac':'aac','audio/ogg':'ogg','audio/opus':'opus','audio/wav':'wav','audio/flac':'flac','audio/webm':'weba','font/woff2':'woff2','font/woff':'woff','font/ttf':'ttf','font/otf':'otf','application/epub+zip':'epub','text/html':'html','application/vnd.openxmlformats-officedocument.wordprocessingml.document':'docx','text/plain':'txt','text/markdown':'md'};
+const EXT = {'image/png':'png','image/jpeg':'jpg','image/gif':'gif','image/webp':'webp','application/pdf':'pdf','image/svg+xml':'svg','audio/mpeg':'mp3','audio/mp4':'m4a','audio/aac':'aac','audio/ogg':'ogg','audio/opus':'opus','audio/wav':'wav','audio/flac':'flac','audio/webm':'weba','font/woff2':'woff2','font/woff':'woff','font/ttf':'ttf','font/otf':'otf','video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov','video/ogg':'ogv','application/epub+zip':'epub','text/html':'html','application/vnd.openxmlformats-officedocument.wordprocessingml.document':'docx','text/plain':'txt','text/markdown':'md'};
 async function exportZip(btn, status){
   setBusy(btn, '준비 중…');
   try {
@@ -3716,7 +3741,7 @@ function blobToB64(blob){ return new Promise((res, rej) => { const r = new FileR
 function b64ToBytes(s){ const bin = atob(String(s || '').replace(/\s/g, '')); const out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
 const EXT_TYPE = {png:'image/png', jpg:'image/jpeg', gif:'image/gif', webp:'image/webp', pdf:'application/pdf', svg:'image/svg+xml', woff2:'font/woff2', woff:'font/woff', ttf:'font/ttf', otf:'font/otf',
   mp3:'audio/mpeg', m4a:'audio/mp4', aac:'audio/aac', ogg:'audio/ogg', opus:'audio/opus', wav:'audio/wav', flac:'audio/flac', weba:'audio/webm',
-  epub:'application/epub+zip', html:'text/html', docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document', txt:'text/plain', md:'text/markdown'};
+  mp4:'video/mp4', webm:'video/webm', mov:'video/quicktime', ogv:'video/ogg', epub:'application/epub+zip', html:'text/html', docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document', txt:'text/plain', md:'text/markdown'};
 const TYPE_EXT = Object.fromEntries(Object.entries(EXT_TYPE).map(([k, v]) => [v, k]));
 function ghSetStatus(s){ GH.status = s; renderTop(); }
 function ghMark(){
@@ -4290,7 +4315,7 @@ function auView(pid, p, all, th, tabs){
     const none = vis.filter(it => auMatch(it, '_none', p));
     const card = (id, name, color, desc, its) => {
       const cnt = {}; its.forEach(it => cnt[it.type] = (cnt[it.type] || 0) + 1);
-      const img = (() => { for (const it of its) { const x = (it.data?.images || []).find(i => imgSrc(i.ref)); if (x) return imgSrc(x.ref); } return ''; })();
+      const img = (() => { for (const it of its) { const x = (it.data?.images || []).find(i => imgSrc(i.ref) && !i.video); if (x) return imgSrc(x.ref); } return ''; })();
       return `<button class="aucard" data-act="au-sel" data-au="${esc(id)}" style="--ac:${safeColor(color, '#8A90A2')}">
         <span class="au-top" ${img ? `style="background-image:url('${img}')"` : ''}></span>
         <span class="au-body"><b>${esc(name)}</b>${desc ? `<span class="au-desc">${esc(desc.slice(0, 120))}</span>` : ''}
