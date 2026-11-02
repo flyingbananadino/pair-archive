@@ -6,6 +6,7 @@
 <meta name="description" content="Pair Archive · 자컾·페어 기록을 페어별로 모아 두는 백업 사이트">
 <style>body{margin:0} img{max-width:100%} [hidden]{display:none!important}</style>
 <title>Pair Archive</title>
+<script>try{if(localStorage.getItem('jk-calc')==='1'){document.title='\uacc4\uc0b0\uae30';document.write('<style id="calc-boot">html,body{background:#15171C!important}#app{visibility:hidden}</style>')}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;700&family=Gaegu:wght@400;700&family=Jua&display=swap">
@@ -764,6 +765,123 @@ body.has-mx .bulkbar{bottom:max(130px, calc(env(safe-area-inset-bottom, 0px) + 1
 .vthumb .playico{width:30px; height:30px} .vthumb .playico svg{width:14px; height:14px}
 .lb-vid{max-width:100%; max-height:100%; min-width:0; background:#000; border-radius:8px}
 
+/* DM: card */
+.dmc-head{display:flex; gap:10px; align-items:center}
+.dmc-avs{display:flex; flex:none}
+.dmc-avs .av{width:34px; height:34px; font-size:14px; border:2px solid var(--card-bg, var(--surface))}
+.dmc-avs .av + .av{margin-left:-10px}
+.dmc-prev{display:flex; flex-direction:column; gap:4px; padding:10px; border-radius:12px; background:color-mix(in srgb, var(--sunk) 55%, var(--card-bg, var(--surface))); cursor:pointer}
+.dmc-prev:hover{background:var(--sunk)}
+.dmp{align-self:flex-start; max-width:82%; display:flex; flex-direction:column; gap:3px; padding:6px 10px; border-radius:14px 14px 14px 4px; background:color-mix(in srgb, var(--mc) 16%, var(--surface)); font-size:13px; line-height:1.45; min-width:0}
+.dmp.me{align-self:flex-end; border-radius:14px 14px 4px 14px; background:var(--mc); color:#fff; color:var(--mon, #fff)}
+.dmp-t{white-space:pre-wrap; word-break:break-word; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
+.dmp-th{position:relative; display:block; width:120px; height:80px; border-radius:8px; overflow:hidden; background:#111}
+.dmp-th img, .dmp-th video{width:100%; height:100%; object-fit:cover; display:block}
+.dmp-th .playico{width:28px; height:28px} .dmp-th .playico svg{width:13px; height:13px}
+.dmp-sh{display:inline-flex; gap:4px; align-items:center; font-size:12px; opacity:.85}
+.dmp-sh .ico{width:13px; height:13px}
+.dmp-more{align-self:center; font-size:12px; color:var(--muted); padding-top:2px}
+
+/* DM: viewer */
+.dmv{position:fixed; inset:0; z-index:56; display:flex; flex-direction:column; background:var(--bg); color:var(--ink); padding:env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); font-family:var(--f-body)}
+.dmv-top{display:flex; align-items:center; gap:8px; padding:10px 14px; background:var(--surface); border-bottom:1px solid var(--line); flex-wrap:wrap}
+.dmv-ttl{display:flex; flex-direction:column; min-width:0; flex:1 1 140px; line-height:1.3}
+.dmv-ttl b{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.dmv-q{height:38px; flex:1 1 200px; max-width:340px; border-radius:10px}
+.dmv-date{width:auto; min-height:38px; padding:6px 10px; flex:0 0 auto}
+.dmv-scroll{flex:1; min-height:0; overflow-y:auto; background:color-mix(in srgb, var(--acc) 5%, var(--bg))}
+.dmv-list{max-width:760px; margin:0 auto; padding:14px 14px 90px; display:flex; flex-direction:column}
+.dm-day{content-visibility:auto; contain-intrinsic-size:auto 600px; display:flex; flex-direction:column}
+.dm-sep{display:flex; justify-content:center; margin:18px 0 10px; position:sticky; top:6px; z-index:1}
+.dm-sep span{font-size:12px; padding:3px 12px; border-radius:99px; background:var(--surface); color:var(--muted); border:1px solid var(--line); box-shadow:0 2px 8px -4px rgba(0,0,0,.2)}
+.dm-sep.sm{position:static; margin:12px 0 6px}
+.dm-sys{align-self:center; font-size:12px; color:var(--muted); margin:8px 0; text-align:center}
+.dm-row{display:flex; gap:8px; align-items:flex-end; margin-top:2px; scroll-margin:80px}
+.dm-row.g1{margin-top:10px}
+.dm-row.me{justify-content:flex-end}
+.dm-av{width:32px; flex:none; align-self:flex-start}
+.dm-av .av{width:32px; height:32px; font-size:13px}
+.dm-col{display:flex; flex-direction:column; gap:4px; max-width:min(78%, 520px); min-width:0}
+.dm-row.me .dm-col{align-items:flex-end}
+.dm-name{font-size:12px; color:var(--muted); padding-left:4px}
+.dm-b{white-space:pre-wrap; word-break:break-word; overflow-wrap:anywhere; padding:9px 14px; border-radius:20px; font-size:15px; line-height:1.5; background:color-mix(in srgb, var(--mc) 15%, var(--surface)); color:var(--ink)}
+.dm-row.me .dm-b{background:var(--mc); color:var(--mon)}
+.dm-row.them.g1 .dm-b{border-top-left-radius:20px}
+.dm-row.them:not(.gl) .dm-b{border-bottom-left-radius:6px}
+.dm-row.them:not(.g1) .dm-b{border-top-left-radius:6px}
+.dm-row.me:not(.gl) .dm-b{border-bottom-right-radius:6px}
+.dm-row.me:not(.g1) .dm-b{border-top-right-radius:6px}
+.dm-b a, .dm-b .mention, .dm-b .hashtag{color:inherit; text-decoration:underline; text-underline-offset:2px}
+.dm-media{display:grid; gap:2px; border-radius:16px; overflow:hidden; width:min(340px, 100%); background:var(--line)}
+.dm-media.n1{grid-template-columns:1fr}
+.dm-media.n2, .dm-media.n3, .dm-media.n4{grid-template-columns:1fr 1fr}
+.dm-media.n3 > :first-child{grid-row:span 2}
+.dm-media button{border:0; padding:0; position:relative; display:block; aspect-ratio:1; max-width:100%; overflow:hidden; background:#111}
+.dm-media.n1 button{aspect-ratio:auto; max-height:420px}
+.dm-media.n3 > button:first-child{aspect-ratio:auto}
+.dm-media img, .dm-media video{width:100%; height:100%; object-fit:cover; display:block}
+.dm-media.n1 img{height:auto; max-height:420px}
+.dm-media.n1 video{aspect-ratio:16/10}
+.dm-media .more{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:var(--scrim); color:#fff; font-family:var(--f-mono); font-size:18px}
+.dm-share{width:min(340px, 100%); border:1px solid var(--line); border-radius:16px; background:var(--surface); padding:10px 12px; display:flex; flex-direction:column; gap:6px; text-align:left}
+.dm-sh-h{display:flex; align-items:center; gap:6px; font-size:13px; min-width:0}
+.dm-sh-h .ico{width:15px; height:15px; color:color-mix(in srgb, var(--acc) 70%, var(--ink)); flex:none}
+.dm-sh-h b{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.dm-sh-t{white-space:pre-wrap; word-break:break-word; font-size:14px; line-height:1.55}
+.dm-share .dm-media{width:100%; border-radius:10px}
+.dm-sh-a{font-size:12.5px; color:color-mix(in srgb, var(--acc) 70%, var(--ink)); text-decoration:none; align-self:flex-start}
+.dm-rp{display:flex; flex-direction:column; gap:1px; text-align:left; border:0; padding:6px 12px; border-radius:14px; background:color-mix(in srgb, var(--sunk) 80%, transparent); color:var(--muted); font-size:12.5px; max-width:100%; min-width:0; border-left:3px solid color-mix(in srgb, var(--mc) 55%, var(--line)); cursor:pointer}
+.dm-rp-w{font-weight:600; font-size:11.5px}
+.dm-rp-t{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%}
+.dm-rp.missing{cursor:default; font-style:italic}
+.dm-rp.sm{padding:3px 8px; font-size:11.5px; background:rgba(0,0,0,.08); color:inherit; border-left-color:currentColor; cursor:default}
+.dm-react{display:flex; gap:3px; margin-top:-8px; padding:0 8px; position:relative; z-index:1}
+.dm-react span{font-size:13px; background:var(--surface); border:1px solid var(--line); border-radius:99px; padding:0 6px; line-height:1.6}
+.dm-react.sm{margin:0; padding:0; font-size:12px}
+.dm-time{font-size:11px; color:var(--muted); padding:0 6px}
+.dm-row.hit .dm-b{outline:2px solid color-mix(in srgb, #F5D24B 80%, transparent); outline-offset:1px}
+.dm-row.cur .dm-b{outline:3px solid #E0A82E}
+.dm-row.flash .dm-b, .dm-row.flash .dm-media, .dm-row.flash .dm-share{animation:dmflash 1.6s ease}
+@keyframes dmflash{0%, 40%{box-shadow:0 0 0 4px color-mix(in srgb, var(--acc) 55%, transparent)} 100%{box-shadow:0 0 0 4px transparent}}
+.dmv-bottom{position:absolute; right:max(18px, env(safe-area-inset-right, 0px)); bottom:max(18px, calc(env(safe-area-inset-bottom, 0px) + 12px)); width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--ink); display:flex; align-items:center; justify-content:center; box-shadow:0 8px 20px -10px rgba(0,0,0,.4)}
+@media (max-width:560px){ .dmv-top{padding:8px 10px} .dmv-q{max-width:none; order:5; flex-basis:100%} .dmv-date{order:6} .dm-col{max-width:84%} .dm-b{font-size:14.5px} }
+
+/* DM: composer */
+.dm-imp{display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:12px 14px; border-radius:12px; background:color-mix(in srgb, var(--brand) 9%, var(--surface)); border:1px solid color-mix(in srgb, var(--brand) 30%, var(--line))}
+.dm-mem .colorin{width:38px; height:38px}
+.dm-ed{flex-shrink:0; border:1px solid var(--line); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; background:var(--surface)}
+.dm-howto{margin:0 auto; display:flex; flex-direction:column; gap:5px; padding:18px 10px; font-size:13.5px; color:var(--muted); max-width:380px}.dm-howto b:first-child{color:var(--ink); font-size:14.5px; margin-bottom:3px}
+.dm-edlist{max-height:min(44vh, 420px); min-height:160px; flex-shrink:0; overflow-y:auto; padding:10px 12px; display:flex; flex-direction:column; gap:6px; background:color-mix(in srgb, var(--sunk) 45%, var(--surface))}
+.dme{display:flex; flex-direction:column; align-items:flex-start; gap:2px}
+.dme.me{align-items:flex-end}
+.dme-b{display:flex; flex-direction:column; gap:4px; max-width:80%; padding:7px 12px; border-radius:16px; background:color-mix(in srgb, var(--mc) 15%, var(--surface)); font-size:14px; line-height:1.45; min-width:0}
+.dme.me .dme-b{background:var(--mc); color:var(--mon)}
+.dme.editing .dme-b{outline:2px dashed var(--brand); outline-offset:2px}
+.dme-n{font-size:11.5px; font-weight:600; opacity:.75}
+.dme-t{white-space:pre-wrap; word-break:break-word}
+.dme-m{display:flex; gap:4px; flex-wrap:wrap}
+.dme-th{position:relative; width:64px; height:64px; border-radius:8px; overflow:hidden; display:block; background:#111}
+.dme-th img, .dme-th video{width:100%; height:100%; object-fit:cover; display:block}
+.dme-th .playico{width:24px; height:24px} .dme-th .playico svg{width:11px; height:11px}
+.dm-sh-mini{display:inline-flex; gap:4px; align-items:center; font-size:12px; padding:3px 8px; border-radius:8px; background:rgba(0,0,0,.08); max-width:100%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis}
+.dm-sh-mini .ico{width:13px; height:13px; flex:none}
+.dme-a{display:flex; align-items:center; gap:0; opacity:.55}
+.dme:hover .dme-a, .dme.editing .dme-a, .dme:focus-within .dme-a{opacity:1}
+.dme-a .mini{width:26px; height:26px}
+.dme-a .mini .ico{width:15px; height:15px}
+.dme-a .mono{font-size:10.5px; padding:0 4px}
+.dm-bar{border-top:1px solid var(--line); padding:10px 12px 4px; display:flex; flex-direction:column; gap:6px}
+.dm-bar.over{background:color-mix(in srgb, var(--brand) 8%, transparent)}
+.dm-bar-top{display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:space-between}
+#dm-who button{display:inline-flex; align-items:center; gap:6px}
+#dm-who button.on{border-color:var(--mc); background:color-mix(in srgb, var(--mc) 16%, var(--surface))}
+.dm-time-in{width:auto !important; min-height:34px !important; padding:4px 8px !important; font-size:13px}
+.dm-rpbar{display:flex; align-items:center; gap:8px; padding:6px 10px; border-radius:10px; background:var(--sunk); font-size:13px}
+.dm-rpbar span{flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.dm-shed{display:flex; flex-direction:column; gap:6px; padding:8px 10px; border:1px solid var(--line); border-radius:12px}
+.dm-react-in{width:110px !important; min-height:32px !important; padding:4px 8px !important; font-size:13px}
+.dt-dm{background:color-mix(in srgb, var(--c2) 60%, var(--c1))}
+
 /* customize groups */
 .czg{border-top:1px solid var(--line); padding-top:12px}
 .czg summary{font-weight:700; font-size:14px; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center}
@@ -807,6 +925,24 @@ body.has-mx .bulkbar{bottom:max(130px, calc(env(safe-area-inset-bottom, 0px) + 1
   .feed.layout-masonry{columns:1 !important}
   .feed.layout-grid{grid-template-columns:repeat(auto-fill, minmax(min(100%, 160px), 1fr)) !important}
 }
+
+/* calculator disguise */
+#calc-root{position:fixed;inset:0;z-index:9999;background:#15171C;display:flex;align-items:stretch;justify-content:center;color:#F2F3F5;font-family:'IBM Plex Sans KR',system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+body.calc-on > :not(#calc-root){display:none !important}
+body.calc-on{background:#15171C;overflow:hidden}
+.calc{width:100%;max-width:420px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px 16px max(20px, env(safe-area-inset-bottom));box-sizing:border-box;gap:14px}
+.calc-screen{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;padding:0 8px;min-height:120px;overflow:hidden}
+.calc-expr{font-size:18px;color:#8E93A0;min-height:24px;white-space:nowrap}
+.calc-disp{font-size:64px;font-weight:400;line-height:1.1;white-space:nowrap;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.calc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ck{appearance:none;border:0;border-radius:999px;aspect-ratio:1;font:inherit;font-size:28px;background:#2E323B;color:#F2F3F5;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:filter .1s}
+.ck:active{filter:brightness(1.35)}
+.ck:focus-visible{outline:3px solid #9CC3FF;outline-offset:2px}
+.ck.fn{background:#A6ABB6;color:#15171C;font-size:24px}
+.ck.op,.ck.eq{background:#F0A35E;color:#fff;font-size:32px}
+.ck.op.sel{background:#fff;color:#F0A35E}
+.ck.zero{grid-column:span 2;aspect-ratio:auto;justify-content:flex-start;padding-left:30px}
+@media (max-height:620px){.ck{aspect-ratio:auto;height:58px}.calc-disp{font-size:48px}}
 @media (prefers-reduced-motion: reduce){ *{transition:none !important; animation:none !important} }
 </style>
 </head>
@@ -821,9 +957,11 @@ body.has-mx .bulkbar{bottom:max(130px, calc(env(safe-area-inset-bottom, 0px) + 1
 <div id="confirm-root"></div>
 <div id="rd-root"></div>
 <div id="tv-root"></div>
+<div id="dm-root"></div>
 <div id="lb-root"></div>
 <div id="music-root" hidden></div>
 <div id="toast-root" aria-live="polite"></div>
+<div id="calc-root" hidden></div>
 
 <script>
 (() => {
@@ -838,8 +976,8 @@ const FONTS = {
   gaegu:{label:'개구 (손글씨)', css:"'Gaegu','Apple SD Gothic Neo',cursive"},
   jua:{label:'주아', css:"'Jua','Apple SD Gothic Neo',sans-serif"},
 };
-const TYPES = {photo:'사진', tweet:'트윗', text:'글', check:'체크리스트'};
-const TYPE_ORDER = ['photo','tweet','text','check'];
+const TYPES = {photo:'사진', tweet:'트윗', text:'글', dm:'DM', check:'체크리스트'};
+const TYPE_ORDER = ['photo','tweet','text','dm'];
 const DEFAULT_THEME = {font:'plex', titleFont:'', fontSize:15, layout:'masonry', cols:'auto', gap:16, radius:14, bg:'soft', bgImage:'', bgColor:'', bgColor2:'#F6C8D6', bgMode:'', tint:11, patAlpha:30,
   header:'split', band:'diag', bandH:150, coverH:300, coverPos:50, coverFit:'cover', accent:'c1', accentCustom:'#4A6FA5', card:'border', cardAlpha:100, cardLine:'line',
   tabStyle:'binder', tlView:'date', deco:'', decoCustom:'', tagline:'', customFont:null, customCss:''};
@@ -912,6 +1050,7 @@ const I = {
   arrowDown:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 10 6 6 6-6"/></svg>',
   pdf:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg>',
   sheet:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 9v12"/></svg>',
+  chat:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>',
   music:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',
   pin:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M9 3h6l-1 6 4 4H6l4-4z"/></svg>',
   image:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>',
@@ -936,7 +1075,7 @@ const S = {
   got:{pairs:false, items:false},
   mode:'loading', canWrite:true,
   route:{view:'home', pairId:null},
-  bodies:{}, photoWall:false, trashItems:{}, trashPairs:{}, txF:{rating:null, status:null}, tlView:null, tlOpen:new Set(), revealed:new Set(), sel:{on:false, ids:new Set()}, visIds:[], calYM:null, calDay:null, homeQ:null, formDate:'', auSel:null, auType:'all', auFilter:null, seriesSel:null, hlAll:false, reorder:null, formAU:'', lockReset:false,
+  bodies:{}, photoWall:false, trashItems:{}, trashPairs:{}, legacy:{}, txF:{rating:null, status:null}, tlView:null, tlOpen:new Set(), revealed:new Set(), sel:{on:false, ids:new Set()}, visIds:[], calYM:null, calDay:null, homeQ:null, formDate:'', auSel:null, auType:'all', auFilter:null, seriesSel:null, hlAll:false, reorder:null, formAU:'', lockReset:false,
   tab:'all', q:'', gq:'', tag:null, favOnly:false, sortAsc:false, addMenu:false,
   preview:null,
 };
@@ -1002,7 +1141,7 @@ function themeOf(p){
   return base;
 }
 function tabsOf(p){
-  const base = {photo:true, tweet:true, text:true, check:true, ...(p.tabs || {})};
+  const base = {photo:true, tweet:true, text:true, dm:true, ...(p.tabs || {})};
   if (S.preview && S.preview.pairId === S.route.pairId && p === S.pairs[S.route.pairId]) return {...base, ...S.preview.tabs};
   return base;
 }
@@ -1064,6 +1203,7 @@ function itemText(it){
   if (it.type === 'tweet'){ (d.tweets||[]).forEach(t => { parts.push(t.text, t.reply, typeof t.quote === 'string' ? t.quote : t.quote && t.quote.text); }); parts.push(d.note); }
   if (it.type === 'text'){ parts.push(d.author, d.body); const m = d.meta || {}; parts.push(...(m.fandoms || []), ...(m.relationships || []), ...(m.characters || []), ...(m.freeforms || []), m.summary, m.notes); }
   if (it.type === 'check'){ (d.rows||[]).forEach(r => parts.push(r.q || r.text, r.note)); parts.push(d.desc, gsPlain(d.body)); }
+  if (it.type === 'dm'){ (d.members || []).forEach(m => parts.push(m.name, m.handle)); (d.messages || []).forEach(m => { parts.push(m.text); if (m.share) parts.push(m.share.name, m.share.handle, m.share.text); }); parts.push(d.note); }
   return parts.filter(Boolean).join('\n').toLowerCase();
 }
 function gsPlain(body){
@@ -1089,11 +1229,13 @@ function excerptOf(it){
   if (it.type === 'photo') return d.desc || (d.images||[]).map(x => x.caption).filter(Boolean)[0] || '';
   if (it.type === 'tweet') return (d.tweets||[])[0]?.text || '';
   if (it.type === 'text') return (d.body||'').slice(0, 200);
+  if (it.type === 'dm') return (d.messages || []).filter(m => !m.sys).slice(0, 3).map(m => `${dmMember(d.members, m.s).name || ''}: ${dmMsgSnippet(m, 40)}`).join(' · ');
   if (it.type === 'check') { if (d.body) return gsPlain(d.body).slice(0, 160); const r = clRows(d).filter(x => !x.sec); return r.slice(0, 3).map(x => x.q).join(', '); }
   return '';
 }
 function displayTitle(it){
   if (it.id && isHidden(it)) return `가려진 ${TYPES[it.type] || '기록'} · ${it.cw}`;
+  if (it.type === 'dm') return dmTitle(it) + ((it.data?.parts || 1) > 1 && it.date ? ` · ${it.date.slice(0, 7).replace('-', '.')}` : '');
   if (it.title) return it.title;
   if (it.type === 'tweet'){ const t = (it.data?.tweets||[])[0]; const s = (t && t.text || '').replace(/\s+/g, ' ').trim(); return s ? (s.length > 30 ? s.slice(0, 30) + '…' : s) : '트윗'; }
   return TYPES[it.type] + ' 기록';
@@ -1341,7 +1483,7 @@ function subscribe(){
   const onErr = (e) => { if (e && e.code !== 'revoked') toast('기록을 불러오지 못했어요. 페이지를 새로고침해 주세요.'); };
   const ready = () => { if (S.got.pairs && S.got.items && S.got.site && S.mode === 'loading'){ S.mode = 'remote'; } schedule(); };
   B.db.collection('pairs').onSnapshot(s => { const o = {}; s.docs.forEach(d => { o[d.id] = d.data(); }); S.pairs = o; S.trashPairs = {}; partition(); S.got.pairs = true; ready(); }, onErr);
-  B.db.collection('items').onSnapshot(s => { const o = {}; s.docs.forEach(d => { o[d.id] = d.data(); }); S.items = o; S.trashItems = {}; partition(); S.got.items = true; ready(); }, onErr);
+  B.db.collection('items').onSnapshot(s => { const o = {}; s.docs.forEach(d => { o[d.id] = d.data(); }); S.items = o; S.trashItems = {}; S.legacy = {}; partition(); S.got.items = true; ready(); }, onErr);
   B.db.doc('site/main').onSnapshot(d => { S.site = d.exists ? {...DEFAULT_SITE, ...d.data()} : {...DEFAULT_SITE}; S.got.site = true; ready(); }, onErr);
 }
 
@@ -1353,13 +1495,17 @@ function sampleData(){
       {name:'윤하늘', handle:'sky_yoon', color:'#5B8DEF', avatar:'', profile:'19세 · 수영부 주장\n말수 적고 무뚝뚝한데 바다 앞에서만 웃음이 헤퍼짐.'},
       {name:'서바다', handle:'sea_seo', color:'#F28C8C', avatar:'', profile:'19세 · 사진부\n늘 필름카메라를 들고 다님. 하늘이 사진만 3롤째.'}],
     intro:'예시로 넣어 둔 페어예요. 둘러본 뒤 지우고 우리 애들을 추가해 주세요.', since:'2025-03-02', cover:'', tags:['현대AU','청춘'],
-    theme:{...DEFAULT_THEME}, tabs:{photo:true, tweet:true, text:true, check:true}, createdAt:'2025-03-02T10:00:00Z'}};
+    theme:{...DEFAULT_THEME}, tabs:{photo:true, tweet:true, text:true, dm:true}, createdAt:'2025-03-02T10:00:00Z'}};
   const items = {
     s1:{pairId:pid, type:'tweet', title:'', date:'2025-07-14', tags:['일상'], fav:true, createdAt:'2025-07-14T12:00:00Z', data:{url:'', note:'예시 타래', tweets:[
       {time:'2025-07-14T21:41', text:'바다가 하늘이 사진만 세 롤째 찍었다는 설정 너무 좋다\n필름 다 쓰면 인화해서 하늘이 방 벽에 붙여 두는 거임'},
       {text:'하늘이는 그거 보고 아무 말도 안 하는데 다음 날 액자 사 옴', reply:'근데 하늘이 반응은 어땠을 것 같아요?', quote:'필름 사진 벽 연출 너무 좋지 않나요'}]}},
     s2:{pairId:pid, type:'text', title:'여름의 끝', date:'2025-08-30', tags:['연성','단편'], fav:false, createdAt:'2025-08-30T12:00:00Z', data:{author:'예시', pdf:'', chars:96, body:'수영장 물이 빠지던 날이었다.\n하늘은 텅 빈 레인 끝에 앉아 발을 흔들었고, 바다는 그 옆에서 마지막 컷을 감았다.\n"이제 뭐 찍을 거야?"\n"너."\n***\n대답은 늘 그렇게 짧았다.'}},
-    s3:{pairId:pid, type:'check', title:'연애 체크리스트', date:'2025-09-10', tags:['체크리스트'], fav:false, createdAt:'2025-09-10T12:00:00Z', data:{desc:'예시 체크리스트예요.', sheets:[], parts:1, body:"[{\"name\": \"연애\", \"html\": \"<table><tr><td style=\\\"background-color:#5B8DEF;color:#ffffff;font-weight:bold\\\">문항</td><td style=\\\"background-color:#5B8DEF;color:#ffffff;font-weight:bold\\\">윤하늘</td><td style=\\\"background-color:#F28C8C;color:#ffffff;font-weight:bold\\\">서바다</td></tr><tr><td>먼저 좋아하게 된 쪽</td><td style=\\\"text-align:center\\\"><span class=\\\"gs-box\\\"></span></td><td style=\\\"text-align:center\\\"><span class=\\\"gs-box on\\\"></span></td></tr><tr><td>먼저 고백한 쪽</td><td style=\\\"text-align:center\\\"><span class=\\\"gs-box on\\\"></span></td><td style=\\\"text-align:center\\\"><span class=\\\"gs-box\\\"></span></td></tr><tr><td>질투가 더 심한 쪽</td><td style=\\\"text-align:center\\\"><span class=\\\"gs-box on\\\"></span></td><td style=\\\"text-align:center\\\"><span class=\\\"gs-box on\\\"></span></td></tr></table>\"}, {\"name\": \"일상\", \"html\": \"<table><tr><td>아침잠이 많은 쪽</td><td>바다</td></tr></table>\"}]"}},
+    s3:{pairId:pid, type:'dm', title:'', date:'2025-07-15', tags:['합작'], fav:false, createdAt:'2025-07-15T12:00:00Z', data:{convId:'sampledm', part:0, parts:1, source:'manual', note:'', members:[{key:'me', name:'나', handle:'', color:'#5B8DEF', avatar:'', me:true}, {key:'p1', name:'합작 친구', handle:'', color:'#F28C8C', avatar:'', me:false}], messages:[
+      {id:'d1', s:'p1', t:'2025-07-15T11:02:00.000Z', text:'혹시 하늘이 생일 합작 같이 할래요?', media:[]},
+      {id:'d2', s:'me', t:'2025-07-15T11:05:00.000Z', text:'헉 좋아요!! 저 그림 쪽 맡을게요', media:[], react:['❤️']},
+      {id:'d3', s:'p1', t:'2025-07-15T11:06:00.000Z', text:'여기 모집 글이에요', media:[], share:{name:'하늘바다 합작', handle:'skysea_collab', url:'', text:'윤하늘 생일 합작 참여자 모집합니다', media:[]}},
+      {id:'d4', s:'me', t:'2025-07-15T11:10:00.000Z', text:'바로 신청했어요 ㅋㅋ', media:[], reply:'d3'}]}},
   };
   return {pairs, items};
 }
@@ -1370,7 +1516,9 @@ function schedule(){ if (!rafId) rafId = requestAnimationFrame(() => { rafId = 0
 function render(){
   const ae = document.activeElement; const focusId = ae && ae.id && $('#view').contains(ae) ? ae.id : null;
   const sel = focusId && 'selectionStart' in ae ? [ae.selectionStart, ae.selectionEnd] : null;
-  LB_SETS = {}; S.visIds = [];
+  LB_SETS = {}; S.visIds = []; DMC = null;
+  if (S.mode !== 'loading'){ setLocalCalc(disguiseOn()); if (CALC.pending){ const c = CALC.pending; CALC.pending = null; if (disguiseOn() && !isUnlocked() && calcTryUnlock(c)) return; } }
+  if (calcActive()){ showCalc(); return; } hideCalc(); applyDisguiseLook();
   renderTop(); renderNote();
   const v = $('#view');
   if (S.mode === 'loading'){ v.innerHTML = '<div class="loading">기록을 불러오는 중…</div>'; return; }
@@ -1394,7 +1542,7 @@ function renderTop(){
     <div class="top-actions">
       ${p && S.canWrite ? `<button class="iconbtn" data-act="customize" title="레이아웃 꾸미기">${I.brush}<span class="lbl">꾸미기</span></button>` : ''}
       ${ghTopHTML()}
-      ${lockOf() ? `<button class="iconbtn" data-act="lock-now" title="지금 잠그기" aria-label="지금 잠그기"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>` : ''}
+      ${lockOf() ? `<button class="iconbtn" data-act="lock-now" title="${disguiseOn() ? '계산기로 숨기기' : '지금 잠그기'}" aria-label="${disguiseOn() ? '계산기로 숨기기' : '지금 잠그기'}"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>` : ''}
       <button class="iconbtn" data-act="settings" title="설정과 백업">${I.gear}<span class="lbl">설정</span></button>
     </div>`;
 }
@@ -1482,7 +1630,7 @@ function reorderCard(id, p, i, n){
 }
 function pairCard(id, p){
   const {c1, c2} = pairColors(p);
-  const its = itemsOf(id); const cnt = {}; its.forEach(it => cnt[it.type] = (cnt[it.type]||0) + 1);
+  const its = itemsOf(id).filter(it => !isSubPart(it)); const cnt = {}; its.forEach(it => cnt[it.type] = (cnt[it.type]||0) + 1);
   const cover = imgSrc(p.thumb) || imgSrc(p.cover);
   const tpos = Math.max(0, Math.min(100, +(p.thumb ? p.thumbPos : (p.theme || {}).coverPos) || 50));
   return `<div class="pcwrap">${S.canWrite ? `<button class="pc-del" data-act="del-pair" data-id="${esc(id)}" title="페어 삭제" aria-label="${esc(pairTitle(p))} 페어 삭제">${I.trash}</button>` : ''}<button class="paircard" data-act="open-pair" data-id="${esc(id)}" style="--c1:${c1};--c2:${c2};--tpos:${tpos}%;${cover ? `--cimg:url('${cover}')` : ''}">
@@ -1495,7 +1643,7 @@ function pairCard(id, p){
 
 function pairView(pid){
   const p = S.pairs[pid]; const th = themeOf(p); const tabs = tabsOf(p);
-  const all = itemsOf(pid);
+  const all = itemsOf(pid).filter(it => !isSubPart(it));
   const cnt = {}; all.forEach(it => cnt[it.type] = (cnt[it.type]||0) + 1);
   const visTabs = ['all', ...TYPE_ORDER.filter(t => tabs[t]), 'au', 'cal', 'profile'];
   if (!visTabs.includes(S.tab)) S.tab = 'all';
@@ -1617,7 +1765,7 @@ function tlTile(label, its, attrs, icon, sub){
     <span class="fname">${esc(label)}</span><span class="fmeta mono">${its.length}개${last && last !== '0000-00-00' ? ` · ${esc(fmtDate(last))}` : ''}${sub ? ` · ${esc(sub)}` : ''}</span></button>`;
 }
 function tlFolderHTML(list, p, tabs){
-  const TICON = {photo:I.image, tweet:I.reply, text:I.book, check:I.checksq};
+  const TICON = {photo:I.image, tweet:I.reply, text:I.book, dm:I.chat, check:I.checksq};
   const types = TYPE_ORDER.filter(t => tabs[t]);
   let html = `<div class="sec-h" style="margin:4px 0 10px"><h2 style="font-family:var(--pf)">종류</h2></div>
     <div class="folders">${types.map(t => tlTile(TYPES[t], list.filter(it => it.type === t), `data-tab="${t}"`, TICON[t])).join('')}</div>`;
@@ -1673,6 +1821,7 @@ function emptyFeed(total){
   return `<div class="empty"><h2>${filtered ? '조건에 맞는 기록이 없어요' : '아직 기록이 없어요'}</h2>
     <p>${filtered ? '검색어나 태그, 즐겨찾기 필터를 풀거나 다른 폴더를 골라 보세요.' : ({
       photo:'사진을 폴더별로 나눠 올리고, 사진마다 설명을 달 수 있어요. 컴퓨터의 폴더를 통째로 올려도 돼요.',
+      dm:'DM 메시지를 하나씩 옮겨 적어 말풍선 모양으로 보관해요. 사진·동영상, 답장, 공유한 게시물도 함께 남아요.',
       tweet:'내가 쓴 트윗을 글만 깔끔하게 보관해요. 답글과 인용도 함께 남길 수 있어요.',
       text:'PDF를 넣으면 글자를 뽑아서 읽기 편한 같은 양식으로 정리해요.',
       check:'구글 시트에서 칸을 복사해 붙여 넣으면 시트 모양 그대로 볼 수 있어요. 시트 링크도 함께 붙여 둘 수 있어요.',
@@ -1753,6 +1902,7 @@ function cardHTML(it, p){
         ${m.url ? `<a class="btn small" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${I.link}원문</a>` : ''}</div>
       </div>${footHTML(it)}</article>`;
   }
+  if (it.type === 'dm') return dmCardHTML(it, p);
   if (it.type === 'check') return checkCardHTML(it, p);
   return '';
 }
@@ -3185,7 +3335,7 @@ function checkDetail(id){
 /* ---------- pair form ---------- */
 function newPairObj(){
   return {name:'', chars:[{name:'', handle:'', color:'#5B8DEF', avatar:'', profile:''}, {name:'', handle:'', color:'#F28C8C', avatar:'', profile:''}],
-    intro:'', since:'', cover:'', tags:[], theme:{...DEFAULT_THEME}, tabs:{photo:true, tweet:true, text:true, check:true}, createdAt:new Date().toISOString(), order: Date.now()};
+    intro:'', since:'', cover:'', tags:[], theme:{...DEFAULT_THEME}, tabs:{photo:true, tweet:true, text:true, dm:true}, createdAt:new Date().toISOString(), order: Date.now()};
 }
 function pairForm(id){
   const old = id ? S.pairs[id] : null;
@@ -3629,6 +3779,8 @@ async function settings(){
     <div class="field"><label for="s-sub">한 줄 소개</label><input type="text" id="s-sub" value="${esc(S.site.sub || '')}" ${S.canWrite ? '' : 'disabled'}></div>
     ${S.canWrite ? `<div><button class="btn primary" id="s-save">저장</button></div>` : ''}
     ${lockSettingsHTML()}
+    ${disguiseSettingsHTML()}
+    ${S.canWrite && Object.keys(S.legacy).length ? `<div class="section-h">예전 체크리스트</div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="hint" style="flex:1 1 240px">체크리스트 기능을 없애면서 체크리스트 ${Object.keys(S.legacy).length}개를 화면에서 숨겨 두었어요. 백업 파일과 GitHub에는 그대로 남아 있어요.</span><button class="btn small" id="s-legacy">${I.trash}휴지통으로 옮기기</button></div>` : ''}
     ${ghSettingsHTML()}
     ${S.canWrite ? `<div class="section-h">휴지통</div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn" id="s-trash">${I.trash}휴지통 열기</button><span class="hint">지운 기록 ${Object.keys(S.trashItems).length}개 · 페어 ${Object.keys(S.trashPairs).length}개 · ${TRASH_DAYS}일 뒤 저절로 지워져요</span></div>` : ''}
     <div class="section-h">백업 파일</div>
@@ -3642,7 +3794,8 @@ async function settings(){
         try { setBusy(sv, '저장 중…'); await put('site', 'main', {...clone(S.site), title: $('#s-title', root).value.trim() || DEFAULT_SITE.title, sub: $('#s-sub', root).value.trim()}); setBusy(sv); toast('설정을 저장했어요.'); }
         catch(e){ setBusy(sv); toast(errText(e)); }
       };
-      ghSettingsMount(root); lockSettingsMount(root);
+      ghSettingsMount(root); lockSettingsMount(root); disguiseSettingsMount(root);
+      const lg = $('#s-legacy', root); if (lg) lg.onclick = async () => { if (!await confirmBox(`숨겨 둔 체크리스트 ${Object.keys(S.legacy).length}개를 휴지통으로 옮길까요?\n${TRASH_DAYS}일 뒤에 저절로 지워져요.`, '휴지통으로')) return; const at = new Date().toISOString(); try { for (const [x, it] of Object.entries(S.legacy)){ const o = clone(it); o.trashedAt = at; await put('items', x, o); } toast('휴지통으로 옮겼어요.'); closeModal(); } catch(e){} };
       const stb = $('#s-trash', root); if (stb) stb.onclick = () => openTrash();
       $('#s-export', root).onclick = (ev) => exportZip(ev.currentTarget, $('#s-status', root));
       const im = $('#s-import', root); if (im) im.addEventListener('change', () => { const f = im.files[0]; im.value = ''; if (f) importBackup(f, $('#s-status', root)); });
@@ -3823,7 +3976,7 @@ async function ghLoad({progress}={}){
       if (IDB.db) await idbDo('files', 'readwrite', s => s.put(blob, ref));
       LOCAL_URLS[ref] = URL.createObjectURL(blob);
     }
-    S.pairs = data.pairs || {}; S.items = data.items || {}; S.trashPairs = {}; S.trashItems = {}; S.bodies = data.bodies || {}; S.site = {...DEFAULT_SITE, ...(data.site || {})}; partition();
+    S.pairs = data.pairs || {}; S.items = data.items || {}; S.trashPairs = {}; S.trashItems = {}; S.legacy = {}; S.bodies = data.bodies || {}; S.site = {...DEFAULT_SITE, ...(data.site || {})}; partition();
     saveLocal();
     GH.cfg.lastCommit = head; GH.cfg.dirty = false; ghStore();
     S.ghNote = null; GH.busy = false; ghSetStatus('saved'); renderNote(); schedule();
@@ -4174,10 +4327,14 @@ function musicForm(pid){
 /* ---------- trash ---------- */
 const TRASH_DAYS = 30;
 function partition(){
-  for (const [id, it] of Object.entries(S.items)) if (it && it.trashedAt){ S.trashItems[id] = it; delete S.items[id]; }
+  for (const [id, it] of Object.entries(S.items)){
+    if (it && it.trashedAt){ S.trashItems[id] = it; delete S.items[id]; }
+    else if (it && it.type === 'check'){ S.legacy[id] = it; delete S.items[id]; }
+  }
+  for (const [id, it] of Object.entries(S.legacy)) if (it && (it.trashedAt || it.type !== 'check')){ if (it.trashedAt) S.trashItems[id] = it; else S.items[id] = it; delete S.legacy[id]; }
   for (const [id, p] of Object.entries(S.pairs)) if (p && p.trashedAt){ S.trashPairs[id] = p; delete S.pairs[id]; }
 }
-const allItems = () => ({...S.items, ...S.trashItems});
+const allItems = () => ({...S.legacy, ...S.items, ...S.trashItems});
 const allPairs = () => ({...S.pairs, ...S.trashPairs});
 const daysLeft = (iso) => Math.max(0, TRASH_DAYS - Math.floor((Date.now() - new Date(iso).getTime()) / 86400000));
 async function trashItem(id){
@@ -4197,13 +4354,16 @@ async function trashPair(id){
   } catch(e){}
 }
 async function restorePair(id){ const p = clone(S.trashPairs[id]); if (!p) return; delete p.trashedAt; await put('pairs', id, p); }
-async function restoreItem(id){
+async function restoreItem(id, one){
+  const t0 = S.trashItems[id];
+  if (!one && t0 && t0.type === 'dm' && t0.data?.convId){ for (const x of Object.keys(S.trashItems).filter(x => S.trashItems[x].type === 'dm' && S.trashItems[x].data?.convId === t0.data.convId)) await restoreItem(x, true); return; }
   const it = clone(S.trashItems[id]); if (!it) return; delete it.trashedAt;
   if (S.trashPairs[it.pairId]) await restorePair(it.pairId);
   await put('items', id, it);
 }
-async function purgeItem(id){
+async function purgeItem(id, one){
   const it = allItems()[id]; if (!it) return;
+  if (!one && it.type === 'dm' && it.data?.convId){ const pool = allItems(); for (const x of Object.keys(pool).filter(x => pool[x].type === 'dm' && pool[x].data?.convId === it.data.convId)) await purgeItem(x, true); return; }
   const p = allPairs()[it.pairId]; const charRefs = new Set((p?.chars || []).map(c => c.avatar).filter(Boolean));
   const refs = [...collectRefs(it.data)].filter(r => !charRefs.has(r));
   await del('items', id);
@@ -4233,7 +4393,7 @@ function openTrash(){
   const draw = () => {
     const box = $('#tr-list'); if (!box) return;
     const tp = Object.entries(S.trashPairs).sort((a, b) => String(b[1].trashedAt).localeCompare(String(a[1].trashedAt)));
-    const ti = Object.entries(S.trashItems).filter(([, it]) => !S.trashPairs[it.pairId] && allPairs()[it.pairId]).sort((a, b) => String(b[1].trashedAt).localeCompare(String(a[1].trashedAt)));
+    const ti = Object.entries(S.trashItems).filter(([, it]) => !isSubPart(it) && !S.trashPairs[it.pairId] && allPairs()[it.pairId]).sort((a, b) => String(b[1].trashedAt).localeCompare(String(a[1].trashedAt)));
     const row = (kind, id, title, sub, at) => `<div class="grouprow trrow"><span class="pill">${kind}</span><div style="flex:1;min-width:0"><div class="r-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(title)}</div><div class="hint">${esc(sub)} · ${daysLeft(at)}일 뒤 완전히 지워져요</div></div>
       ${S.canWrite ? `<button class="btn small" data-tr="restore" data-kind="${kind === '페어' ? 'pair' : 'item'}" data-id="${esc(id)}">되살리기</button><button class="btn small danger" data-tr="purge" data-kind="${kind === '페어' ? 'pair' : 'item'}" data-id="${esc(id)}">완전히 지우기</button>` : ''}</div>`;
     box.innerHTML = (!tp.length && !ti.length) ? '<div class="empty" style="padding:24px"><p>휴지통이 비어 있어요.</p></div>'
@@ -4573,7 +4733,7 @@ const isLocked = () => S.mode !== 'loading' && !!lockOf() && !isUnlocked();
 const LOCKTRY = {n:0, until:0};
 function lockNow(){
   if (!lockOf()) return;
-  setUnlocked(false); closeModal(true); $('#confirm-root').innerHTML = ''; try { closeReader(); closeLB(); } catch(e){}
+  setUnlocked(false); CALC.force = false; closeModal(true); $('#confirm-root').innerHTML = ''; try { closeReader(); closeLB(); closeDM(); closeTV(); } catch(e){}
   try { mxStop(); } catch(e){}
   render();
 }
@@ -4588,6 +4748,7 @@ function lockScreenHTML(){
     </form>
     <div class="hint" id="lk-msg" aria-live="polite"></div>
     <button class="linkbtn" id="lk-forgot" style="font-size:13px">비밀번호를 잊었어요</button>
+    ${disguiseOn() ? `<button class="linkbtn" id="lk-calc" style="font-size:13px">계산기로 돌아가기</button>` : ''}
     <form id="lk-rform" hidden style="display:flex;flex-direction:column;gap:10px;width:100%">
       <input class="inp" type="text" id="lk-rc" placeholder="복구 코드 (예: ABCD-EFGH-JKLM)" autocomplete="off" spellcheck="false" style="text-transform:uppercase">
       <button class="btn" type="submit">복구 코드로 열기</button>
@@ -4605,6 +4766,7 @@ function mountLock(){
     LOCKTRY.n++; if (LOCKTRY.n >= 5){ LOCKTRY.until = Date.now() + 30000; LOCKTRY.n = 0; }
     msg.textContent = '비밀번호가 맞지 않아요.'; $('#lk-pw').select();
   });
+  const lc = $('#lk-calc'); if (lc) lc.onclick = () => { CALC.force = false; render(); };
   $('#lk-forgot').onclick = () => { const r = $('#lk-rform'); r.hidden = !r.hidden; if (!r.hidden) $('#lk-rc').focus(); };
   $('#lk-rform').addEventListener('submit', e => {
     e.preventDefault(); const L = lockOf(); if (!L) return render();
@@ -4645,7 +4807,7 @@ function lockSettingsMount(root){
   const msg = $('#lk-smsg', root); if (!msg) return;
   const L = lockOf();
   const verify = () => { if (S.lockReset) return true; const c = $('#lk-cur', root); if (L && c && lockHash(c.value, L.salt) === L.hash) return true; msg.textContent = '지금 비밀번호가 맞지 않아요.'; return false; };
-  const newPw = () => { const a = $('#lk-new', root).value, b = $('#lk-new2', root).value; if (a.length < 4){ msg.textContent = '비밀번호는 4자 이상으로 정해 주세요.'; return null; } if (a !== b){ msg.textContent = '두 비밀번호가 서로 달라요.'; return null; } return a; };
+  const newPw = () => { const a = $('#lk-new', root).value, b = $('#lk-new2', root).value; if (a.length < 4){ msg.textContent = '비밀번호는 4자 이상으로 정해 주세요.'; return null; } if (S.site.disguise && !/^\d+$/.test(a)){ msg.textContent = '계산기로 숨기기가 켜져 있어서 숫자로만 정해야 해요.'; return null; } if (a !== b){ msg.textContent = '두 비밀번호가 서로 달라요.'; return null; } return a; };
   const saveLock = async (lock) => { await put('site', 'main', {...clone(S.site), lock}); };
   const idleV = () => +$('#lk-idle', root).value || 0;
   const on = $('#lk-on', root);
@@ -4669,7 +4831,7 @@ function lockSettingsMount(root){
   const off = $('#lk-off', root);
   if (off) off.onclick = async () => {
     if (!verify()) return;
-    try { const site = clone(S.site); delete site.lock; await put('site', 'main', site); S.lockReset = false; msg.textContent = '잠금을 껐어요.'; toast('잠금을 껐어요.'); closeModal(); } catch(e){}
+    try { const site = clone(S.site); delete site.lock; delete site.disguise; await put('site', 'main', site); setLocalCalc(false); applyDisguiseLook(); S.lockReset = false; msg.textContent = '잠금을 껐어요.'; toast('잠금을 껐어요.'); closeModal(); } catch(e){}
   };
   const nw = $('#lk-now', root); if (nw) nw.onclick = () => lockNow();
   const idle = $('#lk-idle', root);
@@ -4678,6 +4840,156 @@ function lockSettingsMount(root){
 let LAST_ACT = Date.now();
 ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(ev => document.addEventListener(ev, () => { LAST_ACT = Date.now(); }, {passive:true}));
 setInterval(() => { const L = lockOf(); if (L && +L.idle > 0 && isUnlocked() && Date.now() - LAST_ACT > L.idle * 60000) lockNow(); }, 20000);
+/* ---------- calculator disguise ---------- */
+const CALC = {disp:'0', acc:null, op:null, fresh:true, raw:'', expr:'', pending:null, force:false, shown:false};
+const disguiseOn = () => !!(S.site && S.site.disguise && lockOf());
+function localCalc(){ try { return localStorage.getItem('jk-calc') === '1'; } catch(e){ return false; } }
+function setLocalCalc(on){ try { if (on) localStorage.setItem('jk-calc', '1'); else localStorage.removeItem('jk-calc'); } catch(e){} }
+function calcActive(){
+  if (CALC.force) return false;
+  if (S.mode === 'loading') return localCalc();
+  return disguiseOn() && !isUnlocked();
+}
+const CALC_ICON = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="8" y="4" width="48" height="56" rx="10" fill="#3A3F4B"/><rect x="15" y="11" width="34" height="13" rx="3" fill="#C9E4D6"/><g fill="#E8EAF0"><circle cx="20" cy="34" r="4"/><circle cx="32" cy="34" r="4"/><circle cx="44" cy="34" r="4" fill="#F0A35E"/><circle cx="20" cy="47" r="4"/><circle cx="32" cy="47" r="4"/><circle cx="44" cy="47" r="4" fill="#F0A35E"/></g></svg>');
+function applyDisguiseLook(){
+  if (S.mode !== 'loading' || document.body.classList.contains('calc-on')){ const cb = document.getElementById('calc-boot'); if (cb) cb.remove(); }
+  const on = S.mode === 'loading' ? localCalc() : disguiseOn();
+  let link = document.querySelector('link[rel~="icon"][data-calc]');
+  if (on){
+    document.title = '계산기';
+    if (!link){ link = document.createElement('link'); link.rel = 'icon'; link.dataset.calc = '1'; document.head.appendChild(link); }
+    link.href = CALC_ICON;
+  } else {
+    document.title = (S.site && S.site.title) || DEFAULT_SITE.title;
+    if (link) link.remove();
+  }
+}
+function calcFmt(s){
+  if (s === '오류') return s;
+  const neg = s.startsWith('-'); const t = neg ? s.slice(1) : s; const [i, f] = t.split('.');
+  return (neg ? '-' : '') + (i || '0').replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (f !== undefined ? '.' + f : '');
+}
+function calcNum(v){ const r = +(+v).toPrecision(12); if (!isFinite(r)) return '오류'; let s = String(r); if (/e/.test(s)) s = r.toExponential(6).replace(/\.?0+e/, 'e'); return s; }
+function calcCompute(){
+  const a = +CALC.acc, b = +CALC.disp;
+  if (CALC.op === '÷' && b === 0) return '오류';
+  return calcNum(CALC.op === '+' ? a + b : CALC.op === '−' ? a - b : CALC.op === '×' ? a * b : a / b);
+}
+function calcTryUnlock(code){
+  if (S.mode === 'loading'){ CALC.pending = code; return; }
+  const L = lockOf(); if (!L || Date.now() < LOCKTRY.until) return;
+  if (lockHash(code, L.salt) === L.hash){
+    LOCKTRY.n = 0; setUnlocked(true); calcReset(); hideCalc(); render(); return true;
+  }
+  LOCKTRY.n++; if (LOCKTRY.n >= 8){ LOCKTRY.until = Date.now() + 30000; LOCKTRY.n = 0; }
+}
+function calcReset(){ Object.assign(CALC, {disp:'0', acc:null, op:null, fresh:true, raw:'', expr:''}); }
+function calcPress(k){
+  if (CALC.disp === '오류' && k !== 'AC') calcReset();
+  if (/^\d$/.test(k)){
+    if (CALC.fresh){ CALC.disp = k; CALC.raw = k; CALC.fresh = false; }
+    else { if (CALC.disp.replace(/[^\d]/g, '').length >= 12) return; CALC.disp = CALC.disp === '0' ? k : CALC.disp === '-0' ? '-' + k : CALC.disp + k; CALC.raw += k; }
+  } else if (k === '.'){
+    if (CALC.fresh){ CALC.disp = '0.'; CALC.fresh = false; } else if (!CALC.disp.includes('.')) CALC.disp += '.';
+    CALC.raw = '';
+  } else if (k === 'back'){
+    if (CALC.fresh) return; CALC.disp = CALC.disp.length > 1 && !(CALC.disp.length === 2 && CALC.disp.startsWith('-')) ? CALC.disp.slice(0, -1) : '0'; CALC.raw = CALC.raw.slice(0, -1);
+  } else if (['+', '−', '×', '÷'].includes(k)){
+    if (CALC.op && !CALC.fresh){ const r = calcCompute(); CALC.disp = r; if (r === '오류'){ CALC.op = null; CALC.expr = ''; calcPaint(); return; } }
+    CALC.acc = CALC.disp; CALC.op = k; CALC.fresh = true; CALC.raw = ''; CALC.expr = `${calcFmt(CALC.acc)} ${k}`;
+  } else if (k === '='){
+    if (!CALC.op && CALC.raw && /^\d{4,}$/.test(CALC.raw)){ const code = CALC.raw; if (calcTryUnlock(code)) return; }
+    if (CALC.op){ const b = CALC.disp; const r = calcCompute(); CALC.expr = `${calcFmt(CALC.acc)} ${CALC.op} ${calcFmt(b)} =`; CALC.disp = r; CALC.op = null; CALC.acc = null; }
+    CALC.fresh = true; CALC.raw = '';
+  } else if (k === 'AC'){ calcReset(); }
+  else if (k === '±'){ if (CALC.disp !== '0') CALC.disp = CALC.disp.startsWith('-') ? CALC.disp.slice(1) : '-' + CALC.disp; CALC.raw = ''; }
+  else if (k === '%'){ CALC.disp = calcNum(+CALC.disp / 100); CALC.raw = ''; CALC.fresh = true; }
+  calcPaint();
+}
+function calcPaint(){
+  const d = $('#calc-disp'); if (!d) return;
+  const s = calcFmt(CALC.disp); d.textContent = s;
+  d.style.fontSize = s.length > 13 ? '34px' : s.length > 10 ? '44px' : '';
+  $('#calc-expr').textContent = CALC.expr;
+  const ac = $('#calc-ac'); if (ac) ac.textContent = CALC.fresh && CALC.disp === '0' && !CALC.op ? 'AC' : 'C';
+  $$('#calc-root [data-k]').forEach(b => b.classList.toggle('sel', !!CALC.op && CALC.fresh && b.dataset.k === CALC.op));
+}
+function showCalc(){
+  document.body.classList.add('calc-on'); applyDisguiseLook();
+  closeModal(true); $('#confirm-root').innerHTML = ''; try { if (typeof closeReader === 'function') closeReader(); closeLB(); if (TV) closeTV(); mxStop(); } catch(e){}
+  if (CALC.shown) return; CALC.shown = true;
+  const keys = [['AC', 'fn', 'calc-ac'], ['±', 'fn'], ['%', 'fn'], ['÷', 'op'], ['7'], ['8'], ['9'], ['×', 'op'], ['4'], ['5'], ['6'], ['−', 'op'], ['1'], ['2'], ['3'], ['+', 'op'], ['0', 'zero'], ['.'], ['=', 'eq']];
+  $('#calc-root').innerHTML = `<div class="calc" role="application" aria-label="계산기">
+    <div class="calc-screen"><div class="calc-expr mono" id="calc-expr"></div><div class="calc-disp" id="calc-disp" aria-live="polite">0</div></div>
+    <div class="calc-keys">${keys.map(([k, cls, id]) => `<button type="button" class="ck ${cls || ''}" data-k="${k}" ${id ? `id="${id}"` : ''} aria-label="${{'÷':'나누기', '×':'곱하기', '−':'빼기', '+':'더하기', '=':'계산', '±':'부호 바꾸기', '%':'퍼센트', 'AC':'지우기', '.':'소수점'}[k] || k}">${k}</button>`).join('')}</div>
+  </div>`;
+  $('#calc-root').hidden = false;
+  calcPaint();
+}
+function hideCalc(){
+  if (!CALC.shown && !document.body.classList.contains('calc-on')) return;
+  CALC.shown = false; document.body.classList.remove('calc-on');
+  const r = $('#calc-root'); r.hidden = true; r.innerHTML = '';
+}
+let CALC_HOLD = null;
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest && e.target.closest('#calc-root [data-k]'); if (!b) return;
+  if (b.dataset.k === '%'){ clearTimeout(CALC_HOLD); CALC_HOLD = setTimeout(() => { CALC_HOLD = 'fired'; if (lockOf()){ CALC.force = true; hideCalc(); render(); } }, 3000); }
+});
+['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => document.addEventListener(ev, () => { if (CALC_HOLD && CALC_HOLD !== 'fired') clearTimeout(CALC_HOLD); }, true));
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('#calc-root [data-k]'); if (!b) return;
+  if (CALC_HOLD === 'fired'){ CALC_HOLD = null; return; } CALC_HOLD = null;
+  let k = b.dataset.k; if (k === 'AC' && b.textContent === 'C'){ CALC.disp = '0'; CALC.raw = ''; CALC.fresh = true; calcPaint(); return; }
+  calcPress(k);
+});
+document.addEventListener('keydown', e => {
+  if (!CALC.shown || e.metaKey || e.ctrlKey || e.altKey) return;
+  const map = {'+':'+', '-':'−', '*':'×', 'x':'×', '/':'÷', 'Enter':'=', '=':'=', '.':'.', ',':'.', 'Escape':'AC', 'Delete':'AC', 'Backspace':'back', '%':'%'};
+  const k = /^\d$/.test(e.key) ? e.key : map[e.key]; if (!k) return;
+  e.preventDefault(); e.stopImmediatePropagation(); calcPress(k);
+}, true);
+
+/* settings */
+function disguiseSettingsHTML(){
+  if (!S.canWrite) return '';
+  const on = disguiseOn(); const L = lockOf();
+  return `<div class="section-h">계산기로 숨기기</div>
+    <p class="hint" style="margin:0">켜 두면 사이트를 열 때 진짜로 작동하는 계산기가 떠요. 잠금 비밀번호 숫자를 누르고 <b>=</b>를 누르면 열려요. 비밀번호를 잊었을 때는 계산기의 <b>%</b>를 3초 동안 누르고 있으면 복구 코드를 넣는 화면이 나와요.</p>
+    ${on ? `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="pill" style="background:color-mix(in srgb, var(--ok) 16%, var(--surface));color:var(--ink)">켜져 있어요</span>
+        <button class="btn" id="dg-now">지금 계산기로 숨기기</button><button class="btn danger" id="dg-off">숨기기 끄기</button></div>`
+    : L ? `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input class="inp" type="password" inputmode="numeric" id="dg-cur" placeholder="지금 잠금 비밀번호 (숫자)" autocomplete="current-password" style="flex:1 1 200px;min-width:0"><button class="btn primary" id="dg-on">숨기기 켜기</button></div>
+        <span class="hint">계산기로 누를 수 있게 잠금 비밀번호가 숫자로만 되어 있어야 해요.</span>`
+    : `<div class="row2"><input class="inp" type="password" inputmode="numeric" id="dg-new" placeholder="숫자 비밀번호 (4자리 이상)" autocomplete="new-password"><input class="inp" type="password" inputmode="numeric" id="dg-new2" placeholder="한 번 더" autocomplete="new-password"></div>
+        <div><button class="btn primary" id="dg-setup">비밀번호 정하고 숨기기 켜기</button></div>
+        <span class="hint">이 숫자가 잠금 비밀번호도 돼요.</span>`}
+    <div class="hint" id="dg-msg" aria-live="polite"></div>`;
+}
+function disguiseSettingsMount(root){
+  const msg = $('#dg-msg', root); if (!msg) return;
+  const save = async (site) => { await put('site', 'main', site); setLocalCalc(!!(site.disguise && site.lock)); applyDisguiseLook(); };
+  const on = $('#dg-on', root);
+  if (on) on.onclick = async () => {
+    const L = lockOf(); const v = $('#dg-cur', root).value;
+    if (!/^\d{4,}$/.test(v)){ msg.textContent = '비밀번호가 숫자 4자리 이상이어야 계산기로 열 수 있어요. 숫자가 아니라면 위에서 잠금 비밀번호를 숫자로 바꿔 주세요.'; return; }
+    if (lockHash(v, L.salt) !== L.hash){ msg.textContent = '잠금 비밀번호가 맞지 않아요.'; return; }
+    try { await save({...clone(S.site), disguise: true, lock: {...clone(L), numeric: true}}); setUnlocked(true); toast('계산기로 숨기기를 켰어요.'); closeModal(); } catch(e){}
+  };
+  const setup = $('#dg-setup', root);
+  if (setup) setup.onclick = async () => {
+    const a = $('#dg-new', root).value, b = $('#dg-new2', root).value;
+    if (!/^\d{4,}$/.test(a)){ msg.textContent = '숫자로만 4자리 이상 정해 주세요.'; return; }
+    if (a !== b){ msg.textContent = '두 숫자가 서로 달라요.'; return; }
+    const salt = randStr(16, RC_ABC); const rc = makeRecovery(); const rsalt = randStr(16, RC_ABC);
+    const lock = {salt, hash: lockHash(a, salt), rsalt, rhash: lockHash(rc.raw, rsalt), idle: 0, numeric: true};
+    try { await save({...clone(S.site), lock, disguise: true}); setUnlocked(true); showRecovery(rc.pretty); toast('계산기로 숨기기를 켰어요.'); } catch(e){}
+  };
+  const off = $('#dg-off', root);
+  if (off) off.onclick = async () => { try { await save({...clone(S.site), disguise: false}); toast('숨기기를 껐어요.'); closeModal(); render(); } catch(e){} };
+  const now = $('#dg-now', root); if (now) now.onclick = () => lockNow();
+}
+
+
 
 /* ---------- content warnings (spoiler / sensitive) ---------- */
 const CW_PRESETS = ['스포일러', '민감한 내용'];
@@ -4782,7 +5094,8 @@ function calView(pid, p, all, th, tabs){
   const first = new Date(y, m - 1, 1), dim = new Date(y, m, 0).getDate(), lead = first.getDay();
   const ev = monthEvents(p, y, m);
   const vis = all.filter(it => tabs[it.type]);
-  const byDay = {}; vis.forEach(it => { const d = itemDate(it); if (d.slice(0, 7) === S.calYM) (byDay[+d.slice(8, 10)] = byDay[+d.slice(8, 10)] || []).push(it); });
+  const byDay = {}; const putDay = (d, it) => { if (d.slice(0, 7) === S.calYM) (byDay[+d.slice(8, 10)] = byDay[+d.slice(8, 10)] || []).push(it); };
+  vis.forEach(it => { if (it.type === 'dm'){ const c = dmCache()[it.data?.convId || it.id]; (c && c.days.size ? [...c.days] : [itemDate(it)]).forEach(d => putDay(d, it)); return; } putDay(itemDate(it), it); });
   const today = todayStr();
   let cells = '';
   for (let i = 0; i < lead; i++) cells += '<span class="cal-c pad"></span>';
@@ -4857,7 +5170,8 @@ function bulkAction(op){
   if (op === 'trash'){
     return confirmBox(`선택한 기록 ${ids.length}개를 휴지통으로 옮길까요?\n${TRASH_DAYS}일 안에는 되살릴 수 있어요.`, '휴지통으로').then(async ok => {
       if (!ok) return; const at = new Date().toISOString();
-      try { for (const id of ids){ const it = clone(S.items[id]); it.trashedAt = at; await put('items', id, it); } S.sel.ids.clear(); toast(`${ids.length}개를 휴지통으로 옮겼어요.`); } catch(e){}
+      const all = [...new Set(ids.flatMap(id => S.items[id] && S.items[id].type === 'dm' ? dmSiblings(id) : [id]))];
+      try { for (const id of all){ const it = clone(S.items[id]); if (!it) continue; it.trashedAt = at; await put('items', id, it); } S.sel.ids.clear(); toast(`${ids.length}개를 휴지통으로 옮겼어요.`); } catch(e){}
     });
   }
   if (op === 'au'){
@@ -4971,11 +5285,645 @@ function homeQuoteHTML(){
   </div>`;
 }
 
+/* ---------- DM backup ---------- */
+const DM_SPLIT = 180000;
+const isSubPart = (it) => !!it && it.type === 'dm' && (it.data?.part || 0) > 0;
+const DM_REACT = {like:'❤️', heart:'❤️', funny:'😂', haha:'😂', surprised:'😲', wow:'😲', sad:'😢', excited:'🔥', fire:'🔥', agree:'👍', disagree:'👎', angry:'😠', 'thumbs-up':'👍', 'thumbs-down':'👎'};
+const dmKeyOf = (it) => (it && it.data && it.data.convId) || (it && it.id);
+let DMC = null;
+function dmCache(){
+  if (DMC) return DMC;
+  DMC = {};
+  Object.entries(S.items).forEach(([id, it]) => {
+    if (it.type !== 'dm') return; const k = it.data?.convId || id;
+    const c = DMC[k] = DMC[k] || {ids:[], n:0, media:0, first:'', last:'', days:new Set()};
+    c.ids.push(id);
+    (it.data?.messages || []).forEach(m => {
+      if (m.sys) return; c.n++; c.media += (m.media || []).length;
+      if (m.t){ const d = dmLocalISO(m.t).slice(0, 10); if (!c.first || d < c.first) c.first = d; if (!c.last || d > c.last) c.last = d; c.days.add(d); }
+    });
+  });
+  Object.values(DMC).forEach(c => c.ids.sort((a, b) => (S.items[a].data?.part || 0) - (S.items[b].data?.part || 0)));
+  return DMC;
+}
+function dmSiblings(id, pool){
+  pool = pool || S.items; const it = pool[id]; if (!it) return [];
+  const k = it.data?.convId; if (!k) return [id];
+  return Object.keys(pool).filter(x => pool[x].type === 'dm' && pool[x].data?.convId === k).sort((a, b) => (pool[a].data?.part || 0) - (pool[b].data?.part || 0));
+}
+function dmAllMessages(id){
+  const ids = dmSiblings(id); const out = [];
+  ids.forEach(x => (S.items[x].data?.messages || []).forEach(m => out.push(m)));
+  return out;
+}
+function dmMember(members, key){ return (members || []).find(m => m.key === key) || {key, name: '알 수 없음', color:'#8A90A2'}; }
+function dmTitle(it){
+  if (it.title) return it.title;
+  const ms = (it.data?.members || []).filter(m => !m.me);
+  return ms.length ? ms.map(m => m.name || m.handle || '상대').join(', ') : 'DM';
+}
+function dmMsgSnippet(m, n=60){
+  if (!m) return '';
+  const t = (m.text || '').replace(/\s+/g, ' ').trim();
+  if (t) return t.length > n ? t.slice(0, n) + '…' : t;
+  if ((m.media || []).length) return (m.media || []).some(x => x.video) ? '동영상' : '사진';
+  if (m.share) return '공유한 게시물';
+  return '';
+}
+const dmDay = (t) => (t || '').slice(0, 10);
+function dmTimeLabel(t){
+  const m = /T(\d{2}):(\d{2})/.exec(t || ''); if (!m) return '';
+  const h = +m[1]; return `${h < 12 ? '오전' : '오후'} ${((h + 11) % 12) + 1}:${m[2]}`;
+}
+function dmDayLabel(d){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ''); if (!m) return '날짜 없음';
+  return `${+m[1]}년 ${+m[2]}월 ${+m[3]}일 (${WD[new Date(+m[1], +m[2] - 1, +m[3]).getDay()]})`;
+}
+function dmLocalISO(iso){
+  if (!iso) return ''; const d = new Date(iso); if (isNaN(d)) return String(iso).slice(0, 16);
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+function dmSplit(msgs){
+  const enc = new TextEncoder(); const sz = msgs.map(m => enc.encode(JSON.stringify(m)).length + 1);
+  if (sz.reduce((x, y) => x + y, 0) <= DM_SPLIT) return [msgs];
+  const parts = []; let cur = [], curSize = 0, curKey = null;
+  msgs.forEach((m, i) => {
+    const k = dmLocalISO(m.t).slice(0, 7) || curKey;
+    if (cur.length && (curSize + sz[i] > DM_SPLIT || (k !== curKey && curSize > DM_SPLIT * .5))){ parts.push(cur); cur = []; curSize = 0; }
+    cur.push(m); curSize += sz[i]; curKey = k;
+  });
+  if (cur.length) parts.push(cur);
+  return parts;
+}
+function dmRefs(msgs){
+  const s = new Set();
+  (msgs || []).forEach(m => { (m.media || []).forEach(x => x.ref && s.add(x.ref)); ((m.share && m.share.media) || []).forEach(x => x.ref && s.add(x.ref)); });
+  return s;
+}
+/* save a whole conversation (re-splitting into parts) */
+async function dmSaveConv(pairId, {convId, members, messages, title, note, source, common, keepIds}){
+  messages = messages.slice(); if (messages.every(m => m.t)) messages.sort((a, b) => a.t.localeCompare(b.t));
+  const old = (keepIds || []).filter(x => S.items[x] || S.trashItems[x]);
+  const prev0 = old.length ? (S.items[old[0]] || S.trashItems[old[0]]) : null;
+  const oldRefs = new Set(); old.forEach(x => dmRefs((S.items[x] || S.trashItems[x]).data?.messages).forEach(r => oldRefs.add(r)));
+  const parts = dmSplit(messages);
+  const ids = parts.map((_, i) => old[i] || uid());
+  const cleanMembers = members.map(m => ({key:m.key, name:(m.name || '').trim(), handle:(m.handle || '').trim().replace(/^@/, ''), color: safeColor(m.color, '#8A90A2'), avatar:m.avatar || '', me: !!m.me, ...(m.xid ? {xid:m.xid} : {})}));
+  for (let i = 0; i < parts.length; i++){
+    const prev = S.items[ids[i]] || S.trashItems[ids[i]] || null;
+    const first = parts[i].find(m => m.t);
+    const it = {...baseItem(pairId, 'dm', prev), ...(prev0 ? {tags:prev0.tags || [], au:prev0.au, cw:prev0.cw, fav:prev0.fav} : {}), ...(common || {}),
+      title: title || '', date: first ? dmDay(dmLocalISO(first.t)) : ((common && common.date) || todayStr()),
+      data:{convId, part:i, parts:parts.length, source: source || 'manual', note: note || '', members: cleanMembers, messages: parts[i]}};
+    if (i > 0){ it.fav = false; }
+    await put('items', ids[i], it);
+  }
+  for (const x of old.slice(parts.length)){ try { await del('items', x); } catch(e){} }
+  const now = dmRefs(messages); dropAssets([...oldRefs].filter(r => !now.has(r)));
+  DMC = null;
+  return ids[0];
+}
+
+/* ---------- DM card ---------- */
+function dmCardHTML(it, p){
+  const d = it.data || {}; const c = dmCache()[d.convId || it.id] || {n:0, media:0};
+  const members = d.members || []; const others = members.filter(m => !m.me);
+  const msgs = (d.messages || []).filter(m => !m.sys).slice(0, 5);
+  const range = c.first ? (c.first === c.last ? fmtDate(c.first) : `${fmtDate(c.first)} – ${fmtDate(c.last)}`) : '';
+  return `<article class="card dmcard" id="it-${esc(it.id)}"><div class="card-body">
+    <div class="dmc-head">
+      <span class="dmc-avs">${others.slice(0, 3).map(m => avatarHTML(m.avatar, m.name || m.handle, m.color, 'sm')).join('')}</span>
+      <div style="min-width:0;flex:1"><span class="typetag">DM${d.source === 'archive' ? ' · 트위터 데이터' : ''}</span>
+        <div class="card-title">${esc(dmTitle(it))}</div></div>
+    </div>
+    <div class="text-meta"><span class="mono">메시지 ${c.n.toLocaleString()}</span>${c.media ? `<span class="mono">사진·영상 ${c.media}</span>` : ''}${range ? `<span class="mono">${esc(range)}</span>` : ''}</div>
+    <div class="dmc-prev" data-act="dm-open" data-id="${esc(it.id)}" role="button" tabindex="0" aria-label="대화 열기">
+      ${msgs.map(m => { const who = dmMember(members, m.s); const thumb = (m.media || [])[0];
+        return `<div class="dmp ${who.me ? 'me' : ''}" style="--mc:${safeColor(who.color, '#8A90A2')}">${thumb && imgSrc(thumb.ref) ? `<span class="dmp-th">${thumbTag(imgSrc(thumb.ref), thumb.video)}</span>` : ''}${m.share ? `<span class="dmp-sh">${I.link}게시물</span>` : ''}${m.text ? `<span class="dmp-t">${esc(dmMsgSnippet(m, 80))}</span>` : ''}</div>`; }).join('')}
+      ${c.n > msgs.length ? `<div class="dmp-more">메시지 ${(c.n - msgs.length).toLocaleString()}개 더</div>` : ''}
+    </div>
+    ${d.note ? `<div class="card-desc" style="color:var(--muted)">${esc(d.note)}</div>` : ''}
+    <div class="card-btns"><button class="btn small" data-act="dm-open" data-id="${esc(it.id)}">${I.reply}대화 열기</button></div>
+  </div>${footHTML(it)}</article>`;
+}
+
+/* ---------- DM viewer ---------- */
+let DMV = null;
+function dmMediaHTML(media, key){
+  const list = (media || []).filter(x => imgSrc(x.ref)); if (!list.length) return '';
+  DMV.sets[key] = list;
+  return `<div class="dm-media n${Math.min(list.length, 4)}">${list.slice(0, 4).map((x, i) => `<button type="button" data-act="dm-lb" data-set="${esc(key)}" data-i="${i}" aria-label="${x.video ? '동영상 재생' : '사진 크게 보기'}">${thumbTag(imgSrc(x.ref), x.video)}${i === 3 && list.length > 4 ? `<span class="more">+${list.length - 4}</span>` : ''}</button>`).join('')}</div>`;
+}
+function dmShareHTML(sh, key){
+  if (!sh) return '';
+  const u = sh.url && /^https?:\/\//.test(sh.url) ? sh.url : '';
+  return `<div class="dm-share">
+    <div class="dm-sh-h">${I.link}<b>${esc(sh.name || (sh.handle ? '@' + sh.handle : '공유한 게시물'))}</b>${sh.handle && sh.name ? `<span class="hint">@${esc(sh.handle)}</span>` : ''}</div>
+    ${sh.text ? `<div class="dm-sh-t">${linkify(sh.text)}</div>` : ''}
+    ${dmMediaHTML(sh.media, key + ':sh')}
+    ${u ? `<a class="dm-sh-a" href="${esc(u)}" target="_blank" rel="noopener noreferrer">게시물 열기 ↗</a>` : ''}
+  </div>`;
+}
+function dmBodyHTML(id){
+  const it = S.items[id]; const members = it.data?.members || [];
+  const msgs = dmAllMessages(id); const byId = {}; msgs.forEach(m => { if (m.id) byId[m.id] = m; });
+  const group = members.filter(m => !m.me).length > 1;
+  let html = '', day = null, open = false;
+  msgs.forEach((m, i) => {
+    const d = dmDay(dmLocalISO(m.t));
+    if (d !== day){ if (open) html += '</section>'; day = d; open = true; html += `<section class="dm-day" data-day="${esc(d)}"><div class="dm-sep"><span>${esc(dmDayLabel(d))}</span></div>`; }
+    if (m.sys){ html += `<div class="dm-sys">${esc(m.sys)}</div>`; return; }
+    const who = dmMember(members, m.s); const prev = msgs[i - 1], next = msgs[i + 1];
+    const near = (a, b) => a && b && !a.sys && !b.sys && a.s === b.s && dmDay(dmLocalISO(a.t)) === dmDay(dmLocalISO(b.t)) && (!a.t || !b.t || Math.abs(new Date(b.t) - new Date(a.t)) < 10 * 60000);
+    const firstG = !near(prev, m), lastG = !near(m, next);
+    const rp = m.reply ? byId[m.reply] : null;
+    const key = `${id}:${m.id || i}`;
+    html += `<div class="dm-row ${who.me ? 'me' : 'them'} ${firstG ? 'g1' : ''} ${lastG ? 'gl' : ''}" data-mid="${esc(m.id || '')}" style="--mc:${safeColor(who.color, '#8A90A2')};--mon:${onColor(safeColor(who.color, '#8A90A2'))}">
+      ${!who.me ? `<span class="dm-av">${firstG ? avatarHTML(who.avatar, who.name || who.handle, who.color, 'sm') : ''}</span>` : ''}
+      <div class="dm-col">
+        ${!who.me && firstG && group ? `<span class="dm-name">${esc(who.name || who.handle || '')}</span>` : ''}
+        ${rp ? `<button type="button" class="dm-rp" data-act="dm-jump" data-mid="${esc(rp.id)}"><span class="dm-rp-w">${esc(dmMember(members, rp.s).name || '')}에게 답장</span><span class="dm-rp-t">${esc(dmMsgSnippet(rp, 70)) || '…'}</span></button>` : (m.reply ? `<span class="dm-rp missing">답장한 메시지가 백업에 없어요</span>` : '')}
+        ${dmMediaHTML(m.media, key)}
+        ${m.share ? dmShareHTML(m.share, key) : ''}
+        ${m.text ? `<div class="dm-b">${linkify(m.text)}</div>` : ''}
+        ${(m.react || []).length ? `<div class="dm-react">${m.react.map(r => `<span>${esc(r)}</span>`).join('')}</div>` : ''}
+        ${lastG && m.t ? `<span class="dm-time">${esc(dmTimeLabel(dmLocalISO(m.t)))}</span>` : ''}
+      </div></div>`;
+  });
+  if (open) html += '</section>';
+  return html || '<div class="empty" style="margin:30px auto;max-width:420px"><p>아직 메시지가 없어요.</p></div>';
+}
+function openDM(id, opts={}){
+  const it0 = S.items[id]; if (!it0) return;
+  if (it0.cw && !S.revealed.has(id)){ confirmBox(`'${it0.cw}' 표시를 해 둔 대화예요. 열어서 볼까요?`, '열기', false).then(ok => { if (ok){ dmSiblings(id).forEach(x => S.revealed.add(x)); schedule(); openDM(id, opts); } }); return; }
+  const firstId = dmSiblings(id)[0] || id;
+  DMV = {id: firstId, sets:{}, hits:[], hi:-1, q:''};
+  const it = S.items[firstId]; const p = S.pairs[it.pairId]; const c = dmCache()[it.data?.convId || firstId] || {n:0};
+  document.documentElement.style.overflow = 'hidden';
+  $('#dm-root').innerHTML = `<div class="dmv" role="dialog" aria-modal="true" aria-label="DM 대화" style="${pairVars(p)}">
+    <div class="dmv-top">
+      <button class="tv-btn" id="dmv-x" aria-label="닫기">${I.left}</button>
+      <div class="dmv-ttl"><b>${esc(dmTitle(it))}</b><span class="hint">메시지 ${c.n.toLocaleString()}개</span></div>
+      <label class="dmv-q search" for="dmv-q">${I.search}<input id="dmv-q" type="search" placeholder="대화에서 찾기" autocomplete="off"><span class="mono hint" id="dmv-qn"></span></label>
+      <button class="tv-btn" id="dmv-qp" aria-label="이전 찾은 곳">${I.arrowUp}</button><button class="tv-btn" id="dmv-qn2" aria-label="다음 찾은 곳">${I.arrowDown}</button>
+      <input type="date" class="inp dmv-date" id="dmv-date" aria-label="날짜로 이동">
+      ${S.canWrite ? `<button class="tv-btn" id="dmv-edit" aria-label="대화 고치기" title="고치기">${I.edit}</button>` : ''}
+    </div>
+    <div class="dmv-scroll" id="dmv-scroll"><div class="dmv-list" id="dmv-list">${dmBodyHTML(firstId)}</div></div>
+    <button class="dmv-bottom" id="dmv-bottom" aria-label="맨 아래로">${I.arrowDown}</button>
+  </div>`;
+  const sc = $('#dmv-scroll');
+  $('#dmv-x').onclick = closeDM;
+  const ed = $('#dmv-edit'); if (ed) ed.onclick = () => { closeDM(); dmForm(it.pairId, firstId); };
+  $('#dmv-bottom').onclick = () => { sc.scrollTop = sc.scrollHeight; };
+  $('#dmv-date').addEventListener('change', e => { const v = e.target.value; if (!v) return; const ds = $$('#dmv-list .dm-day'); const t = ds.find(x => x.dataset.day >= v) || ds[ds.length - 1]; if (t) t.scrollIntoView({block:'start'}); });
+  const qIn = $('#dmv-q'); let qT;
+  const runQ = () => {
+    $$('#dmv-list .dm-row.hit').forEach(x => x.classList.remove('hit', 'cur'));
+    const q = qIn.value.trim().toLowerCase(); DMV.q = q; DMV.hits = []; DMV.hi = -1;
+    if (!q){ $('#dmv-qn').textContent = ''; return; }
+    $$('#dmv-list .dm-row').forEach(r => { if (r.textContent.toLowerCase().includes(q)){ r.classList.add('hit'); DMV.hits.push(r); } });
+    $('#dmv-qn').textContent = DMV.hits.length ? `0/${DMV.hits.length}` : '0';
+    if (DMV.hits.length) dmHitGo(1);
+  };
+  qIn.addEventListener('input', () => { clearTimeout(qT); qT = setTimeout(runQ, 220); });
+  qIn.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); if (DMV.q !== qIn.value.trim().toLowerCase()) runQ(); else dmHitGo(e.shiftKey ? -1 : 1); } });
+  $('#dmv-qp').onclick = () => dmHitGo(-1); $('#dmv-qn2').onclick = () => dmHitGo(1);
+  requestAnimationFrame(() => {
+    let target = null;
+    if (opts.msgId) target = $(`#dmv-list .dm-row[data-mid="${CSS.escape(opts.msgId)}"]`);
+    if (!target && opts.date) target = $$('#dmv-list .dm-day').find(x => x.dataset.day >= opts.date);
+    if (!target && id !== firstId){ const m = (S.items[id].data?.messages || [])[0]; if (m && m.id) target = $(`#dmv-list .dm-row[data-mid="${CSS.escape(m.id)}"]`); }
+    if (target){ target.scrollIntoView({block: opts.msgId ? 'center' : 'start'}); if (opts.msgId) target.classList.add('flash'); }
+  });
+  setTimeout(() => $('#dmv-x') && $('#dmv-x').focus({preventScroll:true}), 30);
+}
+function dmHitGo(d){
+  if (!DMV || !DMV.hits.length) return;
+  if (DMV.hi >= 0) DMV.hits[DMV.hi].classList.remove('cur');
+  DMV.hi = (DMV.hi + d + DMV.hits.length) % DMV.hits.length;
+  const r = DMV.hits[DMV.hi]; r.classList.add('cur'); r.scrollIntoView({block:'center'});
+  $('#dmv-qn').textContent = `${DMV.hi + 1}/${DMV.hits.length}`;
+}
+function closeDM(){ DMV = null; $('#dm-root').innerHTML = ''; document.documentElement.style.overflow = ''; }
+document.addEventListener('click', e => {
+  if (!DMV) return;
+  const b = e.target.closest('[data-act="dm-lb"]');
+  if (b){ e.preventDefault(); e.stopPropagation(); LB_SETS[b.dataset.set] = DMV.sets[b.dataset.set]; openLB(b.dataset.set, +b.dataset.i, null); return; }
+  const j = e.target.closest('[data-act="dm-jump"]');
+  if (j && $('#dm-root').contains(j)){ e.preventDefault(); e.stopPropagation(); const t = $(`#dmv-list .dm-row[data-mid="${CSS.escape(j.dataset.mid)}"]`); if (t){ t.scrollIntoView({block:'center'}); t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); } }
+}, true);
+document.addEventListener('keydown', e => {
+  if (!DMV || $('#lb-root').innerHTML || $('#modal-root').innerHTML || $('#confirm-root').innerHTML) return;
+  if (e.key === 'Escape'){ e.preventDefault(); e.stopImmediatePropagation(); if (document.activeElement && document.activeElement.id === 'dmv-q' && document.activeElement.value){ document.activeElement.value = ''; document.activeElement.dispatchEvent(new Event('input')); return; } closeDM(); }
+}, true);
+
+/* ---------- DM paste parser ---------- */
+function dmParseTime(line){
+  const m = /^\s*(\d{4})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})\s*[.일]?\s*(?:\([^)]*\))?\s*(?:(오전|오후|AM|PM|am|pm)?\s*(\d{1,2})\s*[:시]\s*(\d{2})\s*분?\s*(오전|오후|AM|PM|am|pm)?)?\s*$/.exec(line || '');
+  if (!m) return null;
+  let h = m[5] !== undefined ? +m[5] : 0; const ap = m[4] || m[7];
+  if (ap){ if (/오후|pm/i.test(ap) && h < 12) h += 12; if (/오전|am/i.test(ap) && h === 12) h = 0; }
+  return `${m[1]}-${pad(+m[2])}-${pad(+m[3])}T${pad(h)}:${m[6] || '00'}`;
+}
+function dmParsePaste(text, members){
+  const out = []; let cur = null; let time = '';
+  const find = (name) => { const n = name.trim().replace(/^@/, '').toLowerCase(); return members.find(m => (m.name || '').toLowerCase() === n || (m.handle || '').toLowerCase() === n); };
+  String(text || '').replace(/\r/g, '').split('\n').forEach(line => {
+    const t = dmParseTime(line); if (t){ time = t; cur = null; return; }
+    const m = /^\s*([^:：\n]{1,30}?)\s*[:：]\s?(.*)$/.exec(line);
+    if (m && !/^https?$/i.test(m[1].trim())){
+      let mem = find(m[1]);
+      if (!mem){ mem = {key: 'p' + uid(), name: m[1].trim(), handle:'', color: AU_COLORS[members.length % AU_COLORS.length], avatar:'', me:false}; members.push(mem); }
+      cur = {id: 'm' + uid(), s: mem.key, t: time ? new Date(time).toISOString() : '', text: m[2], media:[]}; out.push(cur); return;
+    }
+    if (cur){ if (line.trim() || cur.text) cur.text += '\n' + line; }
+  });
+  out.forEach(m => { m.text = m.text.replace(/\n+$/, ''); });
+  return out.filter(m => m.text.trim());
+}
+
+/* ---------- DM composer ---------- */
+const newDmMsg = () => ({id: 'm' + uid(), s: '', t: '', text: '', media: [], reply: '', share: null, react: []});
+function dmForm(pairId, id){
+  const p = S.pairs[pairId]; const ids = id ? dmSiblings(id) : []; const it0 = id ? S.items[ids[0] || id] : null;
+  const {c1, c2} = pairColors(p);
+  const meDef = (S.site && S.site.dmMe) || {};
+  const st = {
+    convId: it0 ? (it0.data?.convId || ids[0]) : 'c' + uid(),
+    members: it0 ? clone(it0.data.members || []) : [{key:'me', name: meDef.name || '나', handle: meDef.handle || '', color: c1, avatar: meDef.avatar || '', me:true}, {key:'p1', name:'상대', handle:'', color: c2, avatar:'', me:false}],
+    msgs: it0 ? clone(dmAllMessages(ids[0] || id)) : [],
+    cur: newDmMsg(), editIdx: -1,
+  };
+  st.cur.s = (st.members.find(m => !m.me) || st.members[0]).key;
+  openModal({title: it0 ? 'DM 고치기' : 'DM 넣기', wide:true, body:`
+    <div class="field"><label for="dm-title">대화 이름 (선택)</label><input type="text" id="dm-title" placeholder="비워 두면 상대 이름으로 보여요" value="${esc(it0?.title || '')}"></div>
+    <details class="czg" ${it0 ? '' : 'open'}><summary>대화한 사람</summary><div class="czb"><div id="dm-mems" class="grouplist"></div>
+      <button type="button" class="btn small" id="dm-addmem" style="align-self:flex-start">${I.plus}사람 추가 (단체 DM)</button></div></details>
+    <div class="dm-ed">
+      <div class="dm-edlist" id="dm-list"></div>
+      <div class="dm-bar">
+        <div class="dm-bar-top"><div class="seg" id="dm-who"></div><input type="datetime-local" class="inp dm-time-in" id="dm-t" aria-label="보낸 시각"></div>
+        <div id="dm-rpbox"></div>
+        <textarea id="dm-text" rows="2" class="cmp-ta" placeholder="메시지 (Ctrl+Enter로 넣기)"></textarea>
+        <div id="dm-curmedia"></div>
+        <div id="dm-sharebox"></div>
+        <div class="cmp-tools main" style="padding-bottom:4px">
+          <label class="cmp-tool" for="dm-file">${I.image}<span>사진·동영상</span></label><input type="file" id="dm-file" class="sr" accept="image/*,video/*" multiple>
+          <button type="button" class="cmp-tool" id="dm-shbtn">${I.link}<span>게시물 공유</span></button>
+          <input class="inp dm-react-in" id="dm-react" placeholder="반응 ❤️" aria-label="반응 이모지" maxlength="12">
+          <span class="cmp-sp"></span>
+          <button type="button" class="btn small" id="dm-cancel-ed" hidden>그만 고치기</button>
+          <button type="button" class="btn small primary" id="dm-send">${I.plus}넣기</button>
+        </div>
+      </div>
+    </div>
+    <details class="czg"><summary>대화 붙여넣기</summary><div class="czb">
+      <textarea class="inp" id="dm-paste" rows="6" placeholder="이름: 메시지&#10;상대: 답장&#10;&#10;2024.03.02 21:41 처럼 날짜만 있는 줄을 넣으면 그 뒤 메시지 시각으로 써요."></textarea>
+      <button type="button" class="btn small" id="dm-pasteok" style="align-self:flex-start">메시지로 나누기</button></div></details>
+    <details class="czg"><summary>날짜 · AU · 태그 · 메모</summary><div class="czb">
+      ${commonFields(it0, pairId)}
+      <div class="field"><label for="dm-note">메모 (선택)</label><textarea id="dm-note" rows="2">${esc(it0?.data?.note || '')}</textarea></div>
+    </div></details>`,
+    foot:`<span class="hint left" style="align-self:center" id="dm-count"></span><button class="btn" data-m="cancel">취소</button><button class="btn primary" id="dm-save">저장</button>`,
+    onMount(root){
+      const memBox = $('#dm-mems', root), list = $('#dm-list', root), text = $('#dm-text', root);
+      const grow = () => { text.style.height = 'auto'; text.style.height = Math.min(text.scrollHeight + 2, 260) + 'px'; };
+      const drawMembers = () => {
+        memBox.innerHTML = st.members.map((m, i) => `<div class="grouprow dm-mem" style="flex-wrap:wrap">
+          <label class="avpick" for="dm-av-${i}" title="프로필 사진" style="width:40px;height:40px">${m.avPrev || imgSrc(m.avatar) ? `<img src="${esc(m.avPrev || imgSrc(m.avatar))}" alt="">` : I.plus}</label><input type="file" id="dm-av-${i}" class="sr" accept="image/*" data-mav="${i}">
+          <input type="color" class="colorin" data-mk="color" data-mi="${i}" value="${esc(safeColor(m.color))}" title="말풍선 색">
+          <input class="inp" data-mk="name" data-mi="${i}" placeholder="이름" value="${esc(m.name || '')}" style="flex:1 1 110px;min-width:0">
+          <input class="inp" data-mk="handle" data-mi="${i}" placeholder="아이디 (선택)" value="${esc(m.handle || '')}" style="flex:1 1 110px;min-width:0">
+          <label class="check-inline" style="font-size:13px"><input type="radio" name="dm-me" data-mme="${i}" ${m.me ? 'checked' : ''}>나</label>
+          ${st.members.length > 2 ? `<button type="button" class="mini" data-mrm="${i}" title="빼기">${I.x}</button>` : ''}</div>`).join('');
+      };
+      const drawWho = () => {
+        $('#dm-who', root).innerHTML = st.members.map(m => `<button type="button" data-who="${esc(m.key)}" class="${st.cur.s === m.key ? 'on' : ''}" style="--mc:${safeColor(m.color)}"><span class="dot" style="--dc:${safeColor(m.color)}"></span>${esc(m.name || m.handle || '?')}${m.me ? ' (나)' : ''}</button>`).join('');
+      };
+      const mediaThumbs = (arr, attr) => arr.length ? `<div class="cmp-media n${Math.min(arr.length, 4)}">${arr.map((x, j) => `<span class="cmp-img">${isVid(x) ? thumbTag(x.preview || imgSrc(x.ref), true) : `<img src="${esc(x.preview || imgSrc(x.ref))}" alt="">`}<button type="button" ${attr}="${j}" aria-label="빼기">${I.x}</button></span>`).join('')}</div>` : '';
+      const drawCur = () => {
+        const c = st.cur;
+        const rp = c.reply ? st.msgs.find(m => m.id === c.reply) : null;
+        $('#dm-rpbox', root).innerHTML = rp ? `<div class="dm-rpbar"><span>↳ <b>${esc(dmMember(st.members, rp.s).name || '')}</b>에게 답장 · ${esc(dmMsgSnippet(rp, 50))}</span><button type="button" class="mini" id="dm-rpx" aria-label="답장 취소">${I.x}</button></div>` : '';
+        $('#dm-curmedia', root).innerHTML = mediaThumbs(c.media, 'data-cmx');
+        $('#dm-sharebox', root).innerHTML = c.share ? `<div class="dm-shed"><div class="cmp-lbl">${I.link}공유한 게시물<button type="button" class="mini" id="dm-shx" aria-label="공유 빼기">${I.x}</button></div>
+          <div class="row2"><input class="inp" data-sk="name" placeholder="이름" value="${esc(c.share.name || '')}"><input class="inp" data-sk="handle" placeholder="아이디" value="${esc(c.share.handle || '')}"></div>
+          <input class="inp" data-sk="url" type="url" placeholder="게시물 링크 (선택) https://x.com/…" value="${esc(c.share.url || '')}">
+          <textarea class="inp" data-sk="text" rows="2" placeholder="게시물 내용 (선택)">${esc(c.share.text || '')}</textarea>
+          ${mediaThumbs(c.share.media || [], 'data-smx')}
+          <label class="cmp-tool" for="dm-shfile" style="align-self:flex-start">${I.image}<span>게시물 사진</span></label><input type="file" id="dm-shfile" class="sr" accept="image/*,video/*" multiple></div>` : '';
+        $('#dm-shbtn', root).hidden = !!c.share;
+        $('#dm-send', root).innerHTML = st.editIdx >= 0 ? `${I.edit}고치기 완료` : `${I.plus}넣기`;
+        $('#dm-cancel-ed', root).hidden = st.editIdx < 0;
+        drawWho();
+      };
+      const drawList = (scroll) => {
+        const byId = {}; st.msgs.forEach(m => byId[m.id] = m);
+        list.innerHTML = st.msgs.length ? st.msgs.map((m, i) => {
+          const who = dmMember(st.members, m.s); const rp = m.reply ? byId[m.reply] : null; const d = dmDay(dmLocalISO(m.t)); const pd = i ? dmDay(dmLocalISO(st.msgs[i - 1].t)) : null;
+          return `${d !== pd ? `<div class="dm-sep sm"><span>${esc(dmDayLabel(d))}</span></div>` : ''}<div class="dme ${who.me ? 'me' : ''} ${st.editIdx === i ? 'editing' : ''}" style="--mc:${safeColor(who.color)};--mon:${onColor(safeColor(who.color))}">
+            <div class="dme-b">
+              ${!who.me ? `<span class="dme-n">${esc(who.name || '')}</span>` : ''}
+              ${rp ? `<span class="dm-rp sm"><span class="dm-rp-t">↳ ${esc(dmMsgSnippet(rp, 40))}</span></span>` : ''}
+              ${(m.media || []).length ? `<span class="dme-m">${(m.media || []).slice(0, 4).map(x => `<span class="dme-th">${thumbTag(x.preview || imgSrc(x.ref), isVid(x))}</span>`).join('')}</span>` : ''}
+              ${m.share ? `<span class="dm-sh-mini">${I.link}${esc(m.share.name || m.share.handle || '공유한 게시물')}${m.share.text ? ` · ${esc(m.share.text.slice(0, 40))}` : ''}</span>` : ''}
+              ${m.text ? `<span class="dme-t">${esc(m.text)}</span>` : ''}
+              ${(m.react || []).length ? `<span class="dm-react sm">${m.react.map(esc).join(' ')}</span>` : ''}
+            </div>
+            <div class="dme-a"><span class="mono hint">${esc(dmTimeLabel(dmLocalISO(m.t)))}</span>
+              <button type="button" class="mini" data-dop="reply" data-i="${i}" title="이 메시지에 답장">${I.reply}</button>
+              <button type="button" class="mini" data-dop="edit" data-i="${i}" title="고치기">${I.edit}</button>
+              <button type="button" class="mini" data-dop="up" data-i="${i}" title="위로" ${i ? '' : 'disabled'}>${I.arrowUp}</button>
+              <button type="button" class="mini" data-dop="rm" data-i="${i}" title="빼기">${I.trash}</button></div>
+          </div>`; }).join('') : '<div class="dm-howto"><b>DM을 하나씩 옮겨 적어요</b><span>1. 아래에서 보낸 사람(나 / 상대)을 골라요</span><span>2. 메시지를 쓰고 <b>넣기</b> (Ctrl+Enter)</span><span>3. 사진·동영상, 공유한 게시물, 반응도 같이 붙일 수 있어요</span><span>4. 말풍선 옆 답장 버튼을 누르면 그 메시지에 답한 메시지로 넣어요</span></div>';
+        $('#dm-count', root).textContent = st.msgs.length ? `메시지 ${st.msgs.length}개` : '';
+        if (scroll) list.scrollTop = list.scrollHeight;
+      };
+      const syncMembers = () => $$('[data-mk]', memBox).forEach(el => { st.members[+el.dataset.mi][el.dataset.mk] = el.value; });
+      memBox.addEventListener('input', () => { syncMembers(); drawWho(); });
+      memBox.addEventListener('change', e => {
+        const el = e.target;
+        if (el.dataset.mme !== undefined){ st.members.forEach((m, i) => m.me = i === +el.dataset.mme); drawWho(); drawList(); }
+        if (el.dataset.mav !== undefined && el.files[0]){ syncMembers(); const m = st.members[+el.dataset.mav]; m.avFile = el.files[0]; m.avPrev = URL.createObjectURL(el.files[0]); drawMembers(); }
+        syncMembers(); drawList();
+      });
+      memBox.addEventListener('click', e => {
+        const b = e.target.closest('[data-mrm]'); if (!b) return; const m = st.members[+b.dataset.mrm];
+        if (st.msgs.some(x => x.s === m.key)){ toast('이 사람이 보낸 메시지가 있어서 뺄 수 없어요.'); return; }
+        syncMembers(); st.members.splice(+b.dataset.mrm, 1); if (!st.members.some(x => x.me)) st.members[0].me = true; if (st.cur.s === m.key) st.cur.s = st.members[0].key; drawMembers(); drawWho();
+      });
+      $('#dm-addmem', root).onclick = () => { syncMembers(); st.members.push({key:'p' + uid(), name:'', handle:'', color: AU_COLORS[st.members.length % AU_COLORS.length], avatar:'', me:false}); drawMembers(); drawWho(); };
+      $('#dm-who', root).addEventListener('click', e => { const b = e.target.closest('[data-who]'); if (!b) return; st.cur.s = b.dataset.who; drawWho(); text.focus(); });
+      const addMedia = (arr, files) => { const ok = files.filter(isMediaFile); ok.forEach(f => arr.push({file:f, preview:URL.createObjectURL(f), video:isVideoFile(f)})); if (files.length && !ok.length) toast('사진이나 동영상 파일을 골라 주세요.'); };
+      $('#dm-file', root).addEventListener('change', e => { addMedia(st.cur.media, Array.from(e.target.files || [])); e.target.value = ''; drawCur(); });
+      text.addEventListener('input', () => { st.cur.text = text.value; grow(); });
+      text.addEventListener('paste', e => { const fs = Array.from((e.clipboardData && e.clipboardData.files) || []).filter(isMediaFile); if (fs.length){ e.preventDefault(); addMedia(st.cur.media, fs); drawCur(); } });
+      text.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); $('#dm-send', root).click(); } });
+      const bar = $('.dm-bar', root);
+      bar.addEventListener('dragover', e => { e.preventDefault(); bar.classList.add('over'); });
+      bar.addEventListener('dragleave', e => { if (!bar.contains(e.relatedTarget)) bar.classList.remove('over'); });
+      bar.addEventListener('drop', e => { e.preventDefault(); bar.classList.remove('over'); addMedia(st.cur.media, Array.from(e.dataTransfer.files || [])); drawCur(); });
+      $('#dm-t', root).addEventListener('change', e => { st.cur.t = e.target.value ? new Date(e.target.value).toISOString() : ''; });
+      $('#dm-react', root).addEventListener('input', e => { st.cur.react = e.target.value.trim() ? e.target.value.trim().split(/\s+/) : []; });
+      $('#dm-shbtn', root).onclick = () => { st.cur.share = {name:'', handle:'', url:'', text:'', media:[]}; drawCur(); };
+      bar.addEventListener('input', e => { const k = e.target.dataset.sk; if (k && st.cur.share){ st.cur.share[k] = e.target.value; if (k === 'url'){ const mm = /(?:twitter|x)\.com\/([^\/?#]+)\/status/.exec(e.target.value); if (mm && !st.cur.share.handle){ st.cur.share.handle = mm[1]; const h = $('[data-sk="handle"]', bar); if (h) h.value = mm[1]; } } } });
+      bar.addEventListener('change', e => { if (e.target.id === 'dm-shfile'){ addMedia(st.cur.share.media, Array.from(e.target.files || [])); e.target.value = ''; drawCur(); } });
+      bar.addEventListener('click', e => {
+        const t = e.target.closest('button'); if (!t) return;
+        if (t.id === 'dm-rpx'){ st.cur.reply = ''; drawCur(); }
+        if (t.id === 'dm-shx'){ st.cur.share = null; drawCur(); }
+        if (t.dataset.cmx !== undefined){ st.cur.media.splice(+t.dataset.cmx, 1); drawCur(); }
+        if (t.dataset.smx !== undefined){ st.cur.share.media.splice(+t.dataset.smx, 1); drawCur(); }
+      });
+      const loadCur = (m) => {
+        st.cur = clone(m); st.cur.media = (m.media || []).map(x => ({...x})); if (m.share) st.cur.share = {...m.share, media:(m.share.media || []).map(x => ({...x}))};
+        text.value = st.cur.text || ''; grow(); $('#dm-t', root).value = dmLocalISO(st.cur.t); $('#dm-react', root).value = (st.cur.react || []).join(' '); drawCur();
+      };
+      const resetCur = (keepWho) => {
+        const s = keepWho || st.cur.s; const last = st.msgs[st.msgs.length - 1];
+        st.cur = newDmMsg(); st.cur.s = s; st.editIdx = -1;
+        text.value = ''; grow(); $('#dm-react', root).value = '';
+        if (last && last.t){ const d = new Date(last.t); d.setMinutes(d.getMinutes() + 1); st.cur.t = d.toISOString(); $('#dm-t', root).value = dmLocalISO(st.cur.t); }
+        drawCur();
+      };
+      $('#dm-send', root).onclick = () => {
+        const c = st.cur; c.text = text.value;
+        if (!c.text.trim() && !c.media.length && !c.share){ toast('메시지, 사진, 공유한 게시물 중 하나는 넣어 주세요.'); text.focus(); return; }
+        const m = {id:c.id, s:c.s, t:c.t || '', text:c.text.replace(/\s+$/, ''), media:c.media, ...(c.reply ? {reply:c.reply} : {}), ...(c.share ? {share:c.share} : {}), ...((c.react || []).length ? {react:c.react} : {})};
+        const otherKey = (st.members.find(x => x.key !== c.s) || {}).key;
+        if (st.editIdx >= 0){ st.msgs[st.editIdx] = m; resetCur(c.s); drawList(); }
+        else { st.msgs.push(m); resetCur(st.members.length === 2 ? otherKey : c.s); drawList(true); }
+        text.focus();
+      };
+      $('#dm-cancel-ed', root).onclick = () => { resetCur(); drawList(); };
+      list.addEventListener('click', e => {
+        const b = e.target.closest('[data-dop]'); if (!b) return; const i = +b.dataset.i; const op = b.dataset.dop;
+        if (op === 'reply'){ st.cur.reply = st.msgs[i].id; drawCur(); text.focus(); return; }
+        if (op === 'edit'){ st.editIdx = i; loadCur(st.msgs[i]); drawList(); text.focus(); return; }
+        if (op === 'up' && i > 0){ [st.msgs[i - 1], st.msgs[i]] = [st.msgs[i], st.msgs[i - 1]]; const a = st.msgs[i - 1], z = st.msgs[i]; if (a.t && z.t && a.t > z.t){ const tt = a.t; a.t = z.t; z.t = tt; } }
+        if (op === 'rm'){ const gone = st.msgs.splice(i, 1)[0]; st.msgs.forEach(m => { if (m.reply === gone.id) delete m.reply; }); if (st.editIdx === i) resetCur(); }
+        drawList();
+      });
+      $('#dm-pasteok', root).onclick = () => {
+        syncMembers(); const msgs = dmParsePaste($('#dm-paste', root).value, st.members); if (!msgs.length){ toast("'이름: 메시지' 모양의 줄을 찾지 못했어요."); return; }
+        st.msgs.push(...msgs); $('#dm-paste', root).value = ''; drawMembers(); drawList(true); toast(`메시지 ${msgs.length}개를 넣었어요.`);
+      };
+      
+      drawMembers(); resetCur(st.cur.s); drawList(true); grow();
+      $('[data-m=cancel]', root).onclick = () => closeModal();
+      $('#dm-save', root).onclick = async (ev) => {
+        const btn = ev.currentTarget; syncMembers();
+        if (st.cur.text.trim() || st.cur.media.length || st.cur.share){ if (!await confirmBox('입력 칸에 아직 넣지 않은 메시지가 있어요. 넣고 저장할까요?', '넣고 저장', false)) return; $('#dm-send', root).click(); }
+        if (!st.msgs.length){ toast('메시지를 하나 이상 넣어 주세요.'); return; }
+        try {
+          setBusy(btn, '저장 중…');
+          const pend = []; st.msgs.forEach(m => { (m.media || []).forEach(x => x.file && pend.push(x)); ((m.share && m.share.media) || []).forEach(x => x.file && pend.push(x)); });
+          for (const m of st.members){ if (m.avFile){ pend.push(m); } }
+          let n = 0;
+          for (const x of pend){ n++; setBusy(btn); setBusy(btn, `올리는 중 ${n}/${pend.length}`); if (x.avFile){ x.avatar = await uploadFile(x.avFile); delete x.avFile; } else { x.ref = await uploadFile(x.file); delete x.file; } }
+          const cleanM = (arr) => (arr || []).filter(x => x.ref).map(x => ({ref:x.ref, ...(x.video ? {video:true} : {})}));
+          const messages = st.msgs.map(m => { const o = {id:m.id, s:m.s, t:m.t || '', text:m.text || '', media: cleanM(m.media)}; if (m.reply) o.reply = m.reply; if (m.share) o.share = {name:(m.share.name || '').trim(), handle:(m.share.handle || '').trim().replace(/^@/, ''), url:(m.share.url || '').trim(), text:m.share.text || '', media: cleanM(m.share.media)}; if ((m.react || []).length) o.react = m.react; if (m.sys) o.sys = m.sys; return o; });
+          const common = await readCommonA(root, pairId);
+          const me = st.members.find(m => m.me);
+          if (me && me.name && (!S.site.dmMe || S.site.dmMe.name !== me.name || S.site.dmMe.handle !== me.handle)){ try { await put('site', 'main', {...clone(S.site), dmMe:{name:me.name, handle:me.handle || '', avatar:me.avatar || ''}}); } catch(e){} }
+          setBusy(btn); setBusy(btn, '저장 중…');
+          await dmSaveConv(pairId, {convId: st.convId, members: st.members, messages, title: $('#dm-title', root).value.trim(), note: $('#dm-note', root).value, source: it0?.data?.source || 'manual', common, keepIds: ids});
+          closeModal(); toast('DM을 저장했어요.');
+        } catch(e){ setBusy(btn); toast(errText(e)); }
+      };
+    }});
+}
+
+/* ---------- Twitter archive import ---------- */
+function ytdParse(text){
+  const i = text.indexOf('='); if (i < 0) throw new Error('ytd');
+  return JSON.parse(text.slice(i + 1).trim().replace(/;\s*$/, ''));
+}
+async function dmReadArchive(files, zip){
+  const dmFiles = [], acc = []; const media = {};
+  const addMedia = (name, get, size) => { const mm = /^(\d+)-(.+)$/.exec(name); if (!mm) return; (media[mm[1]] = media[mm[1]] || []).push({name, get, size}); };
+  if (zip){
+    zip.forEach((path, f) => {
+      if (f.dir) return; const base = path.split('/').pop();
+      if (/(^|\/)direct-messages(-group)?(-part\d+)?\.js$/.test(path)) dmFiles.push({path, text: () => f.async('string'), group: /-group/.test(base)});
+      else if (/(^|\/)account\.js$/.test(path)) acc.push(() => f.async('string'));
+      else if (/direct_messages(_group)?_media\//.test(path)) addMedia(base, async () => { const b = await f.async('blob'); return new File([b], base, {type: mimeOf(base)}); });
+    });
+  } else {
+    files.forEach(f => {
+      const path = f.webkitRelativePath || f.name; const base = f.name;
+      if (/direct-messages(-group)?(-part\d+)?\.js$/.test(base)) dmFiles.push({path, text: () => f.text(), group: /-group/.test(base)});
+      else if (/^account\.js$/.test(base)) acc.push(() => f.text());
+      else if (/direct_messages(_group)?_media\//.test(path) || (!f.webkitRelativePath && /^\d+-.+\.(jpe?g|png|gif|webp|mp4|mov)$/i.test(base))) addMedia(base, async () => f, f.size);
+    });
+  }
+  if (!dmFiles.length) throw new Error('nodm');
+  let me = null;
+  for (const a of acc){ try { const j = ytdParse(await a()); const x = (j[0] || {}).account; if (x) me = {id: x.accountId, handle: x.username, name: x.accountDisplayName || x.username}; } catch(e){} }
+  const convs = {};
+  for (const df of dmFiles){
+    let j; try { j = ytdParse(await df.text()); } catch(e){ continue; }
+    j.forEach(row => {
+      const c = row.dmConversation; if (!c) return;
+      const cv = convs[c.conversationId] = convs[c.conversationId] || {id: c.conversationId, group: df.group, raw:[], ids:new Set()};
+      (c.messages || []).forEach(x => cv.raw.push(x));
+    });
+  }
+  Object.values(convs).forEach(cv => {
+    const msgs = []; const people = new Set(); let name = '';
+    cv.raw.forEach(x => {
+      const mc = x.messageCreate;
+      if (mc){
+        people.add(String(mc.senderId)); if (mc.recipientId) people.add(String(mc.recipientId));
+        msgs.push({kind:'msg', raw: mc, t: mc.createdAt || ''});
+      } else {
+        const k = Object.keys(x)[0]; const v = x[k] || {};
+        if (k === 'conversationNameUpdate'){ name = v.name || name; msgs.push({kind:'sys', t: v.createdAt || '', text: `대화 이름이 '${v.name || ''}'(으)로 바뀌었어요`}); }
+        else if (k === 'participantsJoin' || k === 'joinConversation'){ (v.userIds || []).forEach(u => people.add(String(u))); msgs.push({kind:'sys', t: v.createdAt || '', text: '새 참여자가 들어왔어요'}); }
+        else if (k === 'participantsLeave'){ msgs.push({kind:'sys', t: v.createdAt || '', text: '참여자가 나갔어요'}); }
+      }
+    });
+    msgs.sort((a, b) => String(a.t).localeCompare(String(b.t)));
+    cv.msgs = msgs; cv.name = name; cv.people = [...people].filter(Boolean);
+    const real = msgs.filter(m => m.kind === 'msg');
+    cv.count = real.length; cv.first = (real[0] || {}).t || ''; cv.last = (real[real.length - 1] || {}).t || '';
+    cv.mediaCount = real.reduce((n, m) => n + (m.raw.mediaUrls || []).length, 0);
+    cv.preview = ((real[real.length - 1] || {}).raw || {}).text || '';
+    delete cv.raw;
+  });
+  if (!me){
+    const cnt = {}; Object.values(convs).forEach(cv => cv.people.forEach(p => cnt[p] = (cnt[p] || 0) + 1));
+    const top = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0]; if (top) me = {id: top[0], handle:'', name:'나'};
+  }
+  return {me, convs: Object.values(convs).filter(cv => cv.count).sort((a, b) => String(b.last).localeCompare(String(a.last))), media};
+}
+function mimeOf(name){ const e = extOf(name); return {jpg:'image/jpeg', jpeg:'image/jpeg', png:'image/png', gif:'image/gif', webp:'image/webp', mp4:'video/mp4', mov:'video/quicktime', webm:'video/webm'}[e] || 'application/octet-stream'; }
+function dmFromArchiveMsg(raw, keyOf){
+  let text = raw.text || ''; let share = null;
+  (raw.urls || []).forEach(u => {
+    const ex = u.expanded || ''; const sm = /^https?:\/\/(?:www\.|mobile\.)?(?:twitter|x)\.com\/([^\/?#]+)\/status(?:es)?\/(\d+)/.exec(ex);
+    if (sm && !share){ share = {name:'', handle: sm[1] === 'i' ? '' : sm[1], url: `https://x.com/${sm[1]}/status/${sm[2]}`, text:'', media:[]}; text = text.split(u.url).join(''); }
+    else if (u.url) text = text.split(u.url).join(ex || u.url);
+  });
+  if ((raw.mediaUrls || []).length) text = text.replace(/\s*https:\/\/t\.co\/\w+\s*$/g, '');
+  text = text.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
+  const react = (raw.reactions || []).map(r => DM_REACT[String(r.reactionKey || '').toLowerCase()] || (/[^\x00-\x7f]/.test(r.reactionKey || '') ? r.reactionKey : '❤️'));
+  const rep = raw.replyData?.messageId || raw.inReplyToMessageId || raw.replyToMessageId || raw.reply?.messageId || '';
+  return {id: String(raw.id), s: keyOf(String(raw.senderId)), t: raw.createdAt || '', text, media:[], ...(rep ? {reply: String(rep)} : {}), ...(share ? {share} : {}), ...(react.length ? {react} : {})};
+}
+function dmArchiveImport(pairId){
+  closeModal(true);
+  const st = {files:null, zip:null, data:null, names: {...((S.site && S.site.dmNames) || {})}, pick: new Set(), busy:false};
+  const p = S.pairs[pairId]; const {c1, c2} = pairColors(p);
+  openModal({title:'트위터 데이터에서 DM 불러오기', wide:true, body:`
+    <details class="czg"><summary>트위터 데이터 받는 법</summary><div class="czb" style="font-size:13px;gap:6px">
+      <div>1. X(트위터) 앱이나 웹에서 <b>설정 › 내 계정 › 데이터 아카이브 다운로드</b>를 눌러 요청해요. 준비되면 알림이 오고, 하루쯤 걸릴 수 있어요.</div>
+      <div>2. 받은 .zip 파일의 압축을 풀어요.</div>
+      <div>3. 아래 <b>폴더 고르기</b>로 압축을 푼 폴더를 통째로 골라요. DM 내용과 사진·동영상만 골라서 읽고, 다른 파일은 읽지 않아요.</div>
+      <div class="hint">.zip을 그대로 넣어도 되지만, 파일이 크면 브라우저가 느려질 수 있어요. 데이터 파일은 이 브라우저 안에서만 읽고 어디에도 보내지 않아요.</div>
+    </div></details>
+    <div class="drop docdrop" id="ar-drop">
+      <b>압축을 푼 트위터 데이터 폴더를 골라요</b>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+        <label class="btn small primary" for="ar-dir">${I.folder}폴더 고르기</label><input type="file" id="ar-dir" class="sr" webkitdirectory multiple>
+        <label class="btn small" for="ar-zip">.zip 파일 고르기</label><input type="file" id="ar-zip" class="sr" accept=".zip,application/zip">
+      </div></div>
+    <div class="hint" id="ar-stat" aria-live="polite"></div>
+    <div id="ar-list"></div>`,
+    foot:`<button class="btn" data-m="cancel">닫기</button><button class="btn primary" id="ar-go" disabled>불러오기</button>`,
+    onMount(root){
+      const stat = $('#ar-stat', root), box = $('#ar-list', root), go = $('#ar-go', root);
+      const keyFor = (cv, uidStr) => uidStr === (st.data.me || {}).id ? 'me' : 'u' + uidStr;
+      const draw = () => {
+        const d = st.data; if (!d) return;
+        const others = [...new Set(d.convs.flatMap(cv => cv.people))].filter(x => x !== (d.me || {}).id);
+        box.innerHTML = `<div class="field"><span class="flabel">내 계정</span><div class="hint">${d.me ? `${esc(d.me.name || '')}${d.me.handle ? ` @${esc(d.me.handle)}` : ''}` : '찾지 못했어요'}</div></div>
+          <div class="field"><span class="flabel">대화 ${d.convs.length}개 · 넣을 대화를 골라요</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn small" id="ar-all">모두 고르기</button><button type="button" class="btn small" id="ar-none">모두 풀기</button></div>
+            <div class="grouplist ar-convs">${d.convs.map((cv, i) => {
+              const ppl = cv.people.filter(x => x !== (d.me || {}).id);
+              const ex = Object.values(S.items).find(it => it.type === 'dm' && it.data?.convId === 'x' + cv.id);
+              return `<label class="grouprow ar-conv"><input type="checkbox" data-ci="${i}" ${st.pick.has(i) ? 'checked' : ''}>
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+                  <b>${esc(cv.name || ppl.map(x => st.names[x] || ('@' + x)).join(', ') || '대화')}</b>
+                  <span class="hint">${cv.group ? '단체 · ' : ''}메시지 ${cv.count.toLocaleString()}개${cv.mediaCount ? ` · 사진·영상 ${cv.mediaCount}` : ''} · ${esc(fmtDate(dmLocalISO(cv.first).slice(0, 10)))} – ${esc(fmtDate(dmLocalISO(cv.last).slice(0, 10)))}${ex ? ' · <b>이미 넣은 대화 (새 메시지만 더해요)</b>' : ''}</span>
+                  <span class="hint ar-pv">${esc((cv.preview || '').slice(0, 80))}</span>
+                </div></label>`; }).join('')}</div></div>
+          <div class="field"><span class="flabel">상대 이름 정하기</span><span class="hint">트위터 데이터에는 상대 이름이 없고 숫자 아이디만 있어요. 한 번 정하면 다음에도 기억해요.</span>
+            <div class="grouplist">${others.filter(x => d.convs.some((cv, i) => st.pick.has(i) && cv.people.includes(x))).map(x => `<div class="grouprow"><span class="mono hint" style="flex:0 0 auto">${esc(x)}</span><input class="inp" data-nm="${esc(x)}" placeholder="이름" value="${esc(st.names[x] || '')}" style="flex:1;min-width:0"></div>`).join('') || '<div class="hint">대화를 고르면 여기에 나와요.</div>'}</div></div>
+          <label class="check-inline"><input type="checkbox" id="ar-media" ${Object.keys(d.media).length ? 'checked' : 'disabled'}>사진·동영상도 넣기${Object.keys(d.media).length ? '' : ' (사진 파일을 찾지 못했어요)'}</label>`;
+        go.disabled = !st.pick.size;
+        go.textContent = st.pick.size ? `대화 ${st.pick.size}개 불러오기` : '불러오기';
+      };
+      box.addEventListener('change', e => { const i = e.target.dataset.ci; if (i !== undefined){ if (e.target.checked) st.pick.add(+i); else st.pick.delete(+i); draw(); } });
+      box.addEventListener('input', e => { const k = e.target.dataset.nm; if (k) st.names[k] = e.target.value; });
+      box.addEventListener('click', e => { if (e.target.id === 'ar-all'){ st.data.convs.forEach((_, i) => st.pick.add(i)); draw(); } if (e.target.id === 'ar-none'){ st.pick.clear(); draw(); } });
+      const load = async (files, zipFile) => {
+        stat.textContent = '트위터 데이터를 읽는 중…'; box.innerHTML = '';
+        try {
+          let zip = null; if (zipFile){ await loadScript(LIB.zip); zip = await window.JSZip.loadAsync(zipFile); }
+          st.data = await dmReadArchive(files || [], zip); st.pick.clear();
+          if (!st.data.convs.length){ stat.textContent = 'DM 대화를 찾지 못했어요.'; return; }
+          stat.textContent = `DM 대화 ${st.data.convs.length}개를 찾았어요.`; draw();
+        } catch(e){ stat.textContent = e && e.message === 'nodm' ? 'direct-messages.js 파일을 찾지 못했어요. 트위터 데이터 폴더를 통째로 골라 주세요.' : '트위터 데이터를 읽지 못했어요. 압축을 푼 폴더를 골라 주세요.'; }
+      };
+      $('#ar-dir', root).addEventListener('change', e => { const fs = Array.from(e.target.files || []); e.target.value = ''; load(fs, null); });
+      $('#ar-zip', root).addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) load(null, f); });
+      const dz = $('#ar-drop', root);
+      dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('over'); });
+      dz.addEventListener('dragleave', () => dz.classList.remove('over'));
+      dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('over'); const fs = Array.from(e.dataTransfer.files || []); const z = fs.find(f => /\.zip$/i.test(f.name)); if (z) load(null, z); else if (fs.length) load(fs, null); });
+      $('[data-m=cancel]', root).onclick = () => closeModal();
+      go.onclick = async () => {
+        if (!st.data || !st.pick.size) return; const withMedia = $('#ar-media', root) && $('#ar-media', root).checked;
+        go.disabled = true; let done = 0, added = 0, failMedia = 0;
+        const d = st.data; const meId = (d.me || {}).id;
+        try {
+          for (const i of [...st.pick].sort((a, b) => a - b)){
+            const cv = d.convs[i]; const convId = 'x' + cv.id;
+            const existIds = Object.keys(S.items).filter(x => S.items[x].type === 'dm' && S.items[x].data?.convId === convId).sort((a, b) => (S.items[a].data?.part || 0) - (S.items[b].data?.part || 0));
+            const oldMsgs = existIds.length ? dmAllMessages(existIds[0]) : [];
+            const have = new Set(oldMsgs.map(m => m.id));
+            const keyOf = (u) => u === meId ? 'me' : 'u' + u;
+            const people = [...new Set([meId, ...cv.people].filter(Boolean))];
+            const oldMembers = existIds.length ? (S.items[existIds[0]].data?.members || []) : [];
+            const members = people.map((u, k) => { const om = oldMembers.find(m => m.key === keyOf(u)) || {}; return u === meId
+              ? {key:'me', name: om.name || (((S.site.dmMe || {}).name || '') !== '나' && (S.site.dmMe || {}).name) || (d.me || {}).name || '나', handle: om.handle || (d.me || {}).handle || '', color: om.color || c1, avatar: om.avatar || '', me:true, xid:u}
+              : {key:'u' + u, name: (st.names[u] || '').trim() || om.name || '@' + u, handle: om.handle || '', color: om.color || (k === 1 ? c2 : AU_COLORS[k % AU_COLORS.length]), avatar: om.avatar || '', me:false, xid:u}; });
+            const fresh = [];
+            for (const x of cv.msgs){
+              if (x.kind === 'sys'){ const sid = 's' + (x.t || '') + x.text; if (!have.has(sid)) fresh.push({id: sid, s:'', t: x.t, sys: x.text}); continue; }
+              if (have.has(String(x.raw.id))) continue;
+              const m = dmFromArchiveMsg(x.raw, keyOf);
+              if (withMedia && (x.raw.mediaUrls || []).length){
+                const fl = d.media[String(x.raw.id)] || [];
+                for (const f of fl){
+                  stat.textContent = `대화 ${done + 1}/${st.pick.size} · 사진·영상 올리는 중 (${added + 1})`;
+                  try { const file = await f.get(); const ref = await uploadFile(file); m.media.push({ref, ...(isVideoFile(file) ? {video:true} : {})}); added++; } catch(e){ failMedia++; }
+                }
+              }
+              fresh.push(m);
+            }
+            stat.textContent = `대화 ${done + 1}/${st.pick.size} 저장하는 중…`;
+            const all = oldMsgs.concat(fresh);
+            await dmSaveConv(pairId, {convId, members, messages: all, title: existIds.length ? (S.items[existIds[0]].title || cv.name || '') : (cv.name || ''), note: existIds.length ? (S.items[existIds[0]].data?.note || '') : '', source:'archive', common: existIds.length ? null : {date: dmLocalISO(cv.first).slice(0, 10) || todayStr()}, keepIds: existIds});
+            done++;
+          }
+          const nm = {...((S.site && S.site.dmNames) || {})}; Object.entries(st.names).forEach(([k, v]) => { if ((v || '').trim()) nm[k] = v.trim(); });
+          try { await put('site', 'main', {...clone(S.site), dmNames: nm}); } catch(e){}
+          closeModal(); S.tab = 'dm'; render();
+          toast(`DM 대화 ${done}개를 불러왔어요${added ? ` · 사진·영상 ${added}개` : ''}${failMedia ? ` · 못 넣은 파일 ${failMedia}개` : ''}.`);
+        } catch(e){ go.disabled = false; stat.textContent = ''; toast(errText(e)); }
+      };
+    }});
+}
+
 /* ---------- navigation & events ---------- */
 function go(route){
   S.route = route; S.addMenu = false; if (typeof MX !== 'undefined') MX.hidden = false;
   if (route.view === 'pair'){ S.tlView = null; S.tlOpen.clear(); S.tab = 'all'; S.q = ''; S.tag = null; S.favOnly = false; S.photoFolder = null; S.photoWall = false; S.auSel = null; S.auFilter = null; S.seriesSel = null; S.hlAll = false; }
-  S.reorder = null; S.sel.on = false; S.sel.ids.clear(); S.calDay = null; if (TV) closeTV();
+  S.reorder = null; S.sel.on = false; S.sel.ids.clear(); S.calDay = null; if (TV) closeTV(); if (DMV) closeDM();
   try { history.replaceState(null, '', route.view === 'pair' ? '#p-' + route.pairId : location.pathname + location.search); } catch(e){}
   render(); window.scrollTo(0, 0);
 }
@@ -4985,11 +5933,12 @@ function openItem(id){
   S.tab = it.type; if (it.type === 'photo') S.photoFolder = it.folder && (S.pairs[it.pairId].folders || []).some(f => f.id === it.folder) ? it.folder : null; render();
   setTimeout(() => {
     if (it.type === 'text') return openReader(id);
+    if (it.type === 'dm') return openDM(id);
     if (it.type === 'check') return checkDetail(id);
     const el = document.getElementById('it-' + id); if (el){ el.scrollIntoView({block:'center', behavior:'smooth'}); el.animate([{outline:'3px solid var(--acc)'}, {outline:'3px solid transparent'}], {duration:1800}); }
   }, 60);
 }
-const FORMS = {photo:photoForm, tweet:tweetForm, text:textForm, check:checkForm};
+const FORMS = {photo:photoForm, tweet:tweetForm, text:textForm, dm:dmForm, check:checkForm};
 
 document.addEventListener('click', async (e) => {
   const el = e.target.closest('[data-act]');
@@ -5052,6 +6001,7 @@ document.addEventListener('click', async (e) => {
     case 'tv-open': { const ids = S.visIds.filter(x => S.items[x] && S.items[x].type === 'tweet'); openTwViewer(ids.includes(id) ? ids : [id], Math.max(0, ids.indexOf(id))); break; }
     case 'hq-next': { const qs = allQuotes(); if (qs.length > 1){ let q; do { q = qs[Math.floor(Math.random() * qs.length)]; } while (q.h.id === S.homeQ); S.homeQ = q.h.id; render(); } break; }
     case 'edit': { const it = S.items[id]; if (it) FORMS[it.type](it.pairId, id); break; }
+    case 'dm-open': openDM(id, {date: S.tab === 'cal' ? S.calDay : null}); break;
     case 'trash': openTrash(); break;
     case 'au-sel': S.auSel = el.dataset.au || null; S.auType = 'all'; S.addMenu = false; render(); break;
     case 'au-new': auForm(S.route.pairId, null); break;
@@ -5071,7 +6021,8 @@ document.addEventListener('click', async (e) => {
     case 'lock-now': lockNow(); break;
     case 'delete': {
       const it = S.items[id]; if (!it) break;
-      if (await confirmBox(`'${displayTitle(it)}' 기록을 휴지통으로 옮길까요?\n${TRASH_DAYS}일 안에는 휴지통에서 되살릴 수 있어요.`, '휴지통으로')) trashItem(id);
+      const sib = it.type === 'dm' ? dmSiblings(id) : [id];
+      if (await confirmBox(`'${it.type === 'dm' ? dmTitle(it) : displayTitle(it)}' ${it.type === 'dm' ? '대화' : '기록'}을 휴지통으로 옮길까요?\n${TRASH_DAYS}일 안에는 휴지통에서 되살릴 수 있어요.`, '휴지통으로')){ for (const x of sib) await trashItem(x); }
       break;
     }
     case 'fav': { const it = clone(S.items[id]); if (!it) break; it.fav = !it.fav; try { await put('items', id, it); } catch(e){} break; }
@@ -5128,6 +6079,7 @@ render();
 boot();
 })();
 </script>
+
 
 </body>
 </html>
