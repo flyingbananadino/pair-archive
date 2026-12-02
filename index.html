@@ -1153,6 +1153,192 @@ html.y2k.y2k-locked .lockcard{border-radius:10px; background:linear-gradient(90d
 html.y2k.y2k-locked .lockcard .hint, html.y2k.y2k-locked .lockcard p{color:#e8eefa}
 html.y2k.y2k-locked .lockcard a, html.y2k.y2k-locked .lockcard .linkbtn{color:#fff}
 
+/* 기능 창 */
+#y2k-wins{display:none}
+html.y2k #y2k-wins{display:block}
+.y2w{position:fixed; z-index:11; display:flex; flex-direction:column; background:#0831d9; border-radius:8px 8px 0 0; padding:0 3px 3px; box-shadow:1px 3px 10px rgba(0,0,0,.45); min-width:280px; min-height:160px; resize:both; overflow:hidden}
+.y2w[hidden]{display:none!important}
+.y2w > .xw-tb{height:29px; flex-shrink:0; margin:0 -3px; padding:0 5px 0 7px; border-radius:7px 7px 0 0; display:flex; align-items:center; gap:5px; color:#fff; font:700 13px var(--px); text-shadow:1px 1px #0a1883; user-select:none; touch-action:none; cursor:default;
+  background:linear-gradient(180deg,#0997ff 0,#0053ee 3px,#0050ee 6px,#0066ff 45%,#0066ff 80%,#005bff 90%,#003dd7 100%); border-top:1px solid #3c8cff}
+.y2w > .x-addr{flex-shrink:0; border-bottom:1px solid #D6D2C2}
+.y2w-body{flex:1; min-height:0; overflow:auto; background:var(--bg); overscroll-behavior:contain}
+.y2w-body .pairview{min-height:100%; padding-top:4px}
+.y2w.max{left:0!important; top:0!important; width:auto!important; height:auto!important; right:0; bottom:30px; border-radius:0; padding:0; resize:none}
+.y2w.max > .xw-tb{margin:0; border-radius:0}
+.y2w:not(.focus), html.y2k #app:not(.focus){background:#7a96df}
+.y2w:not(.focus) > .xw-tb, html.y2k #app:not(.focus) #y2k-tb{background:linear-gradient(180deg,#a8c0f5,#7a96df 30%,#7a96df 80%,#6c8ad6); color:#d8e4f8; text-shadow:none; border-top-color:#b6cbf5}
+.y2w:not(.focus) .xw-btns button, html.y2k #app:not(.focus) #y2k-tb .xw-btns button{opacity:.75}
+html.y2k .x-go b{font-size:11px}
+/* 페어 폴더 (기능 아이콘) */
+.y2f{margin-top:18px; background:#fff; border:1px solid #aca899}
+.y2f-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(112px, 1fr)); gap:18px 8px; padding:20px 14px}
+.y2f-ico{display:flex; flex-direction:column; align-items:center; gap:4px; background:none; border:0; padding:4px 2px; color:#000; font:13px var(--px); cursor:default}
+.y2f-ico .x-ic{width:56px!important; height:56px!important}
+.y2f-ico .y2f-n{padding:0 3px; text-align:center}
+.y2f-ico small{font:11px var(--px9); color:#777}
+.y2f-ico:hover .x-ic{filter:brightness(1.06)}
+.y2f-ico.sel .y2f-n, .y2f-ico:focus-visible .y2f-n{background:var(--x-accent); color:#fff; outline:1px dotted #fff; outline-offset:-1px}
+.y2f-ico.sel .x-ic{filter:brightness(.8) sepia(1) hue-rotate(190deg) saturate(3)}
+.y2f-ico:focus-visible{outline:0}
+.y2f-bar{display:flex; flex-wrap:wrap; align-items:center; gap:8px; min-height:42px; padding:7px 12px; border-top:1px solid #d6d2c2; background:linear-gradient(#fbfbf8,#ece9d8); font-size:13px}
+.y2f-bar .x-ic{width:24px!important; height:24px!important}
+.y2f-bar b{margin-right:6px}
+@media (max-width:820px){
+  .y2w{left:0!important; top:0!important; width:auto!important; height:auto!important; right:0; bottom:34px; border-radius:0; padding:0; resize:none}
+  .y2w > .xw-tb{margin:0; border-radius:0; height:32px}
+  .y2w .xw-btns .mx{display:none}
+  .y2w:not(.focus){display:none}
+  html.y2k.y2k-featon #app{display:none}
+  .y2w .x-addr .xa-l{display:none}
+}
+/* 탐색기 (기록 = 파일) */
+.y2w-st{display:flex; height:22px; flex-shrink:0; align-items:center; background:#ECE9D8; border-top:1px solid #fff; box-shadow:0 -1px 0 #D6D2C2; font:12px var(--px); color:#000}
+.y2w-st > span{padding:0 8px; border-right:1px solid #D6D2C2; height:100%; display:flex; align-items:center; gap:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.y2w-st > span:nth-child(2){flex:1; min-width:0}
+.y2w-body.is-xp{position:relative; overflow:hidden; background:#fff}
+.y2w-body.is-xp .pairview{position:absolute; inset:0; padding:0; min-height:0; background:#fff!important}
+.y2w-body.is-xp .pairview > .wrap{max-width:none; padding:0; height:100%}
+.xp-ex{height:100%; display:flex; flex-direction:column; font:13px var(--px); color:#000}
+.xp-tools{flex-shrink:0; gap:2px}
+.xp-tools .x-tool[aria-pressed="true"]{border-color:#cecebd; background:#fff; box-shadow:inset 1px 1px 2px rgba(0,0,0,.15)}
+.xp-search{margin-left:auto; display:flex; align-items:center; gap:4px; height:24px; border:1px solid #7f9db9; background:#fff; padding:0 4px; min-width:0; flex:0 1 220px}
+.xp-search .x-ic{width:16px!important; height:16px!important}
+.xp-search input{border:0; outline:0; background:none; font:12px var(--px); min-width:0; flex:1}
+.xp-split{flex:1; min-height:0; display:flex}
+.xp-pane{width:210px; flex-shrink:0; overflow-y:auto; background:linear-gradient(180deg,#7ba2e7,#6375d6); padding:12px 10px}
+.xp-pane .x-tg{margin-bottom:14px; border-radius:3px 3px 0 0; overflow:hidden}
+.xp-pane .x-tg h4{margin:0; height:24px; padding:0 8px 0 11px; display:flex; align-items:center; font:700 12px var(--px); color:#215dc6; background:linear-gradient(90deg,#fff 0,#c6d3f7 100%)}
+.xp-pane .x-tg ul{list-style:none; margin:0; background:#d6dff7; padding:8px 10px 10px; border:1px solid #fff; border-top:0; display:flex; flex-direction:column; gap:2px}
+.xp-pane .x-tg li button{display:flex; align-items:center; gap:6px; width:100%; text-align:left; background:none; border:0; padding:2px 0; color:#215dc6; font:12px/1.3 var(--px); cursor:pointer}
+.xp-pane .x-tg li button:hover{text-decoration:underline}
+.xp-pane .x-tg li button .x-ic{width:16px!important; height:16px!important}
+.xp-pane .x-tg li.d{display:flex; flex-direction:column; gap:2px; color:#000; font:12px/1.4 var(--px); margin-bottom:4px; word-break:break-all}
+.xp-pane .x-tg li.d b{font-weight:700}
+.xp-pane .x-tg li.d span{color:#444}
+.xp-pane .xp-ex-t{display:-webkit-box; -webkit-line-clamp:6; -webkit-box-orient:vertical; overflow:hidden; margin-top:4px; white-space:pre-wrap}
+.xp-main{flex:1; min-width:0; overflow:auto; background:#fff}
+.xp-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(118px, 1fr)); gap:20px 8px; padding:16px 14px 24px; align-content:start}
+.xp-f{display:flex; flex-direction:column; align-items:center; gap:6px; background:none; border:0; padding:0; color:#000; font:12px/1.35 var(--px); cursor:default; min-width:0}
+.xp-th{position:relative; width:100px; height:100px; display:flex; align-items:center; justify-content:center; background:#fff; border:1px solid #c9c7ba; box-shadow:inset 0 0 0 3px #fff; padding:4px; overflow:hidden}
+.xp-th img, .xp-th video{max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; display:block}
+.xp-th .playico{position:absolute; inset:auto auto 6px 6px; width:22px; height:22px}
+.xp-th > .x-ic{width:56px!important; height:56px!important}
+.xp-th.ico{border-color:transparent; box-shadow:none}
+.xp-fth{position:relative; width:84px; height:84px; display:block}
+.xp-fth .x-ic{width:84px!important; height:84px!important}
+.xp-fth img{position:absolute; left:20px; top:28px; width:44px; height:36px; object-fit:cover; border:1px solid #fff; box-shadow:1px 1px 2px rgba(0,0,0,.3); max-width:none; max-height:none}
+.xp-star{position:absolute; right:4px; top:2px; color:#f2b630; font-style:normal; text-shadow:0 0 2px #fff}
+.xp-nm{max-width:116px; padding:1px 3px; text-align:center; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; word-break:break-all}
+.xp-f:hover .xp-th{border-color:#a9b8d8}
+.xp-f.sel .xp-th{border:2px solid var(--x-accent); padding:3px}
+.xp-f.sel .xp-th.ico{border-color:transparent}
+.xp-f.sel .xp-th.ico .x-ic{filter:brightness(.8) sepia(1) hue-rotate(190deg) saturate(3)}
+.xp-f.sel .xp-nm, .xp-f:focus-visible .xp-nm{background:var(--x-accent); color:#fff; outline:1px dotted #fff; outline-offset:-1px}
+.xp-f:focus-visible{outline:0}
+.xp-tbl{width:100%; border-collapse:collapse; font:12px var(--px); table-layout:fixed}
+.xp-tbl th{position:sticky; top:0; z-index:1; padding:0; background:linear-gradient(#fff,#ebeadb); border-right:1px solid #d6d2c2; border-bottom:2px solid #d6d2c2; text-align:left; font-weight:400}
+.xp-tbl th button{width:100%; text-align:left; border:0; background:none; padding:4px 8px; font:12px var(--px); color:#333; cursor:default; white-space:nowrap}
+.xp-tbl th:nth-child(1){width:auto} .xp-tbl th:nth-child(2){width:96px} .xp-tbl th:nth-child(3){width:130px} .xp-tbl th:nth-child(4){width:92px} .xp-tbl th:nth-child(5){width:150px}
+.xp-tbl td{padding:3px 8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#000}
+.xp-tbl td.c-name{display:flex; align-items:center; gap:6px; position:relative}
+.xp-tbl td.srt{background:#f7f7f7}
+.xp-tbl td.c-name span{overflow:hidden; text-overflow:ellipsis}
+.xp-tbl td.c-name .xp-star{position:static}
+.xp-tbl td.c-tags{color:#215dc6}
+.xp-r{cursor:default}
+.xp-r:hover td{background:#e8eefa}
+.xp-r.sel td, .xp-r:focus td{background:var(--x-accent); color:#fff}
+.xp-r:focus{outline:0}
+.xp-empty{color:#666; text-align:center; padding:40px 10px}
+@media (max-width:820px){
+  .xp-split{flex-direction:column-reverse}
+  .xp-pane{width:auto; max-height:38%; padding:8px}
+  .xp-tools .xl{display:none}
+  .xp-grid{grid-template-columns:repeat(auto-fill, minmax(100px, 1fr)); gap:14px 4px; padding:12px 8px}
+  .xp-th{width:90px; height:90px}
+  .xp-tbl th:nth-child(3), .xp-tbl td:nth-child(3), .xp-tbl th:nth-child(5), .xp-tbl td:nth-child(5){display:none}
+  .y2w-st{display:none}
+}
+/* 사진 보기 = 사진 및 팩스 뷰어 */
+html.y2k .lb{background:#fff; color:#000; border:3px solid #0831d9; border-top:0}
+html.y2k .lb-top{background:linear-gradient(180deg,#0997ff 0,#0053ee 3px,#0050ee 6px,#0066ff 45%,#0066ff 80%,#005bff 90%,#003dd7 100%); color:#fff; font:700 13px var(--px); text-shadow:1px 1px #0a1883; padding:4px 6px 4px 10px}
+html.y2k .lb-top > span::before{content:"사진 및 팩스 뷰어 · "}
+html.y2k .lb-top button#lb-x{width:22px; height:22px; border:1px solid #fff; border-radius:3px; color:#fff; background:radial-gradient(circle at 30% 30%,#f4a07e,#e2532c 50%,#c33d14); display:inline-flex; align-items:center; justify-content:center; padding:0}
+html.y2k .lb-stage{background:#fff}
+html.y2k .lb-stage img{box-shadow:2px 2px 4px rgba(0,0,0,.3)}
+html.y2k .lb-nav{width:34px; height:34px; border-radius:50%; color:#fff; background:radial-gradient(circle at 35% 30%,#a8f08a,#3bab2b 60%,#1f7a14); box-shadow:0 0 0 1px #2a7a1a; border:0}
+html.y2k .lb-cap{background:linear-gradient(#e3ecf9,#c6d6f0); color:#000; border-top:1px solid #9fb8e6; font:13px var(--px)}
+html.y2k .lb-cap .t{color:#000}
+/* 메뉴 표시줄 · 드롭다운 · 오른쪽 클릭 메뉴 */
+.x-menu{display:flex; align-items:center; gap:0; padding:1px 3px; background:#ECE9D8; border-bottom:1px solid #fff; box-shadow:0 1px 0 #d6d2c2; font:12px var(--px); flex-shrink:0; position:relative; z-index:6}
+.x-mwrap{position:relative}
+.x-mi{background:none; border:0; padding:3px 7px; font:12px var(--px); color:#000; cursor:default}
+.x-mi:hover, .x-mi.on{background:var(--x-accent); color:#fff}
+.x-menu-logo{margin-left:auto; padding:0 6px; border-left:1px solid #d6d2c2; display:flex}
+.x-menu-logo .x-ic{width:16px!important; height:16px!important}
+.x-dd{position:absolute; left:0; top:100%; z-index:30; display:none; min-width:190px; background:#fff; border:1px solid #8a8a8a; box-shadow:2px 2px 3px rgba(0,0,0,.35); padding:2px; font:12px var(--px)}
+.x-dd.open{display:block}
+.x-dd button{display:flex; width:100%; align-items:center; gap:6px; padding:3px 18px 3px 4px; background:none; border:0; text-align:left; color:#000; font:12px var(--px); white-space:nowrap; cursor:default}
+.x-dd button .x-ic{width:16px!important; height:16px!important}
+.x-dd button span{flex:1}
+.x-dd button small{color:#777; padding-left:18px}
+.x-dd button.b span{font-weight:700}
+.x-dd button.on .x-ic:empty::before{content:"●"; font-size:8px; display:flex; align-items:center; justify-content:center; height:100%}
+.x-dd button:hover:not([disabled]), .x-dd button:focus-visible{background:var(--x-accent); color:#fff; outline:0}
+.x-dd button:hover small{color:#d8e4f8}
+.x-dd button[disabled]{color:#aca899}
+.x-dd button[disabled] .x-ic{opacity:.4; filter:grayscale(1)}
+.x-dd hr{border:0; border-top:1px solid #d6d2c2; margin:3px 2px}
+#y2k-ctx .x-ctx{position:fixed; z-index:9300}
+/* 작업 창 덧붙임 */
+.xp-pane .x-tg li.xp-prev img{width:100%; max-height:120px; object-fit:cover; border:1px solid #fff; box-shadow:1px 1px 3px rgba(0,0,0,.3); display:block; margin-bottom:6px}
+.xp-pane .x-tg li .dot{width:8px; height:8px; vertical-align:0}
+.xp-pane .xp-find{display:flex; flex-direction:column; gap:4px}
+.xp-pane .xp-find .xp-search{margin:0; flex:none; width:100%}
+.xp-pane .xp-find .hint{font-size:11px; color:#555}
+.xp-pane .x-tg li button small{color:#555; font-size:11px}
+.xp-pane .xp-hq{padding:6px!important}
+.xp-pane .xp-hq .hq{margin:0; border-radius:0; box-shadow:none; padding:0; background:none}
+.xp-pane .xp-hq .hq-main{font:12px/1.5 var(--px); padding:4px; background:#fff; border:1px solid #c6d3f7; border-radius:0; text-align:left; width:100%}
+.xp-pane .xp-hq .hq-mark{display:none}
+.xp-pane .xp-hq .hq-src{font-size:11px; color:#555; display:block; margin-top:4px}
+.xp-pane .xp-hq .hq-next{font-size:11px}
+html.y2k #view > .xp-ex{height:100%}
+html.y2k #view:has(> .xp-ex){overflow:hidden; background:#fff}
+.xp-nm small{display:block; color:#777; font:11px var(--px9)}
+.xp-f.sel .xp-nm small{color:#d8e4f8}
+/* 등록 정보 · 정보 대화 상자 */
+.xp-prop{font:12px/1.5 var(--px); color:#000}
+.xp-prop-h{display:flex; align-items:center; gap:14px}
+.xp-prop-i{width:48px; height:48px; display:flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden}
+.xp-prop-i img, .xp-prop-i video{max-width:48px; max-height:48px; object-fit:cover}
+.xp-prop-i .x-ic{width:40px!important; height:40px!important}
+.xp-prop-name{flex:1; min-width:0; height:22px; line-height:20px; border:1px solid #7f9db9; background:#fff; padding:0 4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+html.y2k .modal:has(.xp-prop), html.y2k .modal:has(.xp-about){width:min(400px, 100%)}
+.xp-th.ico{height:72px}
+.xp-prop hr{border:0; border-top:1px solid #d6d2c2; border-bottom:1px solid #fff; margin:10px 0}
+.xp-prop table{border-collapse:collapse; width:100%}
+.xp-prop th{width:86px; text-align:left; font-weight:400; vertical-align:top; padding:3px 0}
+.xp-prop td{padding:3px 0; word-break:break-all}
+.xp-prop td hr{margin:6px 0}
+.xp-prop-ex{margin-top:10px; padding:8px; background:#fff; border:1px solid #7f9db9; max-height:140px; overflow:auto; white-space:pre-wrap}
+.xp-about{font:12px/1.6 var(--px)}
+.xp-about-logo{display:flex; align-items:center; gap:14px; padding:14px; background:linear-gradient(90deg,#00309c,#5a7edc); color:#fff; margin:-16px -18px 0}
+.xp-about-logo .x-ic{width:44px!important; height:44px!important}
+.xp-about-logo b{display:block; font:22px var(--px14)}
+.xp-about hr{border:0; border-top:1px solid #d6d2c2; border-bottom:1px solid #fff; margin:12px 0}
+.xp-about p{margin:0 0 8px}
+/* 알림 풍선 */
+.x-balloons{position:fixed; right:14px; bottom:40px; z-index:9200; display:flex; flex-direction:column; gap:22px; align-items:flex-end; pointer-events:none}
+.x-bal{position:relative; background:#ffffe1; border:1px solid #000; border-radius:7px; padding:8px 28px 9px 10px; width:310px; max-width:calc(100vw - 28px); box-shadow:2px 3px 5px rgba(0,0,0,.4); pointer-events:auto; cursor:pointer; font:12px/1.5 var(--px); color:#000}
+.x-bal b{display:flex; align-items:center; gap:6px; margin-bottom:4px}
+.x-bal b .x-ic{width:16px!important; height:16px!important}
+.x-bal span{display:block}
+.x-bal .x{position:absolute; right:6px; top:6px; width:16px; height:16px; border:1px solid #9a9a9a; border-radius:3px; background:linear-gradient(#fff,#ddd); font-size:9px; display:flex; align-items:center; justify-content:center; padding:0; cursor:pointer}
+.x-bal::after{content:""; position:absolute; right:46px; bottom:-16px; border:8px solid transparent; border-top:9px solid #ffffe1; border-right:0}
+.x-bal::before{content:""; position:absolute; right:45px; bottom:-18px; border:9px solid transparent; border-top:10px solid #000; border-right:0}
+.x-bal + .x-bal::before, .x-bal:not(:last-child)::after, .x-bal:not(:last-child)::before{display:none}
+@media (max-width:820px){ .x-balloons{right:8px; left:8px; bottom:44px; align-items:stretch} .x-bal{width:auto} .x-menu-logo{display:none} }
 /* 휴대폰 */
 @media (max-width:820px){
   html.y2k #app{left:0; top:0; right:0; bottom:34px; border-radius:0; padding:0}
@@ -1190,6 +1376,7 @@ html.y2k.y2k-locked .lockcard a, html.y2k.y2k-locked .lockcard .linkbtn{color:#f
   <main id="view"><div class="loading">기록을 불러오는 중…</div></main>
   <div id="y2k-st" class="y2k-only"></div>
 </div>
+<div id="y2k-wins"></div>
 <div id="modal-root"></div>
 <div id="confirm-root"></div>
 <div id="rd-root"></div>
@@ -1313,6 +1500,7 @@ const S = {
   mode:'loading', canWrite:true,
   route:{view:'home', pairId:null},
   bodies:{}, photoWall:false, trashItems:{}, trashPairs:{}, legacy:{}, txF:{rating:null, status:null}, tlView:null, tlOpen:new Set(), revealed:new Set(), sel:{on:false, ids:new Set()}, visIds:[], calYM:null, calDay:null, homeQ:null, formDate:'', auSel:null, auType:'all', auFilter:null, seriesSel:null, hlAll:false, reorder:null, formAU:'', lockReset:false,
+  xview:null, xsel:null, xsort:{k:'date', asc:false},
   tab:'all', q:'', gq:'', tag:null, favOnly:false, sortAsc:false, addMenu:false,
   preview:null,
 };
@@ -1751,7 +1939,7 @@ function sampleData(){
 let rafId = 0;
 function schedule(){ if (!rafId) rafId = requestAnimationFrame(() => { rafId = 0; render(); }); }
 function render(){
-  const ae = document.activeElement; const focusId = ae && ae.id && $('#view').contains(ae) ? ae.id : null;
+  const ae = document.activeElement; const focusId = ae && ae.id && ($('#view').contains(ae) || (ae.closest && ae.closest('.y2w-body'))) ? ae.id : null;
   const sel = focusId && 'selectionStart' in ae ? [ae.selectionStart, ae.selectionEnd] : null;
   LB_SETS = {}; S.visIds = []; DMC = null;
   if (S.mode !== 'loading'){ setLocalCalc(disguiseOn()); if (CALC.pending){ const c = CALC.pending; CALC.pending = null; if (disguiseOn() && !isUnlocked() && calcTryUnlock(c)) return; } }
@@ -1761,8 +1949,10 @@ function render(){
   if (S.mode === 'loading'){ v.innerHTML = '<div class="loading">기록을 불러오는 중…</div>'; return; }
   if (isLocked()){ $('#note').innerHTML = ''; v.innerHTML = lockScreenHTML(); mountLock(); const mr = $('#music-root'); if (mr) mr.hidden = true; return; }
   if (!PURGED) setTimeout(autoPurge, 1500);
+  if (y2kOn()){ y2kRenderAll(v); y2kWindow(); y2kTop(); y2kDesk(false); y2kStartupBalloons(); }
+  else { v.removeAttribute('data-inactive'); const wh = $('#y2k-wins'); if (wh) wh.innerHTML = '';
   if (S.route.view === 'pair' && S.pairs[S.route.pairId]) v.innerHTML = pairView(S.route.pairId);
-  else { if (S.route.view === 'pair') S.route = {view:'home', pairId:null}; v.innerHTML = homeView(); }
+  else { if (S.route.view === 'pair') S.route = {view:'home', pairId:null}; v.innerHTML = homeView(); } }
   if (DETAIL_REDRAW) try { DETAIL_REDRAW(); } catch(e){}
   if (TV) try { tvPaint(true); } catch(e){}
   try { if (S.route.view === 'pair' && S.pairs[S.route.pairId]) mxLoadPair(S.route.pairId); else mxRender(); } catch(e){}
@@ -1793,6 +1983,7 @@ function renderNote(){
   }
   else if (S.mode === 'local') msg = '미리보기 화면이라 기록이 이 브라우저에만 임시로 저장돼요. claude.ai에서 열면 계속 남아 있어요.';
   else if (S.mode === 'remote' && !S.canWrite) msg = '보기 전용으로 열려 있어요. 기록을 추가하거나 고칠 수 없어요.';
+  if (y2kOn()){ $('#note').innerHTML = ghNoteHTML(); if (msg && !Y2K.noteShown){ Y2K.noteShown = true; y2kBalloon({id:'note', ic:'help', title:'알림', text:msg, onclose: closable ? () => { try { localStorage.setItem('jk-note-closed', '1'); } catch(e){} } : null}); } return; }
   $('#note').innerHTML = ghNoteHTML() + (msg ? `<div class="banner-note"><div class="wrap" style="display:flex;gap:10px;align-items:center"><span style="flex:1">${esc(msg)}</span>${closable ? `<button class="mini" id="note-x" aria-label="알림 닫기">${I.x}</button>` : ''}</div></div>` : '');
   const nx = $('#note-x'); if (nx) nx.onclick = () => { try { localStorage.setItem('jk-note-closed', '1'); } catch(e){} renderNote(); };
 }
@@ -1879,16 +2070,18 @@ function pairCard(id, p){
     </div></button></div>`;
 }
 
-function pairView(pid){
+function pairView(pid, mode){
   const p = S.pairs[pid]; const th = themeOf(p); const tabs = tabsOf(p);
   const all = itemsOf(pid).filter(it => !isSubPart(it));
   const cnt = {}; all.forEach(it => cnt[it.type] = (cnt[it.type]||0) + 1);
   const visTabs = ['all', ...TYPE_ORDER.filter(t => tabs[t]), 'au', 'cal', 'profile'];
   if (!visTabs.includes(S.tab)) S.tab = 'all';
   const cover = coverOf(p);
-  const header = th.header === 'minimal' ? '' : `<div class="pv-band ${th.header === 'cover' && cover ? `cover fit-${th.coverFit || 'cover'}` : ''}"></div>`;
+  const header = (mode === 'feat' || th.header === 'minimal') ? '' : `<div class="pv-band ${th.header === 'cover' && cover ? `cover fit-${th.coverFit || 'cover'}` : ''}"></div>`;
   let content = '';
-  if (S.tab === 'profile') content = profileView(pid, p);
+  if (mode === 'folder') content = y2kFolderHTML(pid, p, visTabs, cnt, all);
+  else if (mode === 'feat' && y2kOn() && XP_TABS.includes(S.tab)) content = xpView(pid, p, all, tabs);
+  else if (S.tab === 'profile') content = profileView(pid, p);
   else if (S.tab === 'au') content = auView(pid, p, all, th, tabs);
   else if (S.tab === 'cal') content = calView(pid, p, all, th, tabs);
   else {
@@ -1946,7 +2139,7 @@ function pairView(pid){
   return `${pairExtraStyle(p)}<div class="pairview bg-${th.bg === 'image' && !th.bgImage ? 'plain' : th.bg} cs-${th.card} band-${th.band} tabs-${th.tabStyle} cols-${th.cols} ${(+th.cardAlpha || 100) < 100 ? 'glass' : ''}" id="pairview" style="${pairVars(p)}">
     ${header}
     <div class="wrap">
-      <div class="pv-head ${th.header === 'minimal' ? 'minimal' : ''}">
+      ${mode === 'feat' ? '' : `<div class="pv-head ${th.header === 'minimal' ? 'minimal' : ''}">
         <div class="pv-title">
           <div class="pv-meta">
             ${(p.chars||[]).map(c => `<span class="pill"><span class="dot" style="--dc:${safeColor(c.color)}"></span>${esc(c.name || '이름 없음')}</span>`).join('')}
@@ -1957,10 +2150,10 @@ function pairView(pid){
           ${p.intro ? `<p class="intro">${esc(p.intro)}</p>` : ''}
         </div>
         ${S.canWrite ? `<div class="pv-actions"><button class="btn small" data-act="edit-pair">${I.edit}페어 정보</button><button class="btn small" data-act="customize">${I.brush}꾸미기</button><button class="btn small" data-act="music">${I.music}음악${(p.music || []).length ? ` ${(p.music || []).length}` : ''}</button><button class="btn small danger" data-act="del-pair">${I.trash}페어 삭제</button></div>` : ''}
-      </div>
-      <div class="tabs-scroll"><nav class="tabs" role="tablist">
+      </div>`}
+      ${mode ? '' : `<div class="tabs-scroll"><nav class="tabs" role="tablist">
         ${visTabs.map(t => `<button class="tab ${S.tab === t ? 'on' : ''}" role="tab" aria-selected="${S.tab === t}" data-act="tab" data-tab="${t}">${t === 'all' ? '타임라인' : t === 'profile' ? '프로필' : t === 'au' ? 'AU' : t === 'cal' ? '달력' : TYPES[t]}${t !== 'profile' && t !== 'cal' ? `<span class="n">${t === 'all' ? all.filter(it => tabs[it.type]).length : t === 'au' ? ausOf(p).length : (cnt[t]||0)}</span>` : ''}</button>`).join('')}
-      </nav></div>
+      </nav></div>`}
       ${content}
     </div>
     ${bulkBarHTML()}
@@ -6158,8 +6351,7 @@ function dmArchiveImport(pairId){
     }});
 }
 
-const Y2K_IC = {"pc":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"4\" width=\"34\" height=\"26\" rx=\"2\" fill=\"#e8e4d4\" stroke=\"#7a7668\"/><rect x=\"10\" y=\"8\" width=\"26\" height=\"18\" fill=\"url(#y2bl)\"/><path d=\"M12 22l6-5 4 3 6-6 6 8z\" fill=\"#c070ff\" opacity=\".7\"/><rect x=\"10\" y=\"32\" width=\"30\" height=\"10\" rx=\"1\" fill=\"#e8e4d4\" stroke=\"#7a7668\"/><rect x=\"28\" y=\"36\" width=\"8\" height=\"2\" fill=\"#5a5a5a\"/><circle cx=\"14\" cy=\"37\" r=\"1.5\" fill=\"#2f9a1e\"/></svg>","folder":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M4 12h15l4 4h21v26H4z\" fill=\"url(#y2fy)\" stroke=\"#b07d12\"/><path d=\"M4 19h40l-3 23H4z\" fill=\"url(#y2fb)\" stroke=\"#c4901a\"/><path d=\"M6 21h36\" stroke=\"#fff\" stroke-opacity=\".7\"/></svg>","docs":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M4 12h15l4 4h21v26H4z\" fill=\"url(#y2fy)\" stroke=\"#b07d12\"/><rect x=\"14\" y=\"8\" width=\"22\" height=\"26\" fill=\"#fff\" stroke=\"#8a8a8a\" transform=\"rotate(8 25 20)\"/><g stroke=\"#5a8ad8\" transform=\"rotate(8 25 20)\"><line x1=\"17\" y1=\"14\" x2=\"33\" y2=\"14\"/><line x1=\"17\" y1=\"18\" x2=\"33\" y2=\"18\"/><line x1=\"17\" y1=\"22\" x2=\"30\" y2=\"22\"/></g><path d=\"M4 22h40l-3 20H4z\" fill=\"url(#y2fb)\" stroke=\"#c4901a\"/></svg>","trash":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 14h24l-3 30H15z\" fill=\"url(#y2gy)\" stroke=\"#5a6470\"/><rect x=\"9\" y=\"9\" width=\"30\" height=\"5\" rx=\"1\" fill=\"#c8ccd2\" stroke=\"#5a6470\"/><path d=\"M19 18v22M24 18v22M29 18v22\" stroke=\"#8a929c\"/><path d=\"M18 26l4-4 4 4M26 30l-4 4-4-4\" stroke=\"#2f9a1e\" stroke-width=\"2\" fill=\"none\"/></svg>","cpanel":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"6\" width=\"36\" height=\"36\" rx=\"3\" fill=\"url(#y2gy)\" stroke=\"#6a6a6a\"/><path d=\"M12 26l7 7 16-20\" fill=\"none\" stroke=\"#1a6fd6\" stroke-width=\"4\" stroke-linecap=\"round\"/><rect x=\"6\" y=\"6\" width=\"36\" height=\"8\" fill=\"#3a7ad8\" opacity=\".85\"/></svg>","palette":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M24 5a19 17 0 1 0 0 34c4 0 4-4 2-6s0-5 4-5h6a8 8 0 0 0 7-8C43 12 34 5 24 5z\" fill=\"#f4e4c0\" stroke=\"#8a6a3a\"/><circle cx=\"14\" cy=\"18\" r=\"3.5\" fill=\"#d4291a\"/><circle cx=\"22\" cy=\"12\" r=\"3.5\" fill=\"#1a6fd6\"/><circle cx=\"32\" cy=\"14\" r=\"3.5\" fill=\"#2f9a1e\"/><circle cx=\"12\" cy=\"28\" r=\"3.5\" fill=\"#f2b630\"/></svg>","up":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M4 14h15l4 4h21v24H4z\" fill=\"url(#y2fy)\" stroke=\"#b07d12\"/><path d=\"M4 20h40l-3 22H4z\" fill=\"url(#y2fb)\" stroke=\"#c4901a\"/><path d=\"M24 38V26M18 31l6-7 6 7\" stroke=\"#2f9a1e\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/></svg>","search":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"20\" cy=\"20\" r=\"12\" fill=\"#d6ecff\" stroke=\"#3a4a5a\" stroke-width=\"3\"/><path d=\"M16 14a8 8 0 0 1 8 0\" stroke=\"#fff\" stroke-width=\"2\" fill=\"none\"/><path d=\"M29 29l12 12\" stroke=\"#8a6a3a\" stroke-width=\"6\" stroke-linecap=\"round\"/></svg>","key":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"16\" cy=\"24\" r=\"10\" fill=\"url(#y2or)\" stroke=\"#8a5a10\"/><circle cx=\"14\" cy=\"24\" r=\"3\" fill=\"#fff\"/><path d=\"M25 24h18v6M37 24v5\" stroke=\"#8a5a10\" stroke-width=\"4\" fill=\"none\"/></svg>","power":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"3\" y=\"3\" width=\"42\" height=\"42\" rx=\"6\" fill=\"url(#y2rd)\" stroke=\"#8a1408\"/><path d=\"M16 16a12 12 0 1 0 16 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M24 10v14\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>","px_floppy":"<svg viewBox=\"0 0 11 11\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\"><rect x=\"0\" y=\"0\" width=\"10\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"1\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"1\" y=\"1\" width=\"1\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"2\" y=\"1\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"3\" y=\"1\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"4\" y=\"1\" width=\"2\" height=\"1\" fill=\"#d6dde8\"/><rect x=\"6\" y=\"1\" width=\"1\" height=\"1\" fill=\"#4a5568\"/><rect x=\"7\" y=\"1\" width=\"1\" height=\"1\" fill=\"#d6dde8\"/><rect x=\"8\" y=\"1\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"9\" y=\"1\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"10\" y=\"1\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"2\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"1\" y=\"2\" width=\"1\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"2\" y=\"2\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"3\" y=\"2\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"4\" y=\"2\" width=\"2\" height=\"1\" fill=\"#d6dde8\"/><rect x=\"6\" y=\"2\" width=\"1\" height=\"1\" fill=\"#4a5568\"/><rect x=\"7\" y=\"2\" width=\"1\" height=\"1\" fill=\"#d6dde8\"/><rect x=\"8\" y=\"2\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"9\" y=\"2\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"10\" y=\"2\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"3\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"1\" y=\"3\" width=\"1\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"2\" y=\"3\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"3\" y=\"3\" width=\"6\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"9\" y=\"3\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"10\" y=\"3\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"4\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"1\" y=\"4\" width=\"1\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"2\" y=\"4\" width=\"8\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"10\" y=\"4\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"5\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"1\" y=\"5\" width=\"1\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"2\" y=\"5\" width=\"7\" height=\"1\" fill=\"#ffffff\"/><rect x=\"9\" y=\"5\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"10\" y=\"5\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"6\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"1\" y=\"6\" width=\"1\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"2\" y=\"6\" width=\"7\" height=\"1\" fill=\"#ffffff\"/><rect x=\"9\" y=\"6\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"10\" y=\"6\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"7\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"1\" y=\"7\" width=\"1\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"2\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"3\" y=\"7\" width=\"5\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"8\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"9\" y=\"7\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"10\" y=\"7\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"8\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"1\" y=\"8\" width=\"1\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"2\" y=\"8\" width=\"7\" height=\"1\" fill=\"#ffffff\"/><rect x=\"9\" y=\"8\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"9\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"1\" y=\"9\" width=\"1\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"2\" y=\"9\" width=\"7\" height=\"1\" fill=\"#ffffff\"/><rect x=\"9\" y=\"9\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"10\" y=\"9\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"10\" width=\"11\" height=\"1\" fill=\"#1a1a2e\"/></svg>","star":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M24 3l6 14 15 1-11 10 4 15-14-8-14 8 4-15L3 18l15-1z\" fill=\"#111\" stroke=\"#fff\" stroke-width=\"2\"/></svg>","doc":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10 4h21l9 9v31H10z\" fill=\"#fff\" stroke=\"#6a6a6a\"/><path d=\"M31 4v9h9\" fill=\"#e4e4e4\" stroke=\"#6a6a6a\"/><g stroke=\"#9aa6b8\"><line x1=\"14\" y1=\"18\" x2=\"36\" y2=\"18\"/><line x1=\"14\" y1=\"23\" x2=\"36\" y2=\"23\"/><line x1=\"14\" y1=\"28\" x2=\"36\" y2=\"28\"/><line x1=\"14\" y1=\"33\" x2=\"30\" y2=\"33\"/></g><path d=\"M14 38h10\" stroke=\"#ff7ac8\" stroke-width=\"2\"/></svg>","mail":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"26\" rx=\"2\" fill=\"#fff\" stroke=\"#6a6a6a\"/><path d=\"M5 13l19 14 19-14\" fill=\"none\" stroke=\"#6a6a6a\" stroke-width=\"1.4\"/><circle cx=\"37\" cy=\"13\" r=\"7\" fill=\"url(#y2rd)\" stroke=\"#fff\" stroke-width=\"1.5\"/></svg>","cd":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"cdg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#e8e8f8\"/><stop offset=\".3\" stop-color=\"#ff9ad8\"/><stop offset=\".5\" stop-color=\"#9ad8ff\"/><stop offset=\".7\" stop-color=\"#d8ff9a\"/><stop offset=\"1\" stop-color=\"#e8e8f8\"/></linearGradient></defs><circle cx=\"24\" cy=\"24\" r=\"20\" fill=\"url(#cdg)\" stroke=\"#8a8aa8\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"#fff\" stroke=\"#8a8aa8\"/><circle cx=\"24\" cy=\"24\" r=\"2.5\" fill=\"#d8d8e8\"/></svg>","desktop":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"8\" width=\"40\" height=\"28\" rx=\"2\" fill=\"url(#y2bl)\" stroke=\"#0e4aa8\"/><path d=\"M4 30l12-10 10 8 8-6 10 8v6H4z\" fill=\"#2f9a1e\"/><rect x=\"18\" y=\"36\" width=\"12\" height=\"4\" fill=\"#9aa0a6\"/><rect x=\"12\" y=\"40\" width=\"24\" height=\"3\" fill=\"#7a8088\"/></svg>","help":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"24\" cy=\"24\" r=\"19\" fill=\"url(#y2bl)\" stroke=\"#0e4aa8\"/><path d=\"M24 7a17 12 0 0 1 14 7\" stroke=\"#fff\" stroke-opacity=\".5\" stroke-width=\"3\" fill=\"none\"/><text x=\"24\" y=\"32\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-weight=\"bold\" font-size=\"22\" fill=\"#fff\">?</text></svg>","pics":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M4 12h15l4 4h21v26H4z\" fill=\"url(#y2fy)\" stroke=\"#b07d12\"/><rect x=\"13\" y=\"8\" width=\"24\" height=\"20\" fill=\"#fff\" stroke=\"#8a8a8a\" transform=\"rotate(-8 25 18)\"/><rect x=\"15\" y=\"10\" width=\"20\" height=\"13\" fill=\"#7ab0e0\" transform=\"rotate(-8 25 18)\"/><path d=\"M16 21l6-6 5 4 4-3 4 5z\" fill=\"#3a8a2a\" transform=\"rotate(-8 25 18)\"/><path d=\"M4 22h40l-3 20H4z\" fill=\"url(#y2fb)\" stroke=\"#c4901a\"/></svg>","notes":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10 4h21l9 9v31H10z\" fill=\"#fff\" stroke=\"#6a6a6a\"/><path d=\"M31 4v9h9\" fill=\"#e4e4e4\" stroke=\"#6a6a6a\"/><rect x=\"10\" y=\"4\" width=\"21\" height=\"5\" fill=\"#5a8ad8\"/><g stroke=\"#8aa6d8\"><line x1=\"14\" y1=\"18\" x2=\"36\" y2=\"18\"/><line x1=\"14\" y1=\"24\" x2=\"36\" y2=\"24\"/><line x1=\"14\" y1=\"30\" x2=\"36\" y2=\"30\"/><line x1=\"14\" y1=\"36\" x2=\"30\" y2=\"36\"/></g></svg>","cal":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"9\" width=\"32\" height=\"32\" rx=\"2\" fill=\"#fff\" stroke=\"#4a5a78\"/><rect x=\"5\" y=\"9\" width=\"32\" height=\"8\" fill=\"url(#y2bl)\" stroke=\"#4a5a78\"/><g fill=\"#9aa6b8\"><rect x=\"9\" y=\"21\" width=\"4\" height=\"4\"/><rect x=\"16\" y=\"21\" width=\"4\" height=\"4\"/><rect x=\"23\" y=\"21\" width=\"4\" height=\"4\"/><rect x=\"9\" y=\"28\" width=\"4\" height=\"4\"/><rect x=\"16\" y=\"28\" width=\"4\" height=\"4\"/><rect x=\"9\" y=\"35\" width=\"4\" height=\"3\"/></g><rect x=\"23\" y=\"28\" width=\"4\" height=\"4\" fill=\"#e0392b\"/><path d=\"M12 5v7M30 5v7\" stroke=\"#4a5a78\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"35\" cy=\"35\" r=\"10\" fill=\"#fff\" stroke=\"#2a6a5a\" stroke-width=\"2\"/><path d=\"M35 29v6l4 3\" stroke=\"#00806f\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/></svg>","people":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"17\" cy=\"14\" r=\"7\" fill=\"url(#y2bl)\"/><path d=\"M5 40a12 13 0 0 1 24 0z\" fill=\"url(#y2bl)\"/><circle cx=\"31\" cy=\"17\" r=\"7\" fill=\"url(#y2rd)\"/><path d=\"M19 42a12 13 0 0 1 24 0z\" fill=\"url(#y2rd)\"/><path d=\"M26 4a8 6 0 0 1 14 0\" fill=\"#222\"/></svg>","back":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"24\" cy=\"24\" r=\"18\" fill=\"url(#y2gr)\" stroke=\"#1a6a10\"/><path d=\"M28 14l-10 10 10 10\" stroke=\"#fff\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","fwd":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"24\" cy=\"24\" r=\"18\" fill=\"url(#y2gr)\" stroke=\"#1a6a10\"/><path d=\"M20 14l10 10-10 10\" stroke=\"#fff\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"};
-const Y2K_DEFS = "<defs><linearGradient id=\"y2fy\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffe9a0\"/><stop offset=\"1\" stop-color=\"#f2b630\"/></linearGradient><linearGradient id=\"y2fb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff4c8\"/><stop offset=\"1\" stop-color=\"#f7c948\"/></linearGradient><linearGradient id=\"y2bl\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8fd0ff\"/><stop offset=\"1\" stop-color=\"#1a6fd6\"/></linearGradient><linearGradient id=\"y2rd\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff8a6a\"/><stop offset=\"1\" stop-color=\"#c9230f\"/></linearGradient><linearGradient id=\"y2gr\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#9fe28a\"/><stop offset=\"1\" stop-color=\"#2f9a1e\"/></linearGradient><linearGradient id=\"y2gy\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f4f4f4\"/><stop offset=\"1\" stop-color=\"#b9bfc6\"/></linearGradient><linearGradient id=\"y2dk\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#5a6470\"/><stop offset=\"1\" stop-color=\"#1f252c\"/></linearGradient><linearGradient id=\"y2or\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffd27a\"/><stop offset=\"1\" stop-color=\"#e88a10\"/></linearGradient></defs>";
+const Y2K_IC = {"pc":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"4\" width=\"34\" height=\"26\" rx=\"2\" fill=\"#e8e4d4\" stroke=\"#7a7668\"/><rect x=\"10\" y=\"8\" width=\"26\" height=\"18\" fill=\"url(#y2bl)\"/><path d=\"M12 22l6-5 4 3 6-6 6 8z\" fill=\"#c070ff\" opacity=\".7\"/><rect x=\"10\" y=\"32\" width=\"30\" height=\"10\" rx=\"1\" fill=\"#e8e4d4\" stroke=\"#7a7668\"/><rect x=\"28\" y=\"36\" width=\"8\" height=\"2\" fill=\"#5a5a5a\"/><circle cx=\"14\" cy=\"37\" r=\"1.5\" fill=\"#2f9a1e\"/></svg>","folder":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M4 12h15l4 4h21v26H4z\" fill=\"url(#y2fy)\" stroke=\"#b07d12\"/><path d=\"M4 19h40l-3 23H4z\" fill=\"url(#y2fb)\" stroke=\"#c4901a\"/><path d=\"M6 21h36\" stroke=\"#fff\" stroke-opacity=\".7\"/></svg>","docs":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M4 12h15l4 4h21v26H4z\" fill=\"url(#y2fy)\" stroke=\"#b07d12\"/><rect x=\"14\" y=\"8\" width=\"22\" height=\"26\" fill=\"#fff\" stroke=\"#8a8a8a\" transform=\"rotate(8 25 20)\"/><g stroke=\"#5a8ad8\" transform=\"rotate(8 25 20)\"><line x1=\"17\" y1=\"14\" x2=\"33\" y2=\"14\"/><line x1=\"17\" y1=\"18\" x2=\"33\" y2=\"18\"/><line x1=\"17\" y1=\"22\" x2=\"30\" y2=\"22\"/></g><path d=\"M4 22h40l-3 20H4z\" fill=\"url(#y2fb)\" stroke=\"#c4901a\"/></svg>","trash":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 14h24l-3 30H15z\" fill=\"url(#y2gy)\" stroke=\"#5a6470\"/><rect x=\"9\" y=\"9\" width=\"30\" height=\"5\" rx=\"1\" fill=\"#c8ccd2\" stroke=\"#5a6470\"/><path d=\"M19 18v22M24 18v22M29 18v22\" stroke=\"#8a929c\"/><path d=\"M18 26l4-4 4 4M26 30l-4 4-4-4\" stroke=\"#2f9a1e\" stroke-width=\"2\" fill=\"none\"/></svg>","cpanel":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"6\" width=\"36\" height=\"36\" rx=\"3\" fill=\"url(#y2gy)\" stroke=\"#6a6a6a\"/><path d=\"M12 26l7 7 16-20\" fill=\"none\" stroke=\"#1a6fd6\" stroke-width=\"4\" stroke-linecap=\"round\"/><rect x=\"6\" y=\"6\" width=\"36\" height=\"8\" fill=\"#3a7ad8\" opacity=\".85\"/></svg>","palette":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M24 5a19 17 0 1 0 0 34c4 0 4-4 2-6s0-5 4-5h6a8 8 0 0 0 7-8C43 12 34 5 24 5z\" fill=\"#f4e4c0\" stroke=\"#8a6a3a\"/><circle cx=\"14\" cy=\"18\" r=\"3.5\" fill=\"#d4291a\"/><circle cx=\"22\" cy=\"12\" r=\"3.5\" fill=\"#1a6fd6\"/><circle cx=\"32\" cy=\"14\" r=\"3.5\" fill=\"#2f9a1e\"/><circle cx=\"12\" cy=\"28\" r=\"3.5\" fill=\"#f2b630\"/></svg>","up":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M4 14h15l4 4h21v24H4z\" fill=\"url(#y2fy)\" stroke=\"#b07d12\"/><path d=\"M4 20h40l-3 22H4z\" fill=\"url(#y2fb)\" stroke=\"#c4901a\"/><path d=\"M24 38V26M18 31l6-7 6 7\" stroke=\"#2f9a1e\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/></svg>","search":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"20\" cy=\"20\" r=\"12\" fill=\"#d6ecff\" stroke=\"#3a4a5a\" stroke-width=\"3\"/><path d=\"M16 14a8 8 0 0 1 8 0\" stroke=\"#fff\" stroke-width=\"2\" fill=\"none\"/><path d=\"M29 29l12 12\" stroke=\"#8a6a3a\" stroke-width=\"6\" stroke-linecap=\"round\"/></svg>","key":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"16\" cy=\"24\" r=\"10\" fill=\"url(#y2or)\" stroke=\"#8a5a10\"/><circle cx=\"14\" cy=\"24\" r=\"3\" fill=\"#fff\"/><path d=\"M25 24h18v6M37 24v5\" stroke=\"#8a5a10\" stroke-width=\"4\" fill=\"none\"/></svg>","power":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"3\" y=\"3\" width=\"42\" height=\"42\" rx=\"6\" fill=\"url(#y2rd)\" stroke=\"#8a1408\"/><path d=\"M16 16a12 12 0 1 0 16 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M24 10v14\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>","px_floppy":"<svg viewBox=\"0 0 11 11\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\"><rect x=\"0\" y=\"0\" width=\"10\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"1\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"1\" y=\"1\" width=\"1\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"2\" y=\"1\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"3\" y=\"1\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"4\" y=\"1\" width=\"2\" height=\"1\" fill=\"#d6dde8\"/><rect x=\"6\" y=\"1\" width=\"1\" height=\"1\" fill=\"#4a5568\"/><rect x=\"7\" y=\"1\" width=\"1\" height=\"1\" fill=\"#d6dde8\"/><rect x=\"8\" y=\"1\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"9\" y=\"1\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"10\" y=\"1\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"2\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"1\" y=\"2\" width=\"1\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"2\" y=\"2\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"3\" y=\"2\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"4\" y=\"2\" width=\"2\" height=\"1\" fill=\"#d6dde8\"/><rect x=\"6\" y=\"2\" width=\"1\" height=\"1\" fill=\"#4a5568\"/><rect x=\"7\" y=\"2\" width=\"1\" height=\"1\" fill=\"#d6dde8\"/><rect x=\"8\" y=\"2\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"9\" y=\"2\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"10\" y=\"2\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"3\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"1\" y=\"3\" width=\"1\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"2\" y=\"3\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"3\" y=\"3\" width=\"6\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"9\" y=\"3\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"10\" y=\"3\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"4\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"1\" y=\"4\" width=\"1\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"2\" y=\"4\" width=\"8\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"10\" y=\"4\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"5\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"1\" y=\"5\" width=\"1\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"2\" y=\"5\" width=\"7\" height=\"1\" fill=\"#ffffff\"/><rect x=\"9\" y=\"5\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"10\" y=\"5\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"6\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"1\" y=\"6\" width=\"1\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"2\" y=\"6\" width=\"7\" height=\"1\" fill=\"#ffffff\"/><rect x=\"9\" y=\"6\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"10\" y=\"6\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"7\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"1\" y=\"7\" width=\"1\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"2\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"3\" y=\"7\" width=\"5\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"8\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"9\" y=\"7\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"10\" y=\"7\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"8\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"1\" y=\"8\" width=\"1\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"2\" y=\"8\" width=\"7\" height=\"1\" fill=\"#ffffff\"/><rect x=\"9\" y=\"8\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"9\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"1\" y=\"9\" width=\"1\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"2\" y=\"9\" width=\"7\" height=\"1\" fill=\"#ffffff\"/><rect x=\"9\" y=\"9\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"10\" y=\"9\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"10\" width=\"11\" height=\"1\" fill=\"#1a1a2e\"/></svg>","star":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M24 3l6 14 15 1-11 10 4 15-14-8-14 8 4-15L3 18l15-1z\" fill=\"#111\" stroke=\"#fff\" stroke-width=\"2\"/></svg>","doc":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10 4h21l9 9v31H10z\" fill=\"#fff\" stroke=\"#6a6a6a\"/><path d=\"M31 4v9h9\" fill=\"#e4e4e4\" stroke=\"#6a6a6a\"/><g stroke=\"#9aa6b8\"><line x1=\"14\" y1=\"18\" x2=\"36\" y2=\"18\"/><line x1=\"14\" y1=\"23\" x2=\"36\" y2=\"23\"/><line x1=\"14\" y1=\"28\" x2=\"36\" y2=\"28\"/><line x1=\"14\" y1=\"33\" x2=\"30\" y2=\"33\"/></g><path d=\"M14 38h10\" stroke=\"#ff7ac8\" stroke-width=\"2\"/></svg>","mail":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"26\" rx=\"2\" fill=\"#fff\" stroke=\"#6a6a6a\"/><path d=\"M5 13l19 14 19-14\" fill=\"none\" stroke=\"#6a6a6a\" stroke-width=\"1.4\"/><circle cx=\"37\" cy=\"13\" r=\"7\" fill=\"url(#y2rd)\" stroke=\"#fff\" stroke-width=\"1.5\"/></svg>","cd":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"cdg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#e8e8f8\"/><stop offset=\".3\" stop-color=\"#ff9ad8\"/><stop offset=\".5\" stop-color=\"#9ad8ff\"/><stop offset=\".7\" stop-color=\"#d8ff9a\"/><stop offset=\"1\" stop-color=\"#e8e8f8\"/></linearGradient></defs><circle cx=\"24\" cy=\"24\" r=\"20\" fill=\"url(#cdg)\" stroke=\"#8a8aa8\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"#fff\" stroke=\"#8a8aa8\"/><circle cx=\"24\" cy=\"24\" r=\"2.5\" fill=\"#d8d8e8\"/></svg>","desktop":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"8\" width=\"40\" height=\"28\" rx=\"2\" fill=\"url(#y2bl)\" stroke=\"#0e4aa8\"/><path d=\"M4 30l12-10 10 8 8-6 10 8v6H4z\" fill=\"#2f9a1e\"/><rect x=\"18\" y=\"36\" width=\"12\" height=\"4\" fill=\"#9aa0a6\"/><rect x=\"12\" y=\"40\" width=\"24\" height=\"3\" fill=\"#7a8088\"/></svg>","help":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"24\" cy=\"24\" r=\"19\" fill=\"url(#y2bl)\" stroke=\"#0e4aa8\"/><path d=\"M24 7a17 12 0 0 1 14 7\" stroke=\"#fff\" stroke-opacity=\".5\" stroke-width=\"3\" fill=\"none\"/><text x=\"24\" y=\"32\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-weight=\"bold\" font-size=\"22\" fill=\"#fff\">?</text></svg>","pics":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M4 12h15l4 4h21v26H4z\" fill=\"url(#y2fy)\" stroke=\"#b07d12\"/><rect x=\"13\" y=\"8\" width=\"24\" height=\"20\" fill=\"#fff\" stroke=\"#8a8a8a\" transform=\"rotate(-8 25 18)\"/><rect x=\"15\" y=\"10\" width=\"20\" height=\"13\" fill=\"#7ab0e0\" transform=\"rotate(-8 25 18)\"/><path d=\"M16 21l6-6 5 4 4-3 4 5z\" fill=\"#3a8a2a\" transform=\"rotate(-8 25 18)\"/><path d=\"M4 22h40l-3 20H4z\" fill=\"url(#y2fb)\" stroke=\"#c4901a\"/></svg>","notes":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10 4h21l9 9v31H10z\" fill=\"#fff\" stroke=\"#6a6a6a\"/><path d=\"M31 4v9h9\" fill=\"#e4e4e4\" stroke=\"#6a6a6a\"/><rect x=\"10\" y=\"4\" width=\"21\" height=\"5\" fill=\"#5a8ad8\"/><g stroke=\"#8aa6d8\"><line x1=\"14\" y1=\"18\" x2=\"36\" y2=\"18\"/><line x1=\"14\" y1=\"24\" x2=\"36\" y2=\"24\"/><line x1=\"14\" y1=\"30\" x2=\"36\" y2=\"30\"/><line x1=\"14\" y1=\"36\" x2=\"30\" y2=\"36\"/></g></svg>","cal":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"9\" width=\"32\" height=\"32\" rx=\"2\" fill=\"#fff\" stroke=\"#4a5a78\"/><rect x=\"5\" y=\"9\" width=\"32\" height=\"8\" fill=\"url(#y2bl)\" stroke=\"#4a5a78\"/><g fill=\"#9aa6b8\"><rect x=\"9\" y=\"21\" width=\"4\" height=\"4\"/><rect x=\"16\" y=\"21\" width=\"4\" height=\"4\"/><rect x=\"23\" y=\"21\" width=\"4\" height=\"4\"/><rect x=\"9\" y=\"28\" width=\"4\" height=\"4\"/><rect x=\"16\" y=\"28\" width=\"4\" height=\"4\"/><rect x=\"9\" y=\"35\" width=\"4\" height=\"3\"/></g><rect x=\"23\" y=\"28\" width=\"4\" height=\"4\" fill=\"#e0392b\"/><path d=\"M12 5v7M30 5v7\" stroke=\"#4a5a78\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"35\" cy=\"35\" r=\"10\" fill=\"#fff\" stroke=\"#2a6a5a\" stroke-width=\"2\"/><path d=\"M35 29v6l4 3\" stroke=\"#00806f\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/></svg>","people":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"17\" cy=\"14\" r=\"7\" fill=\"url(#y2bl)\"/><path d=\"M5 40a12 13 0 0 1 24 0z\" fill=\"url(#y2bl)\"/><circle cx=\"31\" cy=\"17\" r=\"7\" fill=\"url(#y2rd)\"/><path d=\"M19 42a12 13 0 0 1 24 0z\" fill=\"url(#y2rd)\"/><path d=\"M26 4a8 6 0 0 1 14 0\" fill=\"#222\"/></svg>","back":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"24\" cy=\"24\" r=\"18\" fill=\"url(#y2gr)\" stroke=\"#1a6a10\"/><path d=\"M28 14l-10 10 10 10\" stroke=\"#fff\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","fwd":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"24\" cy=\"24\" r=\"18\" fill=\"url(#y2gr)\" stroke=\"#1a6a10\"/><path d=\"M20 14l10 10-10 10\" stroke=\"#fff\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","hour":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 4h24v4l-9 16 9 16v4H12v-4l9-16-9-16z\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M16 40l8-10 8 10z\" fill=\"#222\"/><path d=\"M17 10h14l-7 10z\" fill=\"#222\"/></svg>","globe":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"24\" cy=\"24\" r=\"19\" fill=\"url(#y2bl)\" stroke=\"#0e4aa8\"/><path d=\"M5 24h38M24 5c-8 8-8 30 0 38M24 5c8 8 8 30 0 38M9 14h30M9 34h30\" stroke=\"#fff\" stroke-opacity=\".7\" fill=\"none\"/></svg>","map":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M5 10l12-4 14 4 12-4v32l-12 4-14-4-12 4z\" fill=\"#f4efd8\" stroke=\"#8a7a50\"/><path d=\"M17 6v32M31 10v32\" stroke=\"#c8b888\"/><path d=\"M8 30q10-12 16-4t14-12\" fill=\"none\" stroke=\"#3a7ad8\" stroke-width=\"3\"/><circle cx=\"29\" cy=\"18\" r=\"3\" fill=\"#d4291a\"/></svg>","views":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"8\" width=\"16\" height=\"14\" fill=\"#fff\" stroke=\"#5a6470\"/><rect x=\"26\" y=\"8\" width=\"16\" height=\"14\" fill=\"#fff\" stroke=\"#5a6470\"/><rect x=\"6\" y=\"26\" width=\"16\" height=\"14\" fill=\"#fff\" stroke=\"#5a6470\"/><rect x=\"26\" y=\"26\" width=\"16\" height=\"14\" fill=\"#fff\" stroke=\"#5a6470\"/><rect x=\"9\" y=\"11\" width=\"10\" height=\"7\" fill=\"#6ab0ff\"/><rect x=\"29\" y=\"11\" width=\"10\" height=\"7\" fill=\"#ff9ad8\"/><rect x=\"9\" y=\"29\" width=\"10\" height=\"7\" fill=\"#a8f08a\"/><rect x=\"29\" y=\"29\" width=\"10\" height=\"7\" fill=\"#f2b630\"/></svg>"};
 /* ---------- Y2K desktop ---------- */
 const Y2K_AVATAR = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAHo0lEQVR4Xu3dWXNURRQH8O5UPolblbsMKOoTn8C1fNIH93IBEnEBRLEIi/qkWO7lAiaiYljLB7cHnlQsGRZNgoB+EJ+s8cabSeZmZtJn6dPd/1/xSO7cmf7POX3mzuK3fPOPAwg1EvqHAB0IEJCMetKfQ+lQgYAEAQKSUY8eBgSoQECCAAEJpjAgQQUCEgQISDCFAQkqEJAgQECCKQxIUIGABAECEkxhQIIKBCQIEJBgCgMSVCAgQYCABFMYkKACAcko6a9L9crf7f53fcdlrUIeG7/jW3y0eSjbB4VmORNZhwkBGiA4N72yTBIC1IwxN3knyU98hxa21Mt/Ddji0O28PJNNEgK0iEJ0umUQI4zxC5TT41yEW2Tnd6KFOfeSfM/qb1eyHQ0VKH56LCQ4WOkBil57anbOZEX8ru/LncK2XRKftlZq9xWJTWflViCD6XHO6Fn1UWiAbKanYvnceo1450r7Z3+Ftl1qp7IohVYg4OJ3p7OJfnHQnnfPEDvQgQexY5i7E53f84PpKWzrxcBB6dUrG8aZ4KPF0ngvTDH6hjL6StdHsL8GSbNVgei5yY/xJ4ChKQzpabT1oumJzEQL2xK60YHo4o/xSE/S/Gs/RpvCNl8InLAK9PpVRq+RRatASE8e4gQI6clGhCkM6Qmw+YLRWUy7Ar2AfU9eVAOE9ORH79s5nv8TMxeJzV92U61AQGHzGagUIJt3Hug0viPxOTQvJgZ/nlSpAkGuxAOE8pM32Sns2fOYvDgZHMTEKxDkDQECEsEpbBP6FzdMYZAbtDAgGfG+s7dn/4f+JWHT+Tb7ShEPaOJN9TC8Z+YWXhl54+r473NFgBJWhylikgSnMFBTJ+lN9Zoksoke7yqzoEn/kRcJEEQ0PtfWjJHIFAbRjc8pzWuoQNkam22PzYpfzMYU1mPdxIBMndg+4D9YMjbb3nuN4LTv957g/2jzRvng8xuYm17pJOktsQwVH6CA3KSZJKEMFbwHWjfBkx7nOA8lRqgtlDqFsRSeJSSOyWrjLP9oVmQFkltpuSMz2TDDPJcVNoUpLHB1E+nsr4lEvp3j7WsF58ZwCumpad7WCm2Y4fyij2JamP6K6t/i0NbzNbIyAhRrLWPdriKRKczgx5dgifUzPBOZVAV65zoz26C4ZSDurff19B8ME5lUgKywsH4WzkGMyBRW/dZVfHZWzs6ZLEb/VTLBCvSunS4Gy3iK3MUEAxSZtSe9tfNhIvvtHGAfcWSWrUDvXW9mFoNlPPk7aRaTDZBzkTJks1/YPCsafC4MSCOzeAVyzr2PRpYvjQBpZ8hypzB5bk8QtkGYwqAjeBZTqkDOuQ9uwESWIb0AIUNZErwW1nid5UPUIZOCL4qpViDIj3aAHj9Het0TrFGdwh47i/QYlcAUhvRkSbuFQWaUroU9iuZlW/A7SDUqkHZ6LH8q1OS5fXRj+Gu8GgGCjIlPYY+cweRlXfAI5pxwBYqWHpOdwuhZ0aCFle7jm8I3QM5pTWFgVvD8VRGsQA/H3f1Y62LWzoeJYIDAvk9o/atTgYg/F9Xnz+Oz86S3cyaL0VdfqgI9dNrG9G5h5SycgxipABkSd/3i3npfn64izV8VpWthYM2+VS3i/CU+hRkSqwzEul1FIi3sQSMboG76a6l/i0Pbx9G85isQfR/eewSjNFdU87ZWaH+rxbjohX3ReLWuoh8PNRwdCSItzDq5NZY7MpP9LYbJq5vI58ISILHSEsdk9VmrM3nx/iushfVuq1namfnoONdJD2sa5xUcoEq99gFJSiE3FaH0/PdCIsvLSRkYPknp5KYyuZrnNcNGxVegXqnlo7/J1SKdq4YAZUs6OhVcC8vTlGTb6uYnT/L/7Ldz7oFTNt7OUZ4p4Z61RJEvJOZLOT2YwjLx+Zr5nbL+SI1NdMLq3ETkp34V2QM55+7/DdsgfhZC0w1TWEoOrBF8STAMNtFAIhigA//v7CBjuBaWEoMXLgUrEJRANkBf3Cx7JQ+iE3lHYvd73r5EhvjwvpmQ5WiyFQiypxEgFKGMiXwurPdjR1/dgs0QA8bPc3EdSqMCAQubT0K9ANm8/0AkPoV1b/UPopERsAxN7AfRq0AVZCgz2gFChsKYfeIpTWFL9vxfr8VQtjJcQxP7cSJUoAoylAd/8JTUOxKHdN9JvHFxAMtPNtUprHEEmEY7G4R9dGI8YLQW1m16bQsxSpSJAFWQoUbGHxY/3Y68B2p07y9sG6NDty5MfIyH1dF98jYZ/VxY/cAFL7n9hz4PRitQWFkaJjTBidQ3zN2Jzh8y2cJE3cPXH+Uc7uq8lhnaREOKSgyQ/Se3/TOs+cOnLU5hCu7+mW3Q43XktpQuFJZYgSo218nmWfVRboAMZii59Djn/JFSW1jtLhu97GhSnatWdAWqWFg5C+cQBhUocilKNzoVf/RMoVNYozt/Uh3Njt2e0sDVCAFqoBCjDKJTwR6ogfTqSh9fkz+GFtbXHXxN7Xj6DasXAjSs4CRlmZsaAhRiYJjyDk03f/wspjAIh000kCBAQIJvqgcSVCAgQYCABN9UDySoQECCAAEJpjAgQQUCEgQISDCFAQkqEJAgQECCKQxIUIGABAECkn8BRJO8/A8yQQwAAAAASUVORK5CYII=';
 const yic = (n, cls) => `<i class="x-ic${cls ? ' ' + cls : ''}" aria-hidden="true">${Y2K_IC[n] || Y2K_IC.doc}</i>`;
@@ -6174,7 +6366,7 @@ function y2kApply(locked){
   const h = document.documentElement, on = y2kOn(), c = y2kCfg();
   h.classList.toggle('y2k', on);
   if (on){ h.dataset.theme = 'light'; h.dataset.y2kTheme = '1'; } else if (h.dataset.y2kTheme){ delete h.dataset.theme; delete h.dataset.y2kTheme; }
-  if (!on){ const r = $('#y2k-root'); if (r) r.innerHTML = ''; stopY2kClock(); return; }
+  if (!on){ const r = $('#y2k-root'); if (r) r.innerHTML = ''; stopY2kClock(); const bb = $('#y2k-bal'); if (bb) bb.hidden = true; return; }
   h.classList.toggle('y2k-read', c.font === 'read');
   h.classList.toggle('y2k-locked', !!locked);
   h.classList.toggle('y2k-max', Y2K.max);
@@ -6182,20 +6374,21 @@ function y2kApply(locked){
   h.style.setProperty('--x-desk', safeColor(c.color) || Y2K_DEF.color);
   if (!locked) y2kWindow();
   y2kDesk(locked);
+  y2kPaintBalloons();
 }
 function y2kWindow(){
-  const p = S.route.view === 'pair' ? S.pairs[S.route.pairId] : null;
+  const mr = y2kMainRoute(); const p = mr.view === 'pair' ? S.pairs[mr.pairId] : null;
   const title = p ? pairTitle(p) : y2kSiteTitle();
   try { document.title = title + (p ? ' - ' + y2kSiteTitle() : ''); } catch(e){}
   $('#y2k-tb').innerHTML = `${yic(p ? 'folder' : 'pc')}<span class="xw-title">${esc(title)}</span><span class="xw-btns"><button type="button" class="mn" data-y2k="min" aria-label="최소화" title="최소화"></button><button type="button" class="mx" data-y2k="max" aria-label="${Y2K.max ? '이전 크기로' : '최대화'}" title="${Y2K.max ? '이전 크기로' : '최대화'}"></button><button type="button" class="cl" data-y2k="close" aria-label="닫기" title="${p ? '닫고 내 기록함으로' : '닫기'}"></button></span>`;
   let n = 0;
-  if (p) n = itemsOf(S.route.pairId).filter(it => !isSubPart(it)).length; else n = Object.keys(S.pairs).length;
+  if (p) n = itemsOf(mr.pairId).filter(it => !isSubPart(it)).length; else n = Object.keys(S.pairs).length;
   $('#y2k-st').innerHTML = `<span>${p ? `개체 ${n}개` : `페어 ${n}개`}</span><span>${yic('star')}${esc(y2kSiteTitle())}</span><span>${yic('pc')}내 컴퓨터</span>`;
 }
 function y2kTop(){
-  const p = S.route.view === 'pair' ? S.pairs[S.route.pairId] : null;
+  const mr = y2kMainRoute(); const p = mr.view === 'pair' ? S.pairs[mr.pairId] : null;
   const lockLbl = disguiseOn() ? '숨기기' : '잠그기';
-  $('#topbar').innerHTML = `<div class="x-tools">
+  $('#topbar').innerHTML = `${y2kMainMenu()}<div class="x-tools">
       <button type="button" class="x-tool" data-y2k="back" ${Y2K.back.length ? '' : 'disabled'} title="뒤로"><span class="x-round">◀</span><span class="xl">뒤로</span></button>
       <button type="button" class="x-tool" data-y2k="fwd" ${Y2K.fwd.length ? '' : 'disabled'} title="앞으로"><span class="x-round">▶</span></button>
       <button type="button" class="x-tool" data-act="home" ${p ? '' : 'disabled'} title="위로 (내 기록함)">${yic('up')}</button>
@@ -6219,7 +6412,7 @@ function y2kDesk(locked){
     {k:'settings', ic:'cpanel', name:'제어판'},
   ];
   const overlay = $('#rd-root').innerHTML ? {ic:'doc', t:'글 읽기'} : DMV ? {ic:'mail', t:'DM'} : TV ? {ic:'star', t:'트윗 보기'} : $('#lb-root').innerHTML ? {ic:'pics', t:'사진 보기'} : null;
-  const p = S.route.view === 'pair' ? S.pairs[S.route.pairId] : null;
+  const mr = y2kMainRoute(); const p = mr.view === 'pair' ? S.pairs[mr.pairId] : null;
   const name = c.name || (S.site.me && S.site.me.name) || y2kSiteTitle();
   const recent = pairs.slice(0, 8);
   root.innerHTML = `<div class="x-wall fit-${esc(c.fit)}">${c.bgImage ? `<img alt="" src="${esc(imgSrc(c.bgImage))}">` : ''}</div>
@@ -6250,7 +6443,7 @@ function y2kDesk(locked){
     <div class="x-task">
       <button type="button" class="x-startbtn ${Y2K.start ? 'on' : ''}" data-y2k="start" aria-expanded="${Y2K.start}" aria-controls="x-start">${yic('px_floppy')}<span>시작</span></button>
       <div class="x-ql"><button type="button" data-y2k="desktop" title="바탕 화면 보기">${yic('desktop')}</button><button type="button" data-y2k-go="home" title="내 기록함">${yic('pc')}</button></div>
-      <div class="x-tbtns">${locked ? '' : `<button type="button" class="x-tbtn ${!Y2K.min && !overlay ? 'act' : ''}" data-y2k="task">${yic(p ? 'folder' : 'pc')}<span>${esc(p ? pairTitle(p) : y2kSiteTitle())}</span></button>${overlay ? `<button type="button" class="x-tbtn act" data-y2k="task-ov">${yic(overlay.ic)}<span>${esc(overlay.t)}</span></button>` : ''}`}</div>
+      <div class="x-tbtns">${locked ? '' : `<button type="button" class="x-tbtn ${!Y2K.min && !overlay && Y2K.active === 'main' ? 'act' : ''}" data-y2k="task">${yic(p ? 'folder' : 'pc')}<span>${esc(p ? pairTitle(p) : y2kSiteTitle())}</span></button>${Y2K.wins.map(w => S.pairs[w.pairId] ? `<button type="button" class="x-tbtn ${Y2K.active === w.id && !w.min && !overlay ? 'act' : ''}" data-y2k-task="${w.id}" title="${esc(featLabel(w.tab))} - ${esc(pairTitle(S.pairs[w.pairId]))}">${yic(FEAT_IC[w.tab] || 'folder')}<span>${esc(featLabel(w.tab))} · ${esc(pairTitle(S.pairs[w.pairId]))}</span></button>` : '').join('')}${overlay ? `<button type="button" class="x-tbtn act" data-y2k="task-ov">${yic(overlay.ic)}<span>${esc(overlay.t)}</span></button>` : ''}`}</div>
       <div class="x-tray"><button type="button" class="x-clock" title="">${y2kClock()}</button></div>
     </div>
     <div class="x-safe ${Y2K.safe ? 'open' : ''}" data-y2k="wake"><p>이제 기록함을 꺼도 안전합니다.</p><small>아무 곳이나 누르면 다시 켜집니다.</small></div>`;
@@ -6307,14 +6500,14 @@ document.addEventListener('click', e => {
   if (!a){ if (Y2K.sel && t.closest('.x-wall, .x-icons')){ Y2K.sel = null; $$('#y2k-root .x-dico.sel').forEach(x => x.classList.remove('sel')); } return; }
   switch (a){
     case 'start': { if (isLocked()) break; Y2K.start = !Y2K.start; const m = $('#x-start'); if (m) m.classList.toggle('open', Y2K.start); b.classList.toggle('on', Y2K.start); b.setAttribute('aria-expanded', String(Y2K.start)); break; }
-    case 'min': Y2K.min = true; render(); break;
+    case 'min': { Y2K.min = true; const nx = [...Y2K.z].reverse().find(x => x !== 'main' && y2kWin(x) && !y2kWin(x).min); if (nx) y2kActivate(nx); render(); break; }
     case 'max': Y2K.max = !Y2K.max; yls('y2k-max', Y2K.max ? '1' : null); render(); break;
-    case 'close': if (S.route.view === 'pair') go({view:'home', pairId:null}); else { Y2K.min = true; render(); } break;
-    case 'task': if (TV) closeTV(); else if (DMV) closeDM(); else { Y2K.min = !Y2K.min; render(); } break;
-    case 'desktop': Y2K.min = true; if (TV) closeTV(); if (DMV) closeDM(); render(); break;
+    case 'close': if (y2kMainRoute().view === 'pair') go({view:'home', pairId:null}); else { Y2K.min = true; render(); } break;
+    case 'task': if (TV) closeTV(); else if (DMV) closeDM(); else if (Y2K.active !== 'main' || Y2K.min){ Y2K.min = false; y2kActivate('main'); render(); } else { Y2K.min = true; const nx = [...Y2K.z].reverse().find(x => x !== 'main' && y2kWin(x) && !y2kWin(x).min); if (nx) y2kActivate(nx); render(); } break;
+    case 'desktop': Y2K.min = true; Y2K.wins.forEach(w => w.min = true); if (TV) closeTV(); if (DMV) closeDM(); render(); break;
     case 'back': { const r = Y2K.back.pop(); if (!r) break; Y2K.fwd.push({view:S.route.view, pairId:S.route.pairId}); y2kGoRoute(r); break; }
     case 'fwd': { const r = Y2K.fwd.pop(); if (!r) break; Y2K.back.push({view:S.route.view, pairId:S.route.pairId}); y2kGoRoute(r); break; }
-    case 'search': { const s = $('#view .search input'); if (s){ s.scrollIntoView({block:'center'}); s.focus(); } else toast('이 화면에는 검색 칸이 없어요.'); break; }
+    case 'search': { const s = $('#view .xp-search input, #view .search input'); if (s){ s.scrollIntoView({block:'center'}); s.focus(); } else toast('이 화면에는 검색 칸이 없어요.'); break; }
     case 'wake': Y2K.safe = false; render(); break;
   }
 });
@@ -6385,8 +6578,523 @@ function y2kLook(){
     }});
 }
 
+/* ---------- Y2K: 기능마다 창 ---------- */
+const FEAT_IC = {all:'hour', photo:'pics', tweet:'globe', text:'notes', dm:'mail', au:'map', cal:'cal', profile:'people'};
+const featLabel = (t) => t === 'all' ? '타임라인' : t === 'profile' ? '프로필' : t === 'au' ? 'AU' : t === 'cal' ? '달력' : (TYPES[t] || t);
+const CTX_KEYS = ['route','tab','q','tag','favOnly','sortAsc','addMenu','photoWall','photoFolder','txF','tlView','tlOpen','sel','calYM','calDay','auSel','auType','auFilter','seriesSel','hlAll','reorder','xview','xsel','xsort'];
+Y2K.active = 'main'; Y2K.wins = []; Y2K.ctx = {main:null}; Y2K.z = ['main']; Y2K.fsel = null; Y2K.seq = 0;
+function freshCtx(pairId, tab){
+  return {route:{view:'pair', pairId}, tab, q:'', tag:null, favOnly:false, sortAsc:S.sortAsc, addMenu:false, photoWall:false, photoFolder:null, txF:{rating:null, status:null}, tlView:null, tlOpen:new Set(), sel:{on:false, ids:new Set()}, calYM:null, calDay:null, auSel:null, auType:'all', auFilter:null, seriesSel:null, hlAll:false, reorder:null, xview:null, xsel:null, xsort:{k:'date', asc:false}};
+}
+function y2kSaveCtx(id){ const o = {}; CTX_KEYS.forEach(k => o[k] = S[k]); if (id === 'main') Y2K.ctx.main = o; else { const w = y2kWin(id); if (w) w.ctx = o; } }
+function y2kLoadCtx(id){ const o = id === 'main' ? Y2K.ctx.main : (y2kWin(id) || {}).ctx; if (!o) return; CTX_KEYS.forEach(k => S[k] = o[k]); }
+const y2kWin = (id) => Y2K.wins.find(w => w.id === id);
+const y2kMainRoute = () => Y2K.active === 'main' ? S.route : ((Y2K.ctx.main || {}).route || {view:'home', pairId:null});
+function y2kToMain(){ if (Y2K.active === 'main') return; y2kSaveCtx(Y2K.active); Y2K.active = 'main'; y2kLoadCtx('main'); y2kRaise('main'); }
+function y2kRaise(id){ Y2K.z = Y2K.z.filter(x => x !== id); Y2K.z.push(id); }
+function y2kActivate(id){
+  if (id === Y2K.active) return false;
+  if (id !== 'main' && !y2kWin(id)) return false;
+  y2kSaveCtx(Y2K.active); Y2K.active = id; y2kLoadCtx(id); y2kRaise(id);
+  if (id === 'main') Y2K.min = false; else y2kWin(id).min = false;
+  return true;
+}
+function y2kOpenFeat(pairId, tab, opts = {}){
+  if (!S.pairs[pairId]) return;
+  Y2K.start = false;
+  const ex = Y2K.wins.find(w => w.pairId === pairId && w.tab === tab && !opts.fresh);
+  if (ex){ y2kActivate(ex.id); ex.min = false; render(); return; }
+  const n = Y2K.wins.length, vw = window.innerWidth, vh = window.innerHeight;
+  const w = {id:'w' + (++Y2K.seq), pairId, tab, min:false, max:!!opts.max, x:Math.min(150 + n * 28, Math.max(20, vw - 640)), y:Math.min(40 + n * 26, Math.max(10, vh - 420)), w:Math.min(880, vw - 180), h:Math.min(620, vh - 110), ctx:freshCtx(pairId, tab)};
+  Y2K.wins.push(w);
+  y2kSaveCtx(Y2K.active); Y2K.active = w.id; y2kLoadCtx(w.id); y2kRaise(w.id);
+  render();
+}
+function y2kCloseWin(id){
+  const w = y2kWin(id); if (!w) return;
+  if (Y2K.active === id){ Y2K.active = null; }
+  Y2K.wins = Y2K.wins.filter(x => x !== w); Y2K.z = Y2K.z.filter(x => x !== id);
+  const el = document.querySelector(`.y2w[data-win="${id}"]`); if (el) el.remove();
+  if (!Y2K.active){ const next = [...Y2K.z].reverse().find(x => x === 'main' || (y2kWin(x) && !y2kWin(x).min)) || 'main'; Y2K.active = next; y2kLoadCtx(next); }
+  render();
+}
+function y2kFolderHTML(pid, p, visTabs, cnt, all){
+  const n = (t) => t === 'all' ? all.filter(it => tabsOf(p)[it.type]).length : t === 'au' ? (p.aus || []).length : ['cal', 'profile'].includes(t) ? null : (cnt[t] || 0);
+  const sel = Y2K.fsel && Y2K.fsel.pid === pid ? Y2K.fsel.tab : null;
+  return `<div class="y2f">
+    <div class="y2f-grid" role="list" aria-label="${esc(pairTitle(p))} 폴더">${visTabs.map(t => { const c = n(t); return `<button type="button" class="y2f-ico ${sel === t ? 'sel' : ''}" role="listitem" data-y2k-feat="${t}" data-pid="${esc(pid)}" title="두 번 누르면 창으로 열려요">${yic(FEAT_IC[t] || 'folder')}<span class="y2f-n">${esc(featLabel(t))}</span>${c !== null ? `<small>${t === 'au' ? `AU ${c}개` : `${c}개`}</small>` : ''}</button>`; }).join('')}</div>
+    <div class="y2f-bar">${sel ? `${yic(FEAT_IC[sel])}<b>${esc(featLabel(sel))}</b>
+      <button type="button" class="btn small primary" data-y2k-open="${sel}" data-pid="${esc(pid)}">창으로 열기</button>
+      <button type="button" class="btn small" data-y2k-tab="${sel}" data-pid="${esc(pid)}">${I.up}새 탭에서 열기</button>
+      ${S.canWrite && TYPES[sel] && sel !== 'check' ? `<button type="button" class="btn small" data-y2k-add="${sel}" data-pid="${esc(pid)}">${I.plus}${esc(TYPES[sel])} 추가</button>` : ''}`
+      : `<span class="hint">아이콘을 두 번 누르면 창으로 열려요. 여러 개를 한꺼번에 열어 둘 수 있어요.</span>`}</div>
+  </div>`;
+}
+const y2kStrip = (html) => html.replace(/\sid="(?!pairview")[^"]*"/g, '').replace(/\sfor="[^"]*"/g, '');
+function y2kRenderAll(v){
+  if (Y2K.pendingFeat && S.pairs[Y2K.pendingFeat.pid] && S.mode !== 'loading'){ const pf = Y2K.pendingFeat; Y2K.pendingFeat = null; S.tab = 'all'; setTimeout(() => y2kOpenFeat(pf.pid, pf.tab, {max:true}), 0); }
+  if (!y2kWin(Y2K.active) && Y2K.active !== 'main'){ Y2K.active = 'main'; }
+  if (!Y2K.ctx.main && Y2K.active === 'main') y2kSaveCtx('main');
+  Y2K.wins = Y2K.wins.filter(w => S.pairs[w.pairId]);
+  const act = Y2K.active; y2kSaveCtx(act);
+  const paint = (id, live) => {
+    if (id === 'main'){
+      const r = S.route; let html;
+      if (r.view === 'pair' && S.pairs[r.pairId]) html = y2kPairXP(r.pairId);
+      else { if (r.view === 'pair') S.route = {view:'home', pairId:null}; html = S.reorder ? homeView() : y2kHomeXP(); }
+      const keepM = ['.xp-main', '.xp-pane'].map(s => { const n = v.querySelector(s); return n ? n.scrollTop : 0; });
+      v.innerHTML = live ? html : y2kStrip(html);
+      ['.xp-main', '.xp-pane'].forEach((s, i) => { const n = v.querySelector(s); if (n && keepM[i]) n.scrollTop = keepM[i]; });
+      v.toggleAttribute('data-inactive', !live);
+      return;
+    }
+    const w = y2kWin(id); const host = $('#y2k-wins'); if (!w || !host) return;
+    let el = host.querySelector(`.y2w[data-win="${id}"]`);
+    if (!el){
+      el = document.createElement('section'); el.className = 'xw y2w'; el.dataset.win = id; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', featLabel(w.tab));
+      el.innerHTML = `<div class="xw-tb" data-wdrag></div><div class="x-addr"></div><div class="y2w-body"></div><div class="y2w-st"></div>`;
+      host.appendChild(el);
+    }
+    const p = S.pairs[w.pairId]; w.tab = S.tab;
+    el.querySelector('.xw-tb').innerHTML = `${yic(FEAT_IC[w.tab] || 'folder')}<span class="xw-title">${esc(featLabel(w.tab))} - ${esc(pairTitle(p))}</span><span class="xw-btns"><button type="button" class="mn" data-y2w="min" aria-label="최소화"></button><button type="button" class="mx" data-y2w="max" aria-label="${w.max ? '이전 크기로' : '최대화'}"></button><button type="button" class="cl" data-y2w="close" aria-label="닫기"></button></span>`;
+    el.querySelector('.x-addr').innerHTML = `<span class="xa-l">주소(<u>D</u>)</span><span class="x-addr-f">${yic(FEAT_IC[w.tab] || 'folder')}<span>C:\\${esc(y2kSiteTitle())}\\${esc(pairTitle(p))}\\${esc(featLabel(w.tab))}${xpPath(p) ? '\\' + esc(xpPath(p)) : ''}</span></span><button type="button" class="x-go" data-y2k-tab="${w.tab}" data-pid="${esc(w.pairId)}" title="이 창을 브라우저 새 탭으로 열기"><b>↗</b>새 탭</button>`;
+    const keep = ['.y2w-body', '.xp-main', '.xp-pane'].map(s => { const n = el.querySelector(s); return n ? n.scrollTop : 0; });
+    const html = pairView(w.pairId, 'feat'); const xp = XP_TABS.includes(S.tab);
+    const bodyEl = el.querySelector('.y2w-body'); bodyEl.innerHTML = live ? html : y2kStrip(html); bodyEl.classList.toggle('is-xp', xp); el.querySelector('.x-addr').hidden = xp;
+    ['.y2w-body', '.xp-main', '.xp-pane'].forEach((s, i) => { const n = el.querySelector(s); if (n && keep[i]) n.scrollTop = keep[i]; });
+    el.querySelector('.y2w-st').innerHTML = xp ? `<span>개체 ${XP_LAST.n}개</span><span>${XP_LAST.sel ? esc(XP_LAST.sel) : (y2kTouch() ? '눌러서 고르고, 한 번 더 누르면 열려요' : '두 번 누르면 열려요')}</span><span>${yic('pc')}내 컴퓨터</span>` : `<span>${esc(featLabel(w.tab))}</span><span></span><span>${yic('pc')}내 컴퓨터</span>`;
+    el.classList.toggle('focus', live); el.classList.toggle('max', !!w.max); el.hidden = !!w.min;
+    if (!w.max){ el.style.left = w.x + 'px'; el.style.top = w.y + 'px'; el.style.width = w.w + 'px'; el.style.height = w.h + 'px'; }
+    else { el.style.left = el.style.top = el.style.width = el.style.height = ''; }
+  };
+  const order = ['main', ...Y2K.wins.map(w => w.id)].filter(id => id !== act);
+  for (const id of order){ y2kLoadCtx(id); paint(id, false); }
+  y2kLoadCtx(act); LB_SETS = {}; S.visIds = []; DMC = null;
+  paint(act, true);
+  $$('#y2k-wins .y2w').forEach(el => { if (!y2kWin(el.dataset.win)) el.remove(); });
+  Y2K.z = Y2K.z.filter(id => id === 'main' || y2kWin(id)); if (!Y2K.z.includes('main')) Y2K.z.unshift('main');
+  Y2K.wins.forEach(w => { if (!Y2K.z.includes(w.id)) Y2K.z.push(w.id); });
+  Y2K.z.forEach((id, i) => { if (id === 'main') $('#app').style.zIndex = 10 + i; else { const el = document.querySelector(`.y2w[data-win="${id}"]`); if (el) el.style.zIndex = 10 + i; } });
+  document.documentElement.classList.toggle('y2k-featon', act !== 'main');
+  $('#app').classList.toggle('focus', act === 'main');
+}
+function y2kNewTab(pid, tab){ try { window.open(location.pathname + location.search + '#p-' + pid + (tab ? '/' + tab : ''), '_blank', 'noopener'); } catch(e){} }
+document.addEventListener('pointerdown', e => {
+  if (!y2kOn() || isLocked()) return;
+  const t = e.target;
+  if (t.closest('#modal-root, #confirm-root, .x-task, .x-start, .layer, .lb, .rd-layer, .tv, .dmv, #music-root, .bulkbar')) return;
+  const wel = t.closest('.y2w'); const id = wel ? wel.dataset.win : (t.closest('#app') ? 'main' : null);
+  if (!id || id === Y2K.active) return;
+  if (y2kActivate(id)) render();
+}, true);
+document.addEventListener('click', e => {
+  if (!y2kOn()) return;
+  const t = e.target;
+  const f = t.closest('[data-y2k-feat]');
+  if (f){
+    const pid = f.dataset.pid, tab = f.dataset.y2kFeat;
+    if (y2kTouch() || e.detail >= 2){ Y2K.fsel = null; y2kOpenFeat(pid, tab); return; }
+    Y2K.fsel = {pid, tab}; render(); return;
+  }
+  const o = t.closest('[data-y2k-open]'); if (o){ Y2K.fsel = null; y2kOpenFeat(o.dataset.pid, o.dataset.y2kOpen); return; }
+  const nt = t.closest('[data-y2k-tab]'); if (nt){ y2kNewTab(nt.dataset.pid, nt.dataset.y2kTab); return; }
+  const ad = t.closest('[data-y2k-add]'); if (ad){ const ty = ad.dataset.y2kAdd; Y2K.fsel = null; y2kOpenFeat(ad.dataset.pid, ty); const fn = FORMS[ty]; if (fn) fn(ad.dataset.pid, null); return; }
+  const wb = t.closest('[data-y2w]');
+  if (wb){
+    const el = wb.closest('.y2w'); const w = el && y2kWin(el.dataset.win); if (!w) return;
+    const a = wb.dataset.y2w;
+    if (a === 'close') return y2kCloseWin(w.id);
+    if (a === 'max'){ w.max = !w.max; render(); return; }
+    if (a === 'min'){ w.min = true; if (Y2K.active === w.id){ const next = [...Y2K.z].reverse().find(x => x !== w.id && (x === 'main' || (y2kWin(x) && !y2kWin(x).min))) || 'main'; y2kActivate(next); } render(); return; }
+  }
+  const tb = t.closest('[data-y2k-task]');
+  if (tb){
+    const id = tb.dataset.y2kTask; const w = y2kWin(id); if (!w) return;
+    if (Y2K.active === id && !w.min){ w.min = true; const next = [...Y2K.z].reverse().find(x => x !== id && (x === 'main' || (y2kWin(x) && !y2kWin(x).min))) || 'main'; y2kActivate(next); }
+    else { w.min = false; y2kActivate(id); }
+    render();
+  }
+});
+document.addEventListener('dblclick', e => { if (!y2kOn()) return; const tb = e.target.closest('.y2w .xw-tb'); if (tb && !e.target.closest('button')){ const w = y2kWin(tb.closest('.y2w').dataset.win); if (w){ w.max = !w.max; render(); } } });
+document.addEventListener('keydown', e => {
+  if (!y2kOn()) return;
+  const f = e.target.closest && e.target.closest('[data-y2k-feat]');
+  if (f && e.key === 'Enter'){ e.preventDefault(); y2kOpenFeat(f.dataset.pid, f.dataset.y2kFeat); }
+});
+(() => {
+  let drag = null;
+  document.addEventListener('pointerdown', e => {
+    if (!y2kOn() || e.button !== 0) return;
+    const bar = e.target.closest('.y2w > .xw-tb'); if (!bar || e.target.closest('button')) return;
+    const el = bar.parentElement; const w = y2kWin(el.dataset.win); if (!w || w.max || window.innerWidth <= 820) return;
+    drag = {el, w, sx:e.clientX, sy:e.clientY, x:el.offsetLeft, y:el.offsetTop}; bar.setPointerCapture && bar.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  document.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const nx = Math.max(-drag.el.offsetWidth + 80, Math.min(window.innerWidth - 60, drag.x + e.clientX - drag.sx));
+    const ny = Math.max(0, Math.min(window.innerHeight - 60, drag.y + e.clientY - drag.sy));
+    drag.el.style.left = nx + 'px'; drag.el.style.top = ny + 'px'; drag.w.x = nx; drag.w.y = ny;
+  });
+  const end = () => { drag = null; $$('#y2k-wins .y2w').forEach(el => { const w = y2kWin(el.dataset.win); if (w && !w.max && !w.min && el.offsetWidth){ w.w = el.offsetWidth; w.h = el.offsetHeight; } }); };
+  document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
+})();
+
+/* ---------- Y2K: 탐색기 (기록 = 파일) ---------- */
+const XP_TABS = ['all', 'photo', 'tweet', 'text', 'dm', 'au'];
+let XP_LAST = {n:0, sel:''};
+const xpDefView = (tab) => yls('y2k-xv-' + tab) || (tab === 'all' ? 'details' : 'thumbs');
+const xpSafeName = (s) => String(s || '').replace(/[\\/:*?"<>|\n\r\t]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60) || '제목 없음';
+function xpFile(it){
+  const d = it.data || {}; const hid = isHidden(it);
+  const imgs = (d.images || []).filter(x => imgSrc(x.ref));
+  const first = imgs[0];
+  let ext = '', kind = '', size = '', icon = 'doc', thumb = '';
+  if (it.type === 'photo'){ const v = first && isVid(first); ext = v ? '.mp4' : '.jpg'; kind = imgs.length > 1 ? `사진 묶음 (${imgs.length}장)` : v ? '동영상' : 'JPEG 이미지'; size = `${imgs.length}장`; icon = 'pics'; if (first && !hid) thumb = thumbTag(imgSrc(first.ref), v); }
+  else if (it.type === 'tweet'){ ext = '.txt'; const n = (d.tweets || []).length; kind = '트윗 텍스트 문서'; size = n > 1 ? `트윗 ${n}개` : `${((d.tweets || [])[0]?.text || '').length}자`; icon = 'doc'; const m = (d.tweets || []).flatMap(t => t.media || t.images || []).find(x => x && imgSrc(x.ref) && !isVid(x)); if (m && !hid) thumb = thumbTag(imgSrc(m.ref), false); }
+  else if (it.type === 'text'){ ext = '.doc'; kind = '글 문서'; size = `${(d.body || '').replace(/\s/g, '').length.toLocaleString()}자`; icon = 'notes'; }
+  else if (it.type === 'dm'){ ext = '.msg'; kind = 'DM 대화'; const ms = dmAllMessages(it.id); size = `메시지 ${ms.length}개`; icon = 'mail'; }
+  else { ext = ''; kind = TYPES[it.type] || '기록'; icon = 'doc'; }
+  if (hid){ icon = 'key'; }
+  return {id:it.id, it, name:xpSafeName(displayTitle(it)) + ext, kind, size, icon, thumb, date:itemDate(it), tags:it.tags || [], fav:!!it.fav};
+}
+function xpOpenItem(id){
+  const it = S.items[id]; if (!it) return;
+  if (isHidden(it)){ S.revealed.add(id); }
+  if (it.type === 'photo'){
+    const imgs = (it.data?.images || []).filter(x => imgSrc(x.ref)); if (!imgs.length) return toast('사진 파일이 없어요.');
+    LB_SETS['xp:' + id] = imgs; openLB('xp:' + id, 0, {title:it.title, desc:it.data.desc}); return;
+  }
+  if (it.type === 'tweet'){ const ids = (S.visIds || []).filter(x => S.items[x] && S.items[x].type === 'tweet'); openTwViewer(ids.includes(id) ? ids : [id], Math.max(0, ids.indexOf(id))); return; }
+  if (it.type === 'text') return openReader(id);
+  if (it.type === 'dm') return openDM(id);
+  openItem(id);
+}
+function xpPath(p){
+  if (S.tab === 'photo' && S.photoFolder){ const f = (p.folders || []).find(x => x.id === S.photoFolder); return f ? f.name : '분류 안 됨'; }
+  if (S.tab === 'au' && S.auSel){ const a = ausOf(p).find(x => x.id === S.auSel); return a ? a.name : 'AU 없는 기록'; }
+  if (S.tab === 'text' && S.seriesSel){ const s = seriesOf(p).find(x => x.id === S.seriesSel); return s ? s.name : ''; }
+  return '';
+}
+function xpView(pid, p, all, tabs){
+  if (!S.xview) S.xview = xpDefView(S.tab);
+  const tab = S.tab; const label = featLabel(tab);
+  let vis = all.filter(it => tab === 'all' || tab === 'au' ? tabs[it.type] : it.type === tab);
+  const folders = []; let files = vis; let inFolder = '';
+  if (tab === 'photo'){
+    const fs = p.folders || [];
+    if (S.photoFolder && S.photoFolder !== '_none' && !fs.some(f => f.id === S.photoFolder)) S.photoFolder = null;
+    if (S.photoFolder){ inFolder = S.photoFolder; files = vis.filter(it => S.photoFolder === '_none' ? (!it.folder || !fs.some(f => f.id === it.folder)) : it.folder === S.photoFolder); }
+    else { fs.forEach(f => { const its = vis.filter(it => it.folder === f.id); const cov = its.map(it => (it.data?.images || []).find(x => imgSrc(x.ref) && !isVid(x))).find(Boolean); folders.push({key:f.id, kind:'photo', name:f.name, n:its.length, desc:f.desc || '', cover:cov ? imgSrc(cov.ref) : ''}); }); files = vis.filter(it => !it.folder || !fs.some(f => f.id === it.folder)); }
+  } else if (tab === 'au'){
+    const aus = ausOf(p);
+    if (S.auSel && S.auSel !== '_none' && !aus.some(a => a.id === S.auSel)) S.auSel = null;
+    if (S.auSel){ inFolder = S.auSel; files = vis.filter(it => auMatch(it, S.auSel, p)); }
+    else { aus.forEach(a => folders.push({key:a.id, kind:'au', name:a.name, n:vis.filter(it => it.au === a.id).length, desc:a.desc || '', color:a.color})); const none = vis.filter(it => auMatch(it, '_none', p)); if (none.length) folders.push({key:'_none', kind:'au', name:'AU 없는 기록', n:none.length, desc:''}); files = []; }
+  } else if (tab === 'text'){
+    const ss = seriesOf(p);
+    if (S.seriesSel && !ss.some(s => s.id === S.seriesSel)) S.seriesSel = null;
+    if (S.seriesSel){ inFolder = S.seriesSel; files = vis.filter(it => it.series === S.seriesSel); }
+    else { ss.forEach(s => folders.push({key:s.id, kind:'series', name:s.name, n:vis.filter(it => it.series === s.id).length, desc:s.desc || ''})); files = vis.filter(it => !it.series || !ss.some(s => s.id === it.series)); }
+  }
+  const q = S.q.trim().toLowerCase();
+  if (q){ files = vis.filter(it => itemText(it).includes(q) || displayTitle(it).toLowerCase().includes(q)); folders.length = 0; }
+  if (S.favOnly) files = files.filter(it => it.fav);
+  let fl = files.map(xpFile);
+  const so = S.xsort || {k:'date', asc:false};
+  const cmp = {name:(a, b) => a.name.localeCompare(b.name, 'ko'), kind:(a, b) => a.kind.localeCompare(b.kind, 'ko'), size:(a, b) => (parseInt(a.size.replace(/\D/g, '')) || 0) - (parseInt(b.size.replace(/\D/g, '')) || 0), date:(a, b) => a.date.localeCompare(b.date) || String(a.it.createdAt).localeCompare(String(b.it.createdAt))}[so.k] || (() => 0);
+  fl.sort((a, b) => so.asc ? cmp(a, b) : -cmp(a, b));
+  if (tab === 'text' && S.seriesSel && !q) fl.sort((a, b) => (+a.it.seriesNo || 9999) - (+b.it.seriesNo || 9999));
+  S.visIds = fl.map(f => f.id);
+  if (S.xsel && !fl.some(f => f.id === S.xsel) && !folders.some(f => 'f:' + f.key === S.xsel)) S.xsel = null;
+  const selF = fl.find(f => f.id === S.xsel); const selD = folders.find(f => 'f:' + f.key === S.xsel);
+  XP_LAST = {n:folders.length + fl.length, sel:selF ? selF.name : selD ? selD.name : ''};
+  const fIco = (f) => f.cover ? `<span class="xp-fth">${yic('folder')}<img src="${esc(f.cover)}" alt=""></span>` : yic(f.kind === 'au' ? 'folder' : 'folder');
+  const th = S.xview !== 'details';
+  const fileEl = (f) => th
+    ? `<button type="button" class="xp-f ${S.xsel === f.id ? 'sel' : ''}" data-xp-file="${esc(f.id)}" title="${esc(f.name)}"><span class="xp-th">${f.thumb ? f.thumb : yic(f.icon)}${f.fav ? '<em class="xp-star">★</em>' : ''}</span><span class="xp-nm">${esc(f.name)}</span></button>`
+    : `<tr class="xp-r ${S.xsel === f.id ? 'sel' : ''}" data-xp-file="${esc(f.id)}" tabindex="0"><td class="c-name ${so.k === 'name' ? 'srt' : ''}">${yic(f.icon)}<span>${esc(f.name)}</span>${f.fav ? '<em class="xp-star">★</em>' : ''}</td><td class="${so.k === 'size' ? 'srt' : ''}">${esc(f.size)}</td><td class="${so.k === 'kind' ? 'srt' : ''}">${esc(f.kind)}</td><td class="mono ${so.k === 'date' ? 'srt' : ''}">${esc(f.date.replace(/-/g, '.'))}</td><td class="c-tags">${f.tags.map(t => '#' + esc(t)).join(' ')}</td></tr>`;
+  const folderEl = (f) => th
+    ? `<button type="button" class="xp-f ${S.xsel === 'f:' + f.key ? 'sel' : ''}" data-xp-folder="${esc(f.key)}" data-kind="${f.kind}" title="${esc(f.name)}"><span class="xp-th ico">${fIco(f)}</span><span class="xp-nm">${esc(f.name)}</span></button>`
+    : `<tr class="xp-r ${S.xsel === 'f:' + f.key ? 'sel' : ''}" data-xp-folder="${esc(f.key)}" data-kind="${f.kind}" tabindex="0"><td class="c-name">${yic('folder')}<span>${esc(f.name)}</span></td><td>${f.n}개</td><td>파일 폴더</td><td></td><td></td></tr>`;
+  const sortTh = (k, l) => `<th><button type="button" data-xp-sort="${k}">${l}${so.k === k ? (so.asc ? ' ▲' : ' ▼') : ''}</button></th>`;
+  const body = (folders.length || fl.length)
+    ? (th ? `<div class="xp-grid">${folders.map(folderEl).join('')}${fl.map(fileEl).join('')}</div>`
+          : `<table class="xp-tbl"><thead><tr>${sortTh('name', '이름')}${sortTh('size', '크기')}${sortTh('kind', '종류')}${sortTh('date', '날짜')}<th>태그</th></tr></thead><tbody>${folders.map(folderEl).join('')}${fl.map(fileEl).join('')}</tbody></table>`)
+    : `<p class="xp-empty">${q ? '찾는 파일이 없어요.' : '이 폴더는 비어 있습니다.'}</p>`;
+  const W = S.canWrite;
+  const addLis = W ? (tab === 'all' || tab === 'au' ? TYPE_ORDER.filter(t => tabs[t]).map(t => `<li><button type="button" data-act="add" data-type="${t}" ${tab === 'au' && S.auSel && S.auSel !== '_none' ? `data-au="${esc(S.auSel)}"` : ''}>${yic(FEAT_IC[t])}새 ${esc(TYPES[t])} 넣기</button></li>`).join('') : `<li><button type="button" data-act="add" data-type="${tab}">${yic(FEAT_IC[tab])}새 ${esc(TYPES[tab])} 넣기</button></li>`) : '';
+  const fol = tab === 'photo' ? (inFolder && inFolder !== '_none' ? `<li><button type="button" data-act="edit-folder" data-folder="${esc(inFolder)}">${yic('folder')}이 폴더 이름 바꾸기</button></li>` : `<li><button type="button" data-act="new-folder">${yic('folder')}새 폴더 만들기</button></li>`)
+    : tab === 'au' ? (inFolder && inFolder !== '_none' ? `<li><button type="button" data-act="au-edit" data-au="${esc(inFolder)}">${yic('map')}이 AU 설정 고치기</button></li>` : `<li><button type="button" data-act="au-new">${yic('map')}새 AU 만들기</button></li>`)
+    : tab === 'text' ? (inFolder ? `<li><button type="button" data-act="series-edit" data-s="${esc(inFolder)}">${yic('folder')}이 시리즈 고치기</button></li>` : `<li><button type="button" data-act="series-new">${yic('folder')}새 시리즈 만들기</button></li>`) : '';
+  const au = selF && selF.it.au ? ausOf(p).find(a => a.id === selF.it.au) : null;
+  const memo = tab === 'au' && inFolder && inFolder !== '_none' ? (ausOf(p).find(a => a.id === inFolder) || {}).desc : '';
+  const det = selF ? `<li class="d"><b>${esc(selF.name)}</b><span>${esc(selF.kind)}</span><span>날짜: ${esc(fmtDate(selF.date))}</span><span>크기: ${esc(selF.size)}</span>${au ? `<span>AU: ${esc(au.name)}</span>` : ''}${selF.tags.length ? `<span>태그: ${selF.tags.map(t => '#' + esc(t)).join(' ')}</span>` : ''}${excerptOf(selF.it) ? `<span class="xp-ex-t">${esc(excerptOf(selF.it).slice(0, 140))}</span>` : ''}</li>
+      <li><button type="button" data-xp-open="${esc(selF.id)}">${yic('views')}열기</button></li>
+      ${W ? `<li><button type="button" data-act="edit" data-id="${esc(selF.id)}">${yic('notes')}고치기</button></li><li><button type="button" data-act="fav" data-id="${esc(selF.id)}">${yic('star')}${selF.fav ? '즐겨찾기 빼기' : '즐겨찾기'}</button></li><li><button type="button" data-act="delete" data-id="${esc(selF.id)}">${yic('trash')}휴지통으로 옮기기</button></li>` : ''}`
+    : selD ? `<li class="d"><b>${esc(selD.name)}</b><span>파일 폴더 · ${selD.n}개</span>${selD.desc ? `<span class="xp-ex-t">${esc(selD.desc.slice(0, 160))}</span>` : ''}</li><li><button type="button" data-xp-go="${esc(selD.key)}" data-kind="${selD.kind}">${yic('folder')}열기</button></li>`
+    : `<li class="d"><b>${esc(xpPath(p) || label)}</b><span>${folders.length ? `폴더 ${folders.length}개 · ` : ''}파일 ${fl.length}개</span>${memo ? `<span class="xp-ex-t">${esc(memo.slice(0, 300))}</span>` : ''}</li>`;
+  const others = ['all', ...TYPE_ORDER.filter(t => tabs[t]), 'au', 'cal', 'profile'].filter(t => t !== tab);
+  return `<div class="xp-ex ${selF || selD ? 'has-sel' : ''}">
+    ${xpFeatMenu(pid, p, tab, tabs, selF, inFolder)}
+    <div class="x-tools xp-tools">
+      <button type="button" class="x-tool" data-xp-up ${inFolder || q ? '' : 'disabled'} title="상위 폴더">${yic('up')}<span class="xl">위로</span></button>
+      <span class="x-sep"></span>
+      <button type="button" class="x-tool" data-xp-view="thumbs" ${th ? 'aria-pressed="true"' : ''} title="미리 보기">${yic('pics')}<span class="xl">미리 보기</span></button>
+      <button type="button" class="x-tool" data-xp-view="details" ${th ? '' : 'aria-pressed="true"'} title="자세히">${yic('views')}<span class="xl">자세히</span></button>
+      ${tab === 'tweet' && fl.length ? `<button type="button" class="x-tool" data-act="tv-start" title="한 장씩 보기">${yic('star')}<span class="xl">한 장씩</span></button>` : ''}
+      <span class="x-sep"></span>
+      <button type="button" class="x-tool" data-act="fav-only" ${S.favOnly ? 'aria-pressed="true"' : ''} title="즐겨찾기만">${yic('star')}<span class="xl">즐겨찾기</span></button>
+      <label class="xp-search">${yic('search')}<input id="pq" type="search" placeholder="${esc(label)}에서 찾기" value="${esc(S.q)}" autocomplete="off"></label>
+    </div>
+    <div class="x-addr"><span class="xa-l">주소(<u>D</u>)</span><span class="x-addr-f">${yic(FEAT_IC[tab] || 'folder')}<span>C:\\${esc(y2kSiteTitle())}\\${esc(pairTitle(p))}\\${esc(label)}${xpPath(p) ? '\\' + esc(xpPath(p)) : ''}</span></span><button type="button" class="x-go" data-y2k-tab="${tab}" data-pid="${esc(pid)}" title="이 창을 브라우저 새 탭으로 열기"><b>↗</b>새 탭</button></div>
+    <div class="xp-split">
+      <aside class="xp-pane">
+        ${W && (addLis || fol) ? `<div class="x-tg"><h4>파일 및 폴더 작업</h4><ul>${addLis}${fol}</ul></div>` : ''}
+        <div class="x-tg"><h4>자세히</h4><ul>${det}</ul></div>
+        <div class="x-tg"><h4>기타 위치</h4><ul><li><button type="button" data-y2k-main>${yic('folder')}${esc(pairTitle(p))}</button></li>${others.map(t => `<li><button type="button" data-y2k-open="${t}" data-pid="${esc(pid)}">${yic(FEAT_IC[t])}${esc(featLabel(t))}</button></li>`).join('')}<li><button type="button" data-y2k-go="home">${yic('pc')}내 기록함</button></li></ul></div>
+      </aside>
+      <div class="xp-main">${body}</div>
+    </div>
+  </div>`;
+}
+document.addEventListener('click', e => {
+  if (!y2kOn()) return;
+  const t = e.target;
+  const fe = t.closest('[data-xp-file], [data-xp-folder]');
+  if (fe){
+    const isF = fe.hasAttribute('data-xp-folder'); const key = isF ? 'f:' + fe.dataset.xpFolder : fe.dataset.xpFile;
+    const open = e.detail >= 2 || (y2kTouch() && S.xsel === key);
+    if (open){ if (isF) xpGo(fe.dataset.xpFolder, fe.dataset.kind); else xpOpenItem(key); return; }
+    if (S.xsel !== key){ S.xsel = key; render(); }
+    return;
+  }
+  const o = t.closest('[data-xp-open]'); if (o){ xpOpenItem(o.dataset.xpOpen); return; }
+  const g = t.closest('[data-xp-go]'); if (g){ xpGo(g.dataset.xpGo, g.dataset.kind); return; }
+  const v = t.closest('[data-xp-view]'); if (v){ S.xview = v.dataset.xpView; yls('y2k-xv-' + S.tab, S.xview); render(); return; }
+  const so = t.closest('[data-xp-sort]'); if (so){ const k = so.dataset.xpSort; const c = S.xsort || {k:'date', asc:false}; S.xsort = {k, asc: c.k === k ? !c.asc : k !== 'date'}; render(); return; }
+  if (t.closest('[data-xp-up]')){ if (S.q){ S.q = ''; } else { S.photoFolder = null; S.auSel = null; S.seriesSel = null; } S.xsel = null; render(); return; }
+  if (t.closest('[data-y2k-main]')){ if (y2kActivate('main')) render(); return; }
+  if (S.xsel && t.closest('.xp-main') && !t.closest('[data-xp-file], [data-xp-folder]')){ S.xsel = null; render(); }
+});
+function xpGo(key, kind){
+  if (kind === 'photo') S.photoFolder = key; else if (kind === 'au'){ S.auSel = key; S.auFilter = null; } else if (kind === 'series') S.seriesSel = key;
+  S.xsel = null; render();
+}
+document.addEventListener('keydown', e => {
+  if (!y2kOn()) return;
+  const fe = e.target.closest && e.target.closest('[data-xp-file], [data-xp-folder]');
+  if (fe && e.key === 'Enter'){ e.preventDefault(); if (fe.hasAttribute('data-xp-folder')) xpGo(fe.dataset.xpFolder, fe.dataset.kind); else xpOpenItem(fe.dataset.xpFile); return; }
+  if (e.key === 'Backspace' && e.target.closest && e.target.closest('.y2w') && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && (S.photoFolder || S.auSel || S.seriesSel)){ e.preventDefault(); S.photoFolder = null; S.auSel = null; S.seriesSel = null; S.xsel = null; render(); }
+});
+
+/* ---------- Y2K: 내 기록함 · 페어 폴더 탐색기, 메뉴, 오른쪽 클릭, 속성, 알림 풍선 ---------- */
+Y2K.hsel = null; Y2K.balloons = []; Y2K.noteShown = false;
+const xpAttrs = (o) => Object.entries(o || {}).map(([k, v]) => ` ${k}="${esc(String(v))}"`).join('');
+function xpMenuItems(items){
+  return items.map(x => x === '-' ? '<hr>' : `<button type="button" role="menuitem" class="${x.bold ? 'b' : ''} ${x.on ? 'on' : ''}" ${x.disabled ? 'disabled' : ''}${xpAttrs(x.a)}>${x.ic ? yic(x.ic) : '<i class="x-ic"></i>'}<span>${esc(x.l)}</span>${x.k ? `<small>${esc(x.k)}</small>` : ''}</button>`).join('');
+}
+function xpMenuBar(menus){
+  return `<div class="x-menu" role="menubar">${menus.map(([label, key, items]) => `<div class="x-mwrap"><button type="button" class="x-mi" aria-haspopup="true">${label}(<u>${key}</u>)</button><div class="x-dd" role="menu">${xpMenuItems(items)}</div></div>`).join('')}<span class="x-menu-logo">${yic('px_floppy')}</span></div>`;
+}
+const xpHelpMenu = () => [{l:'Pair Archive 정보', ic:'help', a:{'data-y2k-about':''}}];
+const xpToolsMenu = (pair) => [{l:'설정 및 백업', ic:'cpanel', a:{'data-act':'settings'}}, ...(S.canWrite ? [{l:'바탕 화면 꾸미기', ic:'palette', a:{'data-y2k-go':'look'}}] : []), ...(pair && S.canWrite ? [{l:'이 페어 꾸미기', ic:'docs', a:{'data-act':'customize'}}] : []), ...(lockOf() ? ['-', {l:'지금 잠그기', ic:'key', a:{'data-act':'lock-now'}}] : [])];
+const xpFavMenu = () => [{l:'내 기록함', ic:'pc', a:{'data-y2k-go':'home'}}, '-', ...sortedPairs().slice(0, 12).map(([id, p]) => ({l:pairTitle(p), ic:'folder', a:{'data-y2k-go':'pair:' + id}}))];
+function y2kMainMenu(){
+  const mr = y2kMainRoute(); const pid = mr.view === 'pair' ? mr.pairId : null; const p = pid ? S.pairs[pid] : null; const W = S.canWrite;
+  const file = [...(W ? [{l:'새 페어 만들기', ic:'star', a:{'data-act':'new-pair'}}] : []), ...(p && W ? TYPE_ORDER.filter(t => tabsOf(p)[t]).map(t => ({l:`새 ${TYPES[t]} 넣기`, ic:FEAT_IC[t], a:{'data-y2k-add':t, 'data-pid':pid}})) : []), '-',
+    ...(p ? [{l:'새 탭에서 열기', ic:'globe', a:{'data-y2k-tab':'', 'data-pid':pid}}, ...(W ? [{l:'페어 정보 고치기', ic:'notes', a:{'data-act':'edit-pair'}}, {l:'페어 삭제', ic:'trash', a:{'data-act':'del-pair', 'data-id':pid}}] : []), {l:'속성', ic:'views', a:{'data-xp-pprop':pid}}, '-'] : []),
+    ...(W ? [{l:'휴지통 열기', ic:'trash', a:{'data-act':'trash'}}] : []), {l:'백업 받기 / 되살리기', ic:'cd', a:{'data-act':'settings'}}, '-', {l:'닫기', ic:'power', a:{'data-y2k':'close'}}];
+  const view = [{l:'새로 고침', ic:'restart' in Y2K_IC ? 'restart' : 'views', k:'F5', a:{'data-y2k-refresh':''}}, ...(p ? [] : [{l:'아무 기록이나 펼치기', ic:'star', a:{'data-act':'random'}}, ...(W && sortedPairs().length > 1 ? [{l:'페어 순서 바꾸기', ic:'views', a:{'data-act':'reorder-start'}}] : [])]), '-', {l:Y2K.max ? '이전 크기로' : '최대화', ic:'desktop', a:{'data-y2k':'max'}}];
+  return xpMenuBar([['파일', 'F', file], ['보기', 'V', view], ['즐겨찾기', 'A', xpFavMenu()], ['도구', 'T', xpToolsMenu(!!p)], ['도움말', 'H', xpHelpMenu()]]);
+}
+function xpFeatMenu(pid, p, tab, tabs, selF, inFolder){
+  const W = S.canWrite; const th = S.xview !== 'details'; const so = S.xsort || {k:'date', asc:false};
+  const types = tab === 'all' || tab === 'au' ? TYPE_ORDER.filter(t => tabs[t]) : [tab];
+  const file = [...(W ? types.map(t => ({l:`새 ${TYPES[t]} 넣기`, ic:FEAT_IC[t], a:{'data-act':'add', 'data-type':t, ...(tab === 'au' && inFolder && inFolder !== '_none' ? {'data-au':inFolder} : {})}})) : []),
+    ...(W ? [tab === 'photo' && !inFolder ? {l:'새 폴더', ic:'folder', a:{'data-act':'new-folder'}} : null, tab === 'text' && !inFolder ? {l:'새 시리즈', ic:'folder', a:{'data-act':'series-new'}} : null, tab === 'au' && !inFolder ? {l:'새 AU', ic:'map', a:{'data-act':'au-new'}} : null].filter(Boolean) : []),
+    '-', {l:'열기', ic:'views', disabled:!selF, a:selF ? {'data-xp-open':selF.id} : {}}, {l:'속성', ic:'views', disabled:!selF, a:selF ? {'data-xp-prop':selF.id} : {}}, '-', {l:'새 탭에서 열기', ic:'globe', a:{'data-y2k-tab':tab, 'data-pid':pid}}, '-', {l:'닫기', ic:'power', a:{'data-y2w':'close'}}];
+  const edit = W ? [{l:'고치기', ic:'notes', disabled:!selF, a:selF ? {'data-act':'edit', 'data-id':selF.id} : {}}, {l:selF && selF.fav ? '즐겨찾기 빼기' : '즐겨찾기에 추가', ic:'star', disabled:!selF, a:selF ? {'data-act':'fav', 'data-id':selF.id} : {}}, '-', {l:'휴지통으로 옮기기', ic:'trash', k:'Del', disabled:!selF, a:selF ? {'data-act':'delete', 'data-id':selF.id} : {}}] : [{l:'보기 전용이에요', disabled:true}];
+  const view = [{l:'미리 보기', on:th, a:{'data-xp-view':'thumbs'}}, {l:'자세히', on:!th, a:{'data-xp-view':'details'}}, '-', ...[['name', '이름'], ['size', '크기'], ['kind', '종류'], ['date', '날짜']].map(([k, l]) => ({l:`정렬: ${l}${so.k === k ? (so.asc ? ' ▲' : ' ▼') : ''}`, on:so.k === k, a:{'data-xp-sort':k}})), '-', {l:'위로', ic:'up', k:'Backspace', disabled:!inFolder && !S.q, a:{'data-xp-up':''}}, {l:'새로 고침', k:'F5', a:{'data-y2k-refresh':''}}];
+  const fav = [{l:S.favOnly ? '모든 파일 보기' : '즐겨찾기만 보기', ic:'star', a:{'data-act':'fav-only'}}, '-', {l:pairTitle(p), ic:'folder', a:{'data-y2k-main':''}}, ...['all', ...TYPE_ORDER.filter(t => tabs[t]), 'au', 'cal', 'profile'].filter(t => t !== tab).map(t => ({l:featLabel(t), ic:FEAT_IC[t], a:{'data-y2k-open':t, 'data-pid':pid}}))];
+  return xpMenuBar([['파일', 'F', file], ['편집', 'E', edit], ['보기', 'V', view], ['즐겨찾기', 'A', fav], ['도구', 'T', xpToolsMenu(true)], ['도움말', 'H', xpHelpMenu()]]);
+}
+document.addEventListener('click', e => {
+  const mi = e.target.closest('.x-mi');
+  const open = document.querySelector('.x-dd.open');
+  if (mi){ const dd = mi.nextElementSibling; const was = dd.classList.contains('open'); $$('.x-dd.open').forEach(x => { x.classList.remove('open'); x.previousElementSibling.classList.remove('on'); }); if (!was){ dd.classList.add('open'); mi.classList.add('on'); } return; }
+  if (open) setTimeout(() => $$('.x-dd.open').forEach(x => { x.classList.remove('open'); x.previousElementSibling && x.previousElementSibling.classList.remove('on'); }), 0);
+  setTimeout(y2kCtxClose, 0);
+}, true);
+document.addEventListener('mouseover', e => { const mi = e.target.closest && e.target.closest('.x-mi'); if (!mi || !document.querySelector('.x-dd.open') || mi.classList.contains('on')) return; $$('.x-dd.open').forEach(x => { x.classList.remove('open'); x.previousElementSibling.classList.remove('on'); }); mi.nextElementSibling.classList.add('open'); mi.classList.add('on'); });
+
+/* 내 기록함 */
+function y2kHomeXP(){
+  const pairs = sortedPairs(); const W = S.canWrite;
+  const live = Object.values(S.items).filter(it => S.pairs[it.pairId] && !isSubPart(it));
+  const nPh = live.reduce((n, it) => n + (it.type === 'photo' ? (it.data?.images || []).length : 0), 0);
+  const q = S.gq.trim().toLowerCase();
+  const so = S.xsort || {k:'date', asc:false};
+  let main = '';
+  const pairIco = (id, p) => { const cov = imgSrc(p.thumb) || imgSrc(p.cover); return cov ? `<span class="xp-fth">${yic('folder')}<img src="${esc(cov)}" alt=""></span>` : yic('folder'); };
+  if (q){
+    const hits = Object.entries(S.items).map(([id, it]) => ({id, ...it})).filter(it => S.pairs[it.pairId] && !isSubPart(it) && itemText(it).includes(q)).sort((a, b) => itemDate(b).localeCompare(itemDate(a))).slice(0, 200);
+    const ph = pairs.filter(([, p]) => (pairTitle(p) + ' ' + (p.chars || []).map(c => c.name + ' ' + c.handle).join(' ') + ' ' + (p.tags || []).join(' ')).toLowerCase().includes(q));
+    S.visIds = hits.map(h => h.id);
+    main = hits.length || ph.length ? `<table class="xp-tbl"><thead><tr><th><button type="button">이름</button></th><th><button type="button">종류</button></th><th><button type="button">있는 곳</button></th><th><button type="button">날짜</button></th></tr></thead><tbody>
+      ${ph.map(([id, p]) => `<tr class="xp-r ${Y2K.hsel === id ? 'sel' : ''}" data-xp-pair="${esc(id)}" tabindex="0"><td class="c-name">${yic('folder')}<span>${esc(pairTitle(p))}</span></td><td>파일 폴더</td><td>C:\\${esc(y2kSiteTitle())}</td><td></td></tr>`).join('')}
+      ${hits.map(it => { const f = xpFile(it); return `<tr class="xp-r ${S.xsel === it.id ? 'sel' : ''}" data-xp-file="${esc(it.id)}" tabindex="0"><td class="c-name">${yic(f.icon)}<span>${esc(f.name)}</span></td><td>${esc(f.kind)}</td><td>${esc(pairTitle(S.pairs[it.pairId]))}\\${esc(featLabel(it.type))}</td><td class="mono">${esc(f.date.replace(/-/g, '.'))}</td></tr>`; }).join('')}</tbody></table>`
+      : `<p class="xp-empty">'${esc(S.gq)}'에 맞는 파일이 없어요.</p>`;
+  } else if (!pairs.length){
+    main = `<p class="xp-empty">이 폴더는 비어 있습니다.${W ? `<br><br><button type="button" class="btn" data-act="new-pair">${I.plus}새 페어 만들기</button>` : ''}</p>`;
+  } else {
+    main = `<div class="xp-grid">${pairs.map(([id, p]) => `<button type="button" class="xp-f ${Y2K.hsel === id ? 'sel' : ''}" data-xp-pair="${esc(id)}" title="${esc(pairTitle(p))}"><span class="xp-th ico">${pairIco(id, p)}</span><span class="xp-nm">${esc(pairTitle(p))}</span></button>`).join('')}</div>`;
+  }
+  const hp = Y2K.hsel && S.pairs[Y2K.hsel] ? S.pairs[Y2K.hsel] : null;
+  const ev = upcomingEvents(30).slice(0, 6);
+  const det = hp ? y2kPairDet(Y2K.hsel, hp, true) : `<li class="d"><b>${esc(y2kSiteTitle())}</b>${S.site.sub ? `<span>${esc(S.site.sub)}</span>` : ''}<span>페어 ${pairs.length}개 · 기록 ${live.length}개 · 사진 ${nPh}장</span></li>`;
+  return `<div class="xp-ex ${hp || S.xsel ? 'has-sel' : ''}"><div class="xp-split">
+    <aside class="xp-pane">
+      <div class="x-tg"><h4>파일 찾기</h4><ul><li class="xp-find"><label class="xp-search">${yic('search')}<input id="gq" type="search" placeholder="모든 페어에서 찾기" value="${esc(S.gq)}" autocomplete="off"></label><span class="hint">트윗 내용, 글, 태그, 이름</span></li></ul></div>
+      ${W ? `<div class="x-tg"><h4>파일 및 폴더 작업</h4><ul><li><button type="button" data-act="new-pair">${yic('folder')}새 페어 만들기</button></li>${live.length ? `<li><button type="button" data-act="random">${yic('star')}아무 기록이나 펼치기</button></li>` : ''}${pairs.length > 1 ? `<li><button type="button" data-act="reorder-start">${yic('views')}페어 순서 바꾸기</button></li>` : ''}<li><button type="button" data-act="trash">${yic('trash')}휴지통 열기</button></li></ul></div>` : ''}
+      <div class="x-tg"><h4>자세히</h4><ul>${det}</ul></div>
+      ${ev.length ? `<div class="x-tg"><h4>다가오는 날</h4><ul>${ev.map(e => `<li><button type="button" data-y2k-go="pair:${esc(e.pid)}">${yic('cal')}<span><b>${esc(eventDDay(e.date))}</b> ${esc(e.label)}<br><small>${e.date.getMonth() + 1}월 ${e.date.getDate()}일 · ${esc(pairTitle(S.pairs[e.pid]))}</small></span></button></li>`).join('')}</ul></div>` : ''}
+      ${allQuotes().length ? `<div class="x-tg"><h4>오늘의 밑줄</h4><ul class="xp-hq">${homeQuoteHTML()}</ul></div>` : ''}
+      <div class="x-tg"><h4>기타 위치</h4><ul><li><button type="button" data-y2k="desktop">${yic('desktop')}바탕 화면</button></li><li><button type="button" data-act="settings">${yic('cpanel')}제어판</button></li></ul></div>
+    </aside>
+    <div class="xp-main">${main}</div></div></div>`;
+}
+function y2kPairDet(pid, p, home){
+  const cov = imgSrc(p.thumb) || imgSrc(p.cover); const n = itemsOf(pid).filter(it => !isSubPart(it)).length;
+  return `${cov ? `<li class="xp-prev"><img src="${esc(cov)}" alt=""></li>` : ''}<li class="d"><b>${esc(pairTitle(p))}</b><span>파일 폴더 · 기록 ${n}개</span>
+      ${(p.chars || []).map(c => `<span><span class="dot" style="--dc:${safeColor(c.color)}"></span> ${esc(c.name || '이름 없음')}${c.handle ? ` @${esc(c.handle)}` : ''}</span>`).join('')}
+      ${p.since ? `<span>${esc(fmtDate(p.since))}부터 · ${dday(p.since)}</span>` : ''}${(p.tags || []).length ? `<span>${p.tags.map(t => '#' + esc(t)).join(' ')}</span>` : ''}
+      ${p.intro ? `<span class="xp-ex-t">${esc(p.intro.slice(0, 200))}</span>` : ''}</li>
+    ${home ? `<li><button type="button" data-y2k-go="pair:${esc(pid)}">${yic('folder')}열기</button></li><li><button type="button" data-y2k-tab="" data-pid="${esc(pid)}">${yic('globe')}새 탭에서 열기</button></li>${S.canWrite ? `<li><button type="button" data-act="del-pair" data-id="${esc(pid)}">${yic('trash')}페어 삭제</button></li>` : ''}<li><button type="button" data-xp-pprop="${esc(pid)}">${yic('views')}속성</button></li>` : ''}`;
+}
+/* 페어 폴더 */
+function y2kPairXP(pid){
+  const p = S.pairs[pid]; const tabs = tabsOf(p);
+  const all = itemsOf(pid).filter(it => !isSubPart(it)); const cnt = {}; all.forEach(it => cnt[it.type] = (cnt[it.type] || 0) + 1);
+  const visTabs = ['all', ...TYPE_ORDER.filter(t => tabs[t]), 'au', 'cal', 'profile'];
+  const n = (t) => t === 'all' ? all.filter(it => tabs[it.type]).length : t === 'au' ? ausOf(p).length : ['cal', 'profile'].includes(t) ? null : (cnt[t] || 0);
+  const sel = Y2K.fsel && Y2K.fsel.pid === pid ? Y2K.fsel.tab : null; const W = S.canWrite;
+  const desc = {all:'모든 기록을 날짜순으로', photo:'사진과 동영상', tweet:'트윗 · 답글 · 인용', text:'글 · 시리즈', dm:'DM 대화', au:'AU별 폴더', cal:'달력과 기념일', profile:'캐릭터 프로필'};
+  const det = sel ? `<li class="d"><b>${esc(featLabel(sel))}</b><span>${esc(desc[sel] || '')}</span>${n(sel) !== null ? `<span>${sel === 'au' ? `AU ${n(sel)}개` : `파일 ${n(sel)}개`}</span>` : ''}</li>
+      <li><button type="button" data-y2k-open="${sel}" data-pid="${esc(pid)}">${yic('views')}창으로 열기</button></li>
+      <li><button type="button" data-y2k-tab="${sel}" data-pid="${esc(pid)}">${yic('globe')}새 탭에서 열기</button></li>
+      ${W && TYPES[sel] ? `<li><button type="button" data-y2k-add="${sel}" data-pid="${esc(pid)}">${yic(FEAT_IC[sel])}새 ${esc(TYPES[sel])} 넣기</button></li>` : ''}`
+    : y2kPairDet(pid, p, false);
+  return `${pairExtraStyle(p)}<div class="xp-ex ${sel ? 'has-sel' : ''}"><div class="xp-split">
+    <aside class="xp-pane">
+      ${W ? `<div class="x-tg"><h4>페어 작업</h4><ul><li><button type="button" data-act="edit-pair">${yic('notes')}페어 정보 고치기</button></li><li><button type="button" data-act="customize">${yic('palette')}이 페어 꾸미기</button></li><li><button type="button" data-act="music">${yic('cd')}음악${(p.music || []).length ? ` (${p.music.length}곡)` : ''}</button></li><li><button type="button" data-act="del-pair" data-id="${esc(pid)}">${yic('trash')}페어 삭제</button></li></ul></div>` : ''}
+      <div class="x-tg"><h4>자세히</h4><ul>${det}</ul></div>
+      <div class="x-tg"><h4>기타 위치</h4><ul><li><button type="button" data-act="home">${yic('pc')}내 기록함</button></li><li><button type="button" data-y2k="desktop">${yic('desktop')}바탕 화면</button></li></ul></div>
+    </aside>
+    <div class="xp-main"><div class="xp-grid y2f-grid">${visTabs.map(t => { const c = n(t); return `<button type="button" class="xp-f y2f-ico ${sel === t ? 'sel' : ''}" data-y2k-feat="${t}" data-pid="${esc(pid)}" title="${esc(featLabel(t))}"><span class="xp-th ico">${yic(FEAT_IC[t] || 'folder')}</span><span class="xp-nm">${esc(featLabel(t))}${c !== null ? `<small>${t === 'au' ? `AU ${c}개` : `${c}개`}</small>` : ''}</span></button>`; }).join('')}</div></div>
+  </div></div>`;
+}
+
+/* 오른쪽 클릭 메뉴 */
+function y2kCtxClose(){ const c = $('#y2k-ctx'); if (c) c.innerHTML = ''; }
+function y2kCtxShow(x, y, items){
+  let c = $('#y2k-ctx'); if (!c){ c = document.createElement('div'); c.id = 'y2k-ctx'; document.body.appendChild(c); }
+  c.innerHTML = `<div class="x-ctx x-dd open" role="menu">${xpMenuItems(items)}</div>`;
+  const m = c.firstChild; const r = m.getBoundingClientRect();
+  m.style.left = Math.max(2, Math.min(x, innerWidth - r.width - 4)) + 'px'; m.style.top = Math.max(2, Math.min(y, innerHeight - r.height - 4)) + 'px';
+  const f = m.querySelector('button:not([disabled])'); if (f) f.focus({preventScroll:true});
+}
+document.addEventListener('contextmenu', e => {
+  if (!y2kOn() || isLocked()) return;
+  const t = e.target; if (t.closest('input, textarea, select, [contenteditable], #modal-root, #confirm-root, .rd-layer, .dmv, .tv, .lb')) return;
+  const W = S.canWrite; let items = null;
+  const fe = t.closest('[data-xp-file]'), fo = t.closest('[data-xp-folder]'), ft = t.closest('[data-y2k-feat]'), pe = t.closest('[data-xp-pair]'), di = t.closest('[data-y2k-ico]');
+  if (fe){ const id = fe.dataset.xpFile; const it = S.items[id]; if (!it) return; if (S.xsel !== id){ S.xsel = id; render(); }
+    items = [{l:'열기', bold:true, ic:'views', a:{'data-xp-open':id}}, '-', ...(W ? [{l:'고치기', ic:'notes', a:{'data-act':'edit', 'data-id':id}}, {l:it.fav ? '즐겨찾기 빼기' : '즐겨찾기에 추가', ic:'star', a:{'data-act':'fav', 'data-id':id}}, '-', {l:'휴지통으로 옮기기', ic:'trash', a:{'data-act':'delete', 'data-id':id}}, '-'] : []), {l:'속성', a:{'data-xp-prop':id}}]; }
+  else if (fo){ const k = fo.dataset.xpFolder, kind = fo.dataset.kind;
+    const ed = !W || k === '_none' ? null : kind === 'photo' ? {'data-act':'edit-folder', 'data-folder':k} : kind === 'au' ? {'data-act':'au-edit', 'data-au':k} : {'data-act':'series-edit', 'data-s':k};
+    items = [{l:'열기', bold:true, ic:'folder', a:{'data-xp-go':k, 'data-kind':kind}}, ...(ed ? ['-', {l:kind === 'photo' ? '이름 바꾸기' : '고치기', ic:'notes', a:ed}] : [])]; }
+  else if (ft){ const tb = ft.dataset.y2kFeat, pid = ft.dataset.pid; Y2K.fsel = {pid, tab:tb}; render();
+    items = [{l:'창으로 열기', bold:true, ic:'views', a:{'data-y2k-open':tb, 'data-pid':pid}}, {l:'새 탭에서 열기', ic:'globe', a:{'data-y2k-tab':tb, 'data-pid':pid}}, ...(W && TYPES[tb] ? ['-', {l:`새 ${TYPES[tb]} 넣기`, ic:FEAT_IC[tb], a:{'data-y2k-add':tb, 'data-pid':pid}}] : [])]; }
+  else if (pe || (di && di.dataset.y2kIco.startsWith('pair:'))){ const pid = pe ? pe.dataset.xpPair : di.dataset.y2kIco.slice(5); if (!S.pairs[pid]) return; if (pe && Y2K.hsel !== pid){ Y2K.hsel = pid; render(); }
+    items = [{l:'열기', bold:true, ic:'folder', a:{'data-y2k-go':'pair:' + pid}}, {l:'새 탭에서 열기', ic:'globe', a:{'data-y2k-tab':'', 'data-pid':pid}}, ...(W ? ['-', {l:'페어 삭제', ic:'trash', a:{'data-act':'del-pair', 'data-id':pid}}] : []), '-', {l:'속성', a:{'data-xp-pprop':pid}}]; }
+  else if (di){ items = [{l:'열기', bold:true, a:{'data-y2k-go':di.dataset.y2kIco}}]; }
+  else if (t.closest('.y2w.focus .xp-main')){ const w = y2kWin(Y2K.active); const p = w && S.pairs[w.pairId]; if (!p) return; const tabs = tabsOf(p); const types = S.tab === 'all' || S.tab === 'au' ? TYPE_ORDER.filter(x => tabs[x]) : [S.tab];
+    items = [{l:'미리 보기', on:S.xview !== 'details', a:{'data-xp-view':'thumbs'}}, {l:'자세히', on:S.xview === 'details', a:{'data-xp-view':'details'}}, '-', ...[['name', '이름'], ['size', '크기'], ['kind', '종류'], ['date', '날짜']].map(([k, l]) => ({l:`정렬: ${l}`, on:(S.xsort || {}).k === k, a:{'data-xp-sort':k}})), '-', ...(W ? types.map(x => ({l:`새 ${TYPES[x]} 넣기`, ic:FEAT_IC[x], a:{'data-act':'add', 'data-type':x}})) : []), '-', {l:'새로 고침', a:{'data-y2k-refresh':''}}]; }
+  else if (t.closest('.x-wall, .x-icons')){ items = [{l:'새로 고침', a:{'data-y2k-refresh':''}}, '-', ...(W ? [{l:'바탕 화면 꾸미기', ic:'palette', a:{'data-y2k-go':'look'}}] : []), {l:'속성', ic:'views', a:{'data-y2k-go':W ? 'look' : 'settings'}}]; }
+  if (!items) return;
+  e.preventDefault(); y2kCtxShow(e.clientX, e.clientY, items);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('#y2k-ctx') && $('#y2k-ctx').innerHTML){ y2kCtxClose(); return; }
+  if (e.key === 'Escape' && document.querySelector('.x-dd.open')){ $$('.x-dd.open').forEach(x => { x.classList.remove('open'); x.previousElementSibling && x.previousElementSibling.classList.remove('on'); }); return; }
+  if (!y2kOn() || /INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || '') || $('#modal-root').innerHTML) return;
+  if (e.key === 'F5'){ e.preventDefault(); render(); return; }
+  if (e.key === 'Delete' && S.canWrite && S.xsel && S.items[S.xsel] && Y2K.active !== 'main'){ const b = document.createElement('button'); b.dataset.act = 'delete'; b.dataset.id = S.xsel; b.hidden = true; document.body.appendChild(b); b.click(); b.remove(); }
+});
+window.addEventListener('blur', y2kCtxClose); window.addEventListener('resize', y2kCtxClose);
+
+/* 클릭: 페어 폴더 · 속성 · 정보 · 새로 고침 */
+document.addEventListener('click', e => {
+  if (!y2kOn()) return;
+  const t = e.target;
+  const pe = t.closest('[data-xp-pair]');
+  if (pe){ const id = pe.dataset.xpPair; if (e.detail >= 2 || (y2kTouch() && Y2K.hsel === id)){ Y2K.hsel = null; go({view:'pair', pairId:id}); return; } if (Y2K.hsel !== id){ Y2K.hsel = id; render(); } return; }
+  if (t.closest('[data-y2k-refresh]')){ render(); return; }
+  const pr = t.closest('[data-xp-prop]'); if (pr){ xpProps(pr.dataset.xpProp); return; }
+  const pp = t.closest('[data-xp-pprop]'); if (pp){ xpPairProps(pp.dataset.xpPprop); return; }
+  if (t.closest('[data-y2k-about]')){ y2kAbout(); return; }
+  if (Y2K.hsel && t.closest('#view .xp-main') && !t.closest('[data-xp-pair], [data-xp-file]')){ Y2K.hsel = null; render(); }
+  if (Y2K.fsel && t.closest('#view .xp-main') && !t.closest('[data-y2k-feat]')){ Y2K.fsel = null; render(); }
+  const bl = t.closest('[data-bal]'); if (bl){ const b = Y2K.balloons.find(x => x.id === bl.dataset.bal); if (!b) return; if (t.closest('.x')){ y2kBalClose(b.id); } else { y2kBalClose(b.id); if (b.go) y2kOpen(b.go); } }
+});
+function xpPropDialog(title, iconHTML, name, rows, extra){
+  openModal({title, body:`<div class="xp-prop">
+      <div class="xp-prop-h"><span class="xp-prop-i">${iconHTML}</span><span class="xp-prop-name">${esc(name)}</span></div><hr>
+      <table>${rows.filter(Boolean).map(([k, v]) => k === '-' ? '<tr><td colspan="2"><hr></td></tr>' : `<tr><th>${esc(k)}:</th><td>${v}</td></tr>`).join('')}</table>${extra || ''}</div>`,
+    foot:`<button class="btn primary" data-m="ok">확인</button>`, onMount(root){ $('[data-m=ok]', root).onclick = () => closeModal(); }});
+}
+function xpProps(id){
+  const it = S.items[id]; if (!it) return; const f = xpFile({id, ...it}); const p = S.pairs[it.pairId];
+  const au = it.au ? ausOf(p).find(a => a.id === it.au) : null;
+  const folder = it.type === 'photo' && it.folder ? (p.folders || []).find(x => x.id === it.folder) : null;
+  const ser = it.type === 'text' && it.series ? seriesOf(p).find(x => x.id === it.series) : null;
+  const loc = `C:\\${esc(y2kSiteTitle())}\\${esc(pairTitle(p))}\\${esc(featLabel(it.type))}${folder ? '\\' + esc(folder.name) : ''}${ser ? '\\' + esc(ser.name) : ''}`;
+  xpPropDialog(`${f.name} 등록 정보`, f.thumb || yic(f.icon), f.name, [['파일 형식', esc(f.kind)], ['위치', loc], ['크기', esc(f.size)], ['-'], ['날짜', esc(fmtDate(f.date))], ['만든 날짜', esc((it.createdAt || '').slice(0, 16).replace('T', ' '))], it.updatedAt ? ['고친 날짜', esc(it.updatedAt.slice(0, 16).replace('T', ' '))] : null, ['-'], ['태그', f.tags.length ? f.tags.map(x => '#' + esc(x)).join(' ') : '없음'], au ? ['AU', esc(au.name)] : null, ['특성', `${it.fav ? '★ 즐겨찾기 · ' : ''}${it.cw ? '가려 둠 · ' : ''}${S.canWrite ? '읽기/쓰기' : '읽기 전용'}`]],
+    excerptOf(it) ? `<div class="xp-prop-ex">${esc(excerptOf(it).slice(0, 400))}</div>` : '');
+}
+function xpPairProps(pid){
+  const p = S.pairs[pid]; if (!p) return; const its = itemsOf(pid).filter(it => !isSubPart(it)); const cnt = {}; its.forEach(it => cnt[it.type] = (cnt[it.type] || 0) + 1);
+  const cov = imgSrc(p.thumb) || imgSrc(p.cover);
+  xpPropDialog(`${pairTitle(p)} 등록 정보`, cov ? `<img src="${esc(cov)}" alt="">` : yic('folder'), pairTitle(p), [['종류', '파일 폴더'], ['위치', `C:\\${esc(y2kSiteTitle())}`], ['내용', `파일 ${its.length}개 · ${TYPE_ORDER.filter(t => cnt[t]).map(t => `${esc(TYPES[t])} ${cnt[t]}`).join(', ') || '비어 있음'}`], ['-'], ['캐릭터', (p.chars || []).map(c => `<span class="dot" style="--dc:${safeColor(c.color)}"></span> ${esc(c.name || '')}`).join(' &nbsp; ') || '없음'], p.since ? ['시작한 날', `${esc(fmtDate(p.since))} (${dday(p.since)})`] : null, ['만든 날짜', esc((p.createdAt || '').slice(0, 10))], ['태그', (p.tags || []).map(x => '#' + esc(x)).join(' ') || '없음']],
+    p.intro ? `<div class="xp-prop-ex">${esc(p.intro)}</div>` : '');
+}
+function y2kAbout(){
+  const c = y2kCfg(); const name = c.name || (S.site.me && S.site.me.name) || y2kSiteTitle();
+  const n = Object.values(S.items).filter(it => S.pairs[it.pairId] && !isSubPart(it)).length;
+  openModal({title:'Pair Archive 정보', body:`<div class="xp-about"><div class="xp-about-logo">${yic('px_floppy')}<div><b>Pair Archive</b><span>Personal Edition · 버전 2026</span></div></div><hr>
+    <p>자컾·페어 기록을 페어별로 모아 두는 개인 기록함</p><p>이 제품은 다음 사용자에게 사용이 허가되었습니다:<br><b>${esc(name)}</b></p><hr>
+    <p class="hint">페어 ${Object.keys(S.pairs).length}개 · 파일 ${n}개<br>글꼴: Galmuri (SIL OFL 1.1) · Microsoft와 무관한 팬메이드 화면이에요.</p></div>`,
+    foot:`<button class="btn primary" data-m="ok">확인</button>`, onMount(root){ $('[data-m=ok]', root).onclick = () => closeModal(); }});
+}
+/* 알림 풍선 */
+function y2kBalloon(b){ if (Y2K.balloons.some(x => x.id === b.id)) return; Y2K.balloons.push(b); if (b.auto) setTimeout(() => y2kBalClose(b.id, true), b.auto); y2kPaintBalloons(); }
+function y2kBalClose(id, auto){ const b = Y2K.balloons.find(x => x.id === id); Y2K.balloons = Y2K.balloons.filter(x => x.id !== id); if (b && b.onclose && !auto) b.onclose(); y2kPaintBalloons(); }
+function y2kPaintBalloons(){
+  let r = $('#y2k-bal'); if (!r){ r = document.createElement('div'); r.id = 'y2k-bal'; r.className = 'x-balloons'; document.body.appendChild(r); }
+  r.hidden = !y2kOn() || isLocked() || calcActive();
+  r.innerHTML = Y2K.balloons.map(b => `<div class="x-bal in" data-bal="${esc(b.id)}" role="status"><b>${yic(b.ic || 'help')}${esc(b.title)}</b><span>${esc(b.text)}</span><button type="button" class="x" aria-label="닫기">✕</button></div>`).join('');
+}
+function y2kStartupBalloons(){
+  if (Y2K.evShown || S.mode === 'loading' || isLocked()) return; Y2K.evShown = true;
+  let seen = false; try { seen = sessionStorage.getItem('y2k-ev') === '1'; sessionStorage.setItem('y2k-ev', '1'); } catch(e){}
+  if (seen) return;
+  const ev = upcomingEvents(7).slice(0, 2);
+  ev.forEach((e, i) => y2kBalloon({id:'ev' + i, ic:'cal', title:`${eventDDay(e.date)} · ${pairTitle(S.pairs[e.pid])}`, text:`${e.label} (${e.date.getMonth() + 1}월 ${e.date.getDate()}일)`, go:'pair:' + e.pid, auto:14000}));
+}
+
 /* ---------- navigation & events ---------- */
 function go(route){
+  if (y2kOn()) y2kToMain();
   y2kNavPush(S.route, route);
   S.route = route; S.addMenu = false; if (typeof MX !== 'undefined') MX.hidden = false;
   if (route.view === 'pair'){ S.tlView = null; S.tlOpen.clear(); S.tab = 'all'; S.q = ''; S.tag = null; S.favOnly = false; S.photoFolder = null; S.photoWall = false; S.auSel = null; S.auFilter = null; S.seriesSel = null; S.hlAll = false; }
@@ -6537,11 +7245,11 @@ document.addEventListener('keydown', (e) => {
   }
 });
 window.addEventListener('beforeunload', (e) => { if (ghReady() && GH.cfg.dirty && GH.cfg.auto){ e.preventDefault(); e.returnValue = ''; } });
-window.addEventListener('hashchange', () => { const m = /^#p-([A-Za-z0-9]+)$/.exec(location.hash); if (m && S.pairs[m[1]] && S.route.pairId !== m[1]) go({view:'pair', pairId:m[1]}); });
+window.addEventListener('hashchange', () => { const m = /^#p-([A-Za-z0-9]+)(?:\/[a-z]+)?$/.exec(location.hash); if (m && S.pairs[m[1]] && S.route.pairId !== m[1]) go({view:'pair', pairId:m[1]}); });
 
 /* ---------- start ---------- */
-const m0 = /^#p-([A-Za-z0-9]+)$/.exec(location.hash);
-if (m0) S.route = {view:'pair', pairId:m0[1]};
+const m0 = /^#p-([A-Za-z0-9]+)(?:\/([a-z]+))?$/.exec(location.hash);
+if (m0){ S.route = {view:'pair', pairId:m0[1]}; if (m0[2]){ S.tab = m0[2]; Y2K.pendingFeat = {pid:m0[1], tab:m0[2]}; } }
 render();
 boot();
 })();
