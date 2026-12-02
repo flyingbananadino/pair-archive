@@ -7,6 +7,7 @@
 <style>body{margin:0} img{max-width:100%} [hidden]{display:none!important}</style>
 <title>Pair Archive</title>
 <script>try{if(localStorage.getItem('jk-calc')==='1'){document.title='\uacc4\uc0b0\uae30';document.write('<style id="calc-boot">html,body{background:#15171C!important}#app{visibility:hidden}</style>')}}catch(e){}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;700&family=Gaegu:wght@400;700&family=Jua&display=swap">
@@ -943,15 +944,251 @@ body.calc-on{background:#15171C;overflow:hidden}
 .ck.op.sel{background:#fff;color:#F0A35E}
 .ck.zero{grid-column:span 2;aspect-ratio:auto;justify-content:flex-start;padding-left:30px}
 @media (max-height:620px){.ck{aspect-ratio:auto;height:58px}.calc-disp{font-size:48px}}
+/* ---------- Y2K desktop (화면 스타일) ---------- */
+.y2k-only{display:none}
+html.y2k{--x-desk:#3a6ea5; --x-accent:#316ac5; --px:"Galmuri11","Galmuri9",'Malgun Gothic',sans-serif; --px9:"Galmuri9","Galmuri11",sans-serif; --px14:"Galmuri14","Galmuri11",sans-serif;
+  --bg:#FFFFFF; --surface:#FFFFFF; --sunk:#ECE9D8; --ink:#000000; --muted:#555555; --line:#ACA899; --brand:#316AC5; --danger:#C9230F; --ok:#2F8A1E; --scrim:rgba(0,0,0,.25);
+  --f-display:var(--px14); --f-body:var(--px); --f-mono:var(--px9); --gutter-l:16px; --gutter-r:16px}
+html.y2k.y2k-read{--f-body:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif; --f-display:var(--px14)}
+html.y2k, html.y2k body{height:100%; overflow:hidden}
+html.y2k body{background:var(--x-desk); -webkit-font-smoothing:none; font-size:14px}
+html.y2k body::before{display:none}
+html.y2k .y2k-only{display:revert}
+html.y2k i.x-ic{display:inline-block; width:16px; height:16px; flex-shrink:0; font-style:normal; vertical-align:middle}
+html.y2k i.x-ic svg{width:100%; height:100%; display:block}
+.x-ic svg[shape-rendering]{image-rendering:pixelated}
+
+/* 바탕화면 */
+#y2k-root{display:none}
+html.y2k #y2k-root{display:block}
+.x-wall{position:fixed; inset:0 0 30px 0; z-index:0; background:var(--x-desk); overflow:hidden}
+.x-wall img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.x-wall.fit-center img{object-fit:none}
+.x-wall.fit-contain img{object-fit:contain}
+.x-icons{position:fixed; left:6px; top:8px; bottom:38px; z-index:1; display:grid; grid-auto-flow:column; grid-template-rows:repeat(auto-fill, 78px); gap:4px 4px; align-content:start}
+.x-dico{width:80px; display:flex; flex-direction:column; align-items:center; gap:3px; padding:3px 2px; color:#fff; text-align:center; text-shadow:1px 1px 0 #000; background:none; border:0; font:12px/1.3 var(--px); cursor:default}
+.x-dico .x-ic{width:32px!important; height:32px!important}
+.x-dico span{padding:0 2px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; word-break:keep-all; overflow-wrap:anywhere}
+.x-dico.sel span, .x-dico:focus-visible span{background:var(--x-accent); outline:1px dotted #fff}
+.x-dico.sel .x-ic{filter:brightness(.75) sepia(1) hue-rotate(190deg) saturate(3)}
+.x-dico:focus-visible{outline:0}
+.x-dico .pd{display:inline-block; width:8px; height:8px; border:1px solid #fff; margin-right:2px; vertical-align:0}
+
+/* 창 */
+html.y2k #app{position:fixed; z-index:10; left:104px; top:10px; right:14px; bottom:42px; display:flex; flex-direction:column; background:#0831d9; border-radius:8px 8px 0 0; padding:0 3px 3px; box-shadow:1px 3px 10px rgba(0,0,0,.45)}
+html.y2k.y2k-max #app, html.y2k.y2k-locked #app{left:0; top:0; right:0; bottom:30px; border-radius:0; padding:0}
+html.y2k.y2k-min #app{display:none}
+#y2k-tb{height:29px; flex-shrink:0; margin:0 -3px; padding:0 5px 0 7px; border-radius:7px 7px 0 0; align-items:center; gap:5px; color:#fff; font:700 13px var(--px); text-shadow:1px 1px #0a1883; user-select:none;
+  background:linear-gradient(180deg,#0997ff 0,#0053ee 3px,#0050ee 6px,#0066ff 45%,#0066ff 80%,#005bff 90%,#003dd7 100%); border-top:1px solid #3c8cff}
+html.y2k #y2k-tb{display:flex}
+html.y2k.y2k-max #y2k-tb{margin:0; border-radius:0}
+.xw-title{flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.xw-btns{display:flex; gap:2px}
+.xw-btns button{width:21px; height:21px; border:1px solid #fff; border-radius:3px; position:relative; padding:0; background:radial-gradient(circle at 30% 30%,#6ab0ff,#2d6ef0 50%,#1a4fd0); box-shadow:inset 0 0 0 1px rgba(0,0,0,.1); cursor:default}
+.xw-btns button:hover{filter:brightness(1.15)}
+.xw-btns .mn::after{content:""; position:absolute; left:5px; bottom:5px; width:7px; height:3px; background:#fff}
+.xw-btns .mx::after{content:""; position:absolute; left:4px; top:4px; width:11px; height:11px; border:1px solid #fff; border-top-width:3px; box-sizing:border-box}
+html.y2k.y2k-max #y2k-tb .mx::after{left:6px; top:3px; width:8px; height:8px; box-shadow:-3px 3px 0 -1px #1a4fd0,-3px 3px 0 0 #fff}
+.xw-btns .cl{background:radial-gradient(circle at 30% 30%,#f4a07e,#e2532c 50%,#c33d14)}
+.xw-btns .cl::after{content:"✕"; position:absolute; inset:0; color:#fff; font:700 12px/19px var(--px); text-align:center; text-shadow:none}
+html.y2k .topbar{position:static; flex-shrink:0; background:#ECE9D8; border:0; border-bottom:1px solid #D6D2C2}
+html.y2k .topbar .wrap{display:block; max-width:none; padding:0; min-height:0}
+html.y2k #note{flex-shrink:0; background:#fff}
+html.y2k #view{flex:1; min-height:0; overflow:auto; background:var(--bg); overscroll-behavior:contain}
+html.y2k #y2k-st{display:flex; height:22px; flex-shrink:0; align-items:center; background:#ECE9D8; border-top:1px solid #fff; box-shadow:0 -1px 0 #D6D2C2; font:12px var(--px); color:#000}
+#y2k-st > span{padding:0 8px; border-right:1px solid #D6D2C2; height:100%; display:flex; align-items:center; gap:4px; white-space:nowrap; overflow:hidden}
+#y2k-st > span:first-child{flex:1}
+
+/* 도구 모음 · 주소 표시줄 */
+.x-tools{display:flex; align-items:center; gap:1px; padding:2px 3px; border-bottom:1px solid #D6D2C2; background:linear-gradient(#fbfbf8,#ece9d8); flex-wrap:wrap; font:12px var(--px)}
+.x-tool{display:inline-flex; align-items:center; gap:4px; height:32px; padding:0 6px; border:1px solid transparent; border-radius:3px; background:none; color:#000; cursor:default; white-space:nowrap}
+.x-tool:hover:not([disabled]){border-color:#cecebd; background:linear-gradient(#fff,#ecebe6); box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.x-tool:active:not([disabled]){background:#e3e1d6; box-shadow:inset 1px 1px 2px rgba(0,0,0,.15)}
+.x-tool .x-ic{width:24px!important; height:24px!important}
+.x-tool[disabled]{color:#999}
+.x-tool[disabled] .x-round{background:radial-gradient(circle at 35% 30%,#eee,#bbb 60%,#999); box-shadow:0 0 0 1px #999}
+.x-tool[disabled] .x-ic{filter:grayscale(1); opacity:.5}
+.x-round{width:24px; height:24px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; color:#fff; font:700 10px var(--px9); background:radial-gradient(circle at 35% 30%,#a8f08a,#3bab2b 60%,#1f7a14); box-shadow:0 0 0 1px #2a7a1a}
+.x-sep{width:1px; height:26px; background:#d6d2c2; box-shadow:1px 0 #fff; margin:0 3px}
+.x-tools .gh-wrap, .x-tools .iconbtn{height:28px}
+.x-addr{display:flex; align-items:center; gap:4px; padding:3px 4px; color:#555; font:12px var(--px); background:#ECE9D8}
+.x-addr-f{flex:1; min-width:0; height:22px; background:#fff; border:1px solid #7f9db9; display:flex; align-items:center; gap:4px; padding:0 3px; color:#000; white-space:nowrap; overflow:hidden}
+.x-addr-f > span{overflow:hidden; text-overflow:ellipsis}
+.x-go{display:flex; align-items:center; gap:3px; padding:0 6px; color:#000; background:none; border:0; font:inherit; cursor:default}
+.x-go b{width:18px; height:18px; border-radius:3px; background:linear-gradient(#6fd16f,#2a9a2a); color:#fff; display:flex; align-items:center; justify-content:center; font-size:10px}
+
+/* 작업 표시줄 */
+.x-task{position:fixed; left:0; right:0; bottom:0; height:30px; z-index:8000; display:flex; align-items:center; font:12px var(--px); background:linear-gradient(180deg,#3168d5 0,#4993e6 2px,#2157d7 4px,#2663e0 8%,#245ddb 88%,#1941a5 100%)}
+.x-startbtn{height:30px; padding:0 20px 0 8px; display:flex; align-items:center; gap:6px; color:#fff; font:italic 16px var(--px14); text-shadow:1px 1px 2px rgba(0,0,0,.6); border:0; border-radius:0 10px 10px 0; flex-shrink:0; cursor:default;
+  background:linear-gradient(180deg,#3d9a3d 0,#79c879 6%,#4ea84e 14%,#3a9a3a 50%,#329832 82%,#267726 100%); box-shadow:inset -1px 0 3px rgba(0,0,0,.4),2px 0 4px rgba(0,0,0,.3)}
+.x-startbtn:hover{filter:brightness(1.08)}
+.x-startbtn.on{background:linear-gradient(180deg,#2a7a2a,#2f8a2f 50%,#3a9a3a); box-shadow:inset 1px 1px 4px rgba(0,0,0,.6)}
+.x-startbtn .x-ic{width:20px!important; height:20px!important; filter:drop-shadow(1px 1px 0 rgba(0,0,0,.55))}
+.x-ql{display:flex; gap:3px; padding:0 8px 0 10px; border-right:1px solid #1a3d9f; box-shadow:1px 0 0 #3c7ae0; height:24px; align-items:center; flex-shrink:0}
+.x-ql button{display:flex; padding:1px; border-radius:2px; background:none; border:0; cursor:default}
+.x-ql button:hover{background:rgba(255,255,255,.2)}
+.x-ql .x-ic{width:18px!important; height:18px!important}
+.x-tbtns{flex:1; min-width:0; display:flex; gap:3px; padding-left:4px; overflow:hidden}
+.x-tbtn{height:24px; width:170px; min-width:40px; flex-shrink:1; padding:0 8px; border:0; border-radius:3px; display:flex; align-items:center; gap:6px; color:#fff; white-space:nowrap; overflow:hidden; font:12px var(--px); cursor:default;
+  background:linear-gradient(180deg,#5b97f6,#3a80f3 15%,#3a80f3 85%,#2c6be6); box-shadow:inset 0 0 0 1px rgba(10,40,120,.4),inset 1px 1px 0 rgba(255,255,255,.3)}
+.x-tbtn:hover{filter:brightness(1.1)}
+.x-tbtn span{overflow:hidden; text-overflow:ellipsis}
+.x-tbtn.act{background:linear-gradient(180deg,#1e52b7,#1d4fb3); box-shadow:inset 1px 1px 2px rgba(0,0,0,.6)}
+.x-tray{height:30px; display:flex; align-items:center; gap:6px; padding:0 12px 0 10px; color:#fff; flex-shrink:0; border-left:1px solid #092f9c; box-shadow:inset 1px 0 0 #18bbff; background:linear-gradient(180deg,#0c59b9 0,#139ee9 2px,#18b5f2 4px,#139beb 15%,#1290e8 85%,#0d8dea 100%)}
+.x-tray .x-ic{width:16px!important; height:16px!important}
+.x-clock{white-space:nowrap; background:none; border:0; color:#fff; font:inherit; padding:0; cursor:default}
+
+/* 시작 메뉴 */
+.x-start{position:fixed; left:0; bottom:30px; z-index:9000; width:400px; max-width:100%; border-radius:7px 7px 0 0; overflow:hidden; box-shadow:2px -1px 10px rgba(0,0,0,.5); border:1px solid #0a3fbd; border-bottom:0; background:#1e5fd6; display:none; font:12px var(--px)}
+.x-start.open{display:block}
+.x-start-h{height:58px; display:flex; align-items:center; gap:10px; padding:0 8px; color:#fff; font:16px var(--px14); text-shadow:1px 1px 2px #0a1f7a; background:linear-gradient(180deg,#1868e0 0,#3f8cf3 6%,#1e66de 30%,#1756cf 70%,#1a5fd8 100%); border-bottom:2px solid #f2932a; box-shadow:inset 0 -1px 0 #ffb45a}
+.x-start-h span{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.x-avatar{width:46px; height:46px; border:2px solid #fff; border-radius:4px; box-shadow:0 0 0 1px #8cb0e8,1px 1px 4px rgba(0,0,0,.4); object-fit:cover; flex-shrink:0; background:#fff}
+.x-start-b{display:flex; background:#fff; max-height:calc(100vh - 140px)}
+.x-start-l{width:200px; padding:5px 0; display:flex; flex-direction:column; overflow-y:auto}
+.x-start-r{flex:1; min-width:0; background:#d3e5fa; border-left:1px solid #95bdee; padding:5px 0; overflow-y:auto}
+.x-si{display:flex; width:100%; align-items:center; gap:7px; padding:3px 8px; min-height:34px; text-align:left; line-height:1.25; border:0; background:none; color:#000; font:12px var(--px); cursor:default}
+.x-si > span{min-width:0}
+.x-si .x-ic{width:30px!important; height:30px!important}
+.x-si b{display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.x-si small{display:block; color:#7a7a7a; font:11px var(--px9)}
+.x-si:hover{background:var(--x-accent); color:#fff}
+.x-si:hover small{color:#d8e4f8}
+.x-start-r .x-si{min-height:30px; color:#00136b; font-weight:700}
+.x-start-r .x-si .x-ic{width:24px!important; height:24px!important}
+.x-start-r .x-si:hover{color:#fff}
+.x-ssp{height:1px; margin:4px 8px; background:linear-gradient(90deg,transparent,#c8c8c8 20%,#c8c8c8 80%,transparent)}
+.x-start-r .x-ssp{background:linear-gradient(90deg,transparent,#a7c3ea 20%,#a7c3ea 80%,transparent)}
+.x-all{margin-top:auto; display:flex; align-items:center; justify-content:center; gap:8px; font-weight:700; padding:7px 0 5px; border:0; background:none; font:700 12px var(--px); cursor:default}
+.x-all:hover{background:var(--x-accent); color:#fff}
+.x-all em{width:22px; height:22px; border-radius:4px; font-style:normal; background:linear-gradient(135deg,#7fd36a,#2f9a1e); color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:inset 0 0 0 1px #1a6a10; font-size:11px}
+.x-start-f{height:40px; display:flex; justify-content:flex-end; align-items:center; gap:16px; padding:0 10px; color:#fff; background:linear-gradient(180deg,#4282d6 0,#3b85e0 5%,#1e64d8 20%,#1858cc 80%,#1342ab 100%)}
+.x-start-f button{display:flex; align-items:center; gap:5px; color:#fff; padding:2px 4px; border-radius:3px; border:0; background:none; font:12px var(--px); cursor:default}
+.x-start-f button:hover{background:rgba(255,255,255,.15)}
+.x-start-f .x-ic{width:24px!important; height:24px!important}
+.x-safe{position:fixed; inset:0; z-index:9800; background:#000; display:none; flex-direction:column; align-items:center; justify-content:center; color:#f0a020; font:16px var(--px14); cursor:pointer; text-align:center; padding:20px}
+.x-safe.open{display:flex}
+.x-safe small{color:#777; font:11px var(--px9); margin-top:10px}
+
+/* 위젯을 XP 모양으로 */
+html.y2k .btn, html.y2k .iconbtn{height:28px; padding:0 10px; border:1px solid #003c74; border-radius:3px; background:linear-gradient(#fff,#ecebe6 85%,#d6d0c5); box-shadow:inset 0 -1px 0 #d6d0c5; color:#000; font-weight:400; font-size:13px}
+html.y2k .btn:hover:not([disabled]), html.y2k .iconbtn:hover{background:linear-gradient(#fff,#ecebe6 85%,#d6d0c5); box-shadow:inset 0 0 0 2px #f8b33a}
+html.y2k .btn:active:not([disabled]){background:linear-gradient(#e3e1d6,#ecebe6)}
+html.y2k .btn.primary{background:linear-gradient(#fff,#ecebe6 85%,#d6d0c5); color:#000; border-color:#003c74; box-shadow:inset 0 0 0 1px #9ab0e0,inset 0 0 0 2px #cbdaf7; font-weight:700}
+html.y2k .btn.primary:hover{opacity:1; box-shadow:inset 0 0 0 2px #f8b33a}
+html.y2k .btn.danger{color:#c9230f}
+html.y2k .btn.small{height:24px; font-size:12px; border-radius:3px}
+html.y2k .btn[disabled]{color:#aca899; border-color:#c9c7ba; box-shadow:none; opacity:1}
+html.y2k .mini{border-radius:3px}
+html.y2k .mini:hover{background:#e8eefa; color:#000; box-shadow:inset 0 0 0 1px #a9b8d8}
+html.y2k .field input[type=text], html.y2k .field input[type=url], html.y2k .field input[type=date], html.y2k .field input[type=datetime-local], html.y2k .field input[type=number], html.y2k .field input[type=password], html.y2k .field textarea, html.y2k .field select, html.y2k .inp, html.y2k .search, html.y2k .tagpick{border-radius:0!important; border:1px solid #7f9db9!important; background:#fff}
+html.y2k .search:focus-within{border-color:#316ac5!important}
+html.y2k .seg button{border-radius:3px; border:1px solid #003c74; background:linear-gradient(#fff,#ecebe6 85%,#d6d0c5); color:#000}
+html.y2k .seg button.on{background:#fff; box-shadow:inset 1px 1px 2px rgba(0,0,0,.25); border-color:#003c74; font-weight:700}
+html.y2k .chip{border-radius:2px; border-color:#aca899}
+html.y2k .chip.on{background:#dce8fb; border-color:#316ac5; color:#000}
+html.y2k .pill{border-radius:2px}
+html.y2k .section-h{color:#0046d5}
+html.y2k .banner-note{background:#ffffe1; border-bottom:1px solid #c9c38a; color:#000}
+
+/* 홈 = 탐색기 미리 보기 */
+html.y2k .home{padding-block:18px 40px; gap:18px}
+html.y2k .home-head h1{font-family:var(--px14); font-weight:400}
+html.y2k .paircard, html.y2k .addcard, html.y2k .empty, html.y2k .result{border-radius:3px}
+html.y2k .paircard{border:1px solid #c9c7ba; box-shadow:inset 0 0 0 3px #fff}
+html.y2k .paircard:hover{transform:none; border-color:#a9b8d8; box-shadow:inset 0 0 0 3px #fff, 0 0 0 1px #a9b8d8}
+html.y2k .paircard:focus-visible{outline:2px solid var(--x-accent)}
+html.y2k .paircard h3{font-family:var(--px14); font-weight:400}
+html.y2k .paircard .dd{border-radius:2px; border:1px solid #aca899}
+
+/* 페어 탭 = 등록 정보 탭 */
+html.y2k .pairview .tabs{gap:0; border-bottom:1px solid #919b9c; padding-left:2px}
+html.y2k .pairview .tab, html.y2k .pairview.tabs-pill .tab, html.y2k .pairview.tabs-under .tab, html.y2k .pairview.tabs-sticker .tab{border:1px solid #919b9c; border-bottom:0; border-radius:3px 3px 0 0; margin:0 -1px -1px 0; padding:4px 12px; background:linear-gradient(#fff,#ecebe6 80%,#d6d0c5); color:#000; box-shadow:none; transform:none; position:relative; top:2px; font-weight:400}
+html.y2k .pairview .tab:hover:not(.on){border-top:2px solid #f8b33a}
+html.y2k .pairview .tab.on, html.y2k .pairview.tabs-pill .tab.on, html.y2k .pairview.tabs-under .tab.on, html.y2k .pairview.tabs-sticker .tab.on{background:#fcfcfe; color:#000; top:0; padding:5px 14px 6px; border-top:2px solid #f8b33a; border-bottom:0; z-index:2}
+html.y2k .ddbadge{border-radius:2px}
+html.y2k .pv-head{border-radius:3px}
+html.y2k .addmenu{border-radius:0; border:1px solid #8a8a8a; box-shadow:2px 2px 3px rgba(0,0,0,.3); padding:2px}
+html.y2k .addmenu button{border-radius:0; padding:5px 16px 5px 8px}
+html.y2k .addmenu button:hover{background:var(--x-accent); color:#fff}
+
+/* 대화 상자 */
+html.y2k .layer{background:rgba(0,0,0,.18)}
+html.y2k .layer{bottom:30px}
+@media (max-width:820px){html.y2k .layer{bottom:34px}}
+html.y2k .modal{border-radius:8px 8px 0 0; background:#0831d9; padding:0 3px 3px; box-shadow:2px 3px 10px rgba(0,0,0,.45)}
+html.y2k .m-head{margin:0 -3px; padding:0 5px 0 10px; height:30px; flex-shrink:0; border:0; border-radius:7px 7px 0 0; color:#fff; text-shadow:1px 1px #0a1883; background:linear-gradient(180deg,#0997ff 0,#0053ee 3px,#0050ee 6px,#0066ff 45%,#0066ff 80%,#005bff 90%,#003dd7 100%); border-top:1px solid #3c8cff}
+html.y2k .m-head h2{font:700 13px var(--px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+html.y2k .m-head .mini, html.y2k #m-x{width:21px; height:21px; border:1px solid #fff; border-radius:3px; color:#fff; background:radial-gradient(circle at 30% 30%,#f4a07e,#e2532c 50%,#c33d14); box-shadow:none}
+html.y2k .m-head .mini:hover{filter:brightness(1.12)}
+html.y2k .m-body{background:#ECE9D8}
+html.y2k .m-foot{background:#ECE9D8; border-top:0}
+html.y2k .modal[role=alertdialog]{border-radius:8px 8px 0 0}
+html.y2k .modal[role=alertdialog] .m-body{border-top:0; padding-top:18px}
+html.y2k .modal[role=alertdialog]::before{content:"Pair Archive"; display:block; height:28px; margin:0 -3px; padding:0 10px; border-radius:7px 7px 0 0; color:#fff; font:700 13px/28px var(--px); text-shadow:1px 1px #0a1883; background:linear-gradient(180deg,#0997ff 0,#0053ee 3px,#0066ff 45%,#003dd7)}
+html.y2k .layer.drawer .modal{border-radius:0}
+html.y2k .toast{border-radius:7px; background:#ffffe1; color:#000; border:1px solid #000; box-shadow:2px 3px 5px rgba(0,0,0,.4); bottom:44px; font:13px var(--px)}
+html.y2k body.has-mx .toast{bottom:150px}
+html.y2k .bulkbar{border-radius:3px; background:#ECE9D8; border:1px solid #0831d9; bottom:44px}
+html.y2k #music-root{bottom:42px}
+html.y2k .mx-bar{border-radius:8px 8px 0 0; border:3px solid #0831d9; border-top-width:6px; background:linear-gradient(180deg,#e3ecf9 0,#c6d6f0 60%,#a8c0e8 100%)}
+
+/* 전체 화면 창들 (글 읽기 · 트윗 보기 · DM · 사진) — 작업 표시줄은 보이게 */
+html.y2k .rd-layer, html.y2k .tv, html.y2k .dmv{bottom:30px; border:3px solid #0831d9; border-top:0}
+html.y2k .lb{bottom:30px}
+html.y2k .rd-top, html.y2k .tv-top, html.y2k .dmv-top{background:linear-gradient(180deg,#0997ff 0,#0053ee 3px,#0050ee 6px,#0066ff 45%,#0066ff 80%,#005bff 90%,#003dd7 100%); color:#fff; border-bottom:0; text-shadow:1px 1px #0a1883}
+html.y2k .rd-top .btn, html.y2k .rd-top button, html.y2k .rd-top a, html.y2k .tv-top button, html.y2k .dmv-top button, html.y2k .dmv-top .btn{text-shadow:none}
+html.y2k .tv-top .tv-btn, html.y2k .dmv-top .mini, html.y2k .rd-top .mini{color:#fff}
+html.y2k .tv-top .tv-btn:hover, html.y2k .dmv-top .mini:hover, html.y2k .rd-top .mini:hover{background:rgba(255,255,255,.2); color:#fff; box-shadow:none}
+html.y2k .dmv-top .hint, html.y2k .dmv-top .mono, html.y2k .tv-top .tv-count, html.y2k .tv-top .tv-meta{color:#dfe8fb}
+html.y2k .dmv-top input{color:#000}
+html.y2k .rd-top button, html.y2k .rd-top a{color:#fff; border-color:rgba(255,255,255,.55); background:transparent}
+html.y2k .rd-top button:hover, html.y2k .rd-top a:hover{background:rgba(255,255,255,.18)}
+
+/* 잠금 = 시작 화면 */
+html.y2k.y2k-locked #y2k-tb, html.y2k.y2k-locked .topbar, html.y2k.y2k-locked #y2k-st, html.y2k.y2k-locked .x-icons{display:none!important}
+html.y2k.y2k-locked #app{background:none; box-shadow:none}
+html.y2k.y2k-locked #view{background:radial-gradient(ellipse at 20% 20%,#7d9ee8,#5a7edc 60%,#4b6fcd); border-top:80px solid #00309c; border-bottom:60px solid #00309c}
+html.y2k.y2k-locked .lockcard{border-radius:10px; background:linear-gradient(90deg,#00309c,#5a7edc); color:#fff; border:2px solid #fff}
+html.y2k.y2k-locked .lockcard .hint, html.y2k.y2k-locked .lockcard p{color:#e8eefa}
+html.y2k.y2k-locked .lockcard a, html.y2k.y2k-locked .lockcard .linkbtn{color:#fff}
+
+/* 휴대폰 */
+@media (max-width:820px){
+  html.y2k #app{left:0; top:0; right:0; bottom:34px; border-radius:0; padding:0}
+  html.y2k #y2k-tb{margin:0; border-radius:0; height:32px}
+  html.y2k #y2k-tb .mx{display:none}
+  html.y2k .x-icons{display:none}
+  html.y2k .x-tools .xl{display:none}
+  html.y2k .x-tools .x-tool{padding:0 4px}
+  html.y2k .x-addr .xa-l{display:none}
+  html.y2k #y2k-st{display:none}
+  .x-task{height:34px}
+  .x-wall{bottom:34px}
+  .x-startbtn{height:34px}
+  .x-ql{display:none}
+  .x-tbtn{width:auto; flex:1; max-width:140px; padding:0 6px}
+  .x-start{width:100%; bottom:34px; max-height:calc(100% - 34px); overflow-y:auto}
+  .x-start-b{flex-direction:column; max-height:none}
+  .x-start-l{width:100%}
+  .x-start-r{border-left:0; border-top:1px solid #95bdee}
+  html.y2k .rd-layer, html.y2k .tv, html.y2k .dmv, html.y2k .lb{bottom:34px; border-left:0; border-right:0}
+  html.y2k .toast, html.y2k .bulkbar{bottom:46px}
+  html.y2k #music-root{bottom:44px}
+}
 @media (prefers-reduced-motion: reduce){ *{transition:none !important; animation:none !important} }
 </style>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="y2fy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#f2b630"/></linearGradient><linearGradient id="y2fb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4c8"/><stop offset="1" stop-color="#f7c948"/></linearGradient><linearGradient id="y2bl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0ff"/><stop offset="1" stop-color="#1a6fd6"/></linearGradient><linearGradient id="y2rd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a6a"/><stop offset="1" stop-color="#c9230f"/></linearGradient><linearGradient id="y2gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fe28a"/><stop offset="1" stop-color="#2f9a1e"/></linearGradient><linearGradient id="y2gy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset="1" stop-color="#b9bfc6"/></linearGradient><linearGradient id="y2dk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a6470"/><stop offset="1" stop-color="#1f252c"/></linearGradient><linearGradient id="y2or" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#e88a10"/></linearGradient></defs></svg>
+<div id="y2k-root"></div>
 <div id="app">
+  <div id="y2k-tb" class="y2k-only"></div>
   <header class="topbar"><div class="wrap" id="topbar"></div></header>
   <div id="note"></div>
   <main id="view"><div class="loading">기록을 불러오는 중…</div></main>
+  <div id="y2k-st" class="y2k-only"></div>
 </div>
 <div id="modal-root"></div>
 <div id="confirm-root"></div>
@@ -1518,7 +1755,7 @@ function render(){
   const sel = focusId && 'selectionStart' in ae ? [ae.selectionStart, ae.selectionEnd] : null;
   LB_SETS = {}; S.visIds = []; DMC = null;
   if (S.mode !== 'loading'){ setLocalCalc(disguiseOn()); if (CALC.pending){ const c = CALC.pending; CALC.pending = null; if (disguiseOn() && !isUnlocked() && calcTryUnlock(c)) return; } }
-  if (calcActive()){ showCalc(); return; } hideCalc(); applyDisguiseLook();
+  if (calcActive()){ document.documentElement.classList.remove('y2k'); showCalc(); return; } hideCalc(); applyDisguiseLook(); y2kApply(isLocked());
   renderTop(); renderNote();
   const v = $('#view');
   if (S.mode === 'loading'){ v.innerHTML = '<div class="loading">기록을 불러오는 중…</div>'; return; }
@@ -1533,6 +1770,7 @@ function render(){
 }
 function renderTop(){
   if (isLocked()){ $('#topbar').innerHTML = `<div class="crumb"><span class="brand">${esc(S.site.title || DEFAULT_SITE.title)}</span></div>`; return; }
+  if (y2kOn()) return y2kTop();
   const p = S.route.view === 'pair' ? S.pairs[S.route.pairId] : null;
   $('#topbar').innerHTML = `
     <div class="crumb">
@@ -3778,6 +4016,7 @@ async function settings(){
     <div class="field"><label for="s-title">사이트 이름</label><input type="text" id="s-title" value="${esc(S.site.title || '')}" ${S.canWrite ? '' : 'disabled'}></div>
     <div class="field"><label for="s-sub">한 줄 소개</label><input type="text" id="s-sub" value="${esc(S.site.sub || '')}" ${S.canWrite ? '' : 'disabled'}></div>
     ${S.canWrite ? `<div><button class="btn primary" id="s-save">저장</button></div>` : ''}
+    ${y2kSettingsHTML()}
     ${lockSettingsHTML()}
     ${disguiseSettingsHTML()}
     ${S.canWrite && Object.keys(S.legacy).length ? `<div class="section-h">예전 체크리스트</div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="hint" style="flex:1 1 240px">체크리스트 기능을 없애면서 체크리스트 ${Object.keys(S.legacy).length}개를 화면에서 숨겨 두었어요. 백업 파일과 GitHub에는 그대로 남아 있어요.</span><button class="btn small" id="s-legacy">${I.trash}휴지통으로 옮기기</button></div>` : ''}
@@ -3794,7 +4033,7 @@ async function settings(){
         try { setBusy(sv, '저장 중…'); await put('site', 'main', {...clone(S.site), title: $('#s-title', root).value.trim() || DEFAULT_SITE.title, sub: $('#s-sub', root).value.trim()}); setBusy(sv); toast('설정을 저장했어요.'); }
         catch(e){ setBusy(sv); toast(errText(e)); }
       };
-      ghSettingsMount(root); lockSettingsMount(root); disguiseSettingsMount(root);
+      ghSettingsMount(root); lockSettingsMount(root); disguiseSettingsMount(root); y2kSettingsMount(root);
       const lg = $('#s-legacy', root); if (lg) lg.onclick = async () => { if (!await confirmBox(`숨겨 둔 체크리스트 ${Object.keys(S.legacy).length}개를 휴지통으로 옮길까요?\n${TRASH_DAYS}일 뒤에 저절로 지워져요.`, '휴지통으로')) return; const at = new Date().toISOString(); try { for (const [x, it] of Object.entries(S.legacy)){ const o = clone(it); o.trashedAt = at; await put('items', x, o); } toast('휴지통으로 옮겼어요.'); closeModal(); } catch(e){} };
       const stb = $('#s-trash', root); if (stb) stb.onclick = () => openTrash();
       $('#s-export', root).onclick = (ev) => exportZip(ev.currentTarget, $('#s-status', root));
@@ -3852,7 +4091,7 @@ async function importBackup(file, status){
     }
     const fix = (o) => mapRefs(o, v => (v && map[v] !== undefined) ? map[v] : v);
     status.textContent = '기록 저장하는 중…';
-    if (data.site && data.site.title) await put('site', 'main', fix({title:data.site.title, sub:data.site.sub || '', me:data.site.me || {name:'', handle:'', avatar:''}}));
+    if (data.site && data.site.title) await put('site', 'main', fix({title:data.site.title, sub:data.site.sub || '', me:data.site.me || {name:'', handle:'', avatar:''}, ...(data.site.y2k ? {y2k:data.site.y2k} : {})}));
     for (const [bid, b] of Object.entries(data.bodies || {})) await put('bodies', bid, b);
     for (const [id, p] of Object.entries(data.pairs)) await put('pairs', id, fix(p));
     let k = 0; for (const [id, it] of Object.entries(data.items || {})){ k++; if (k % 10 === 0) status.textContent = `기록 저장하는 중 ${k}/${ni}`; await put('items', id, fix(it)); }
@@ -3949,7 +4188,7 @@ async function ghSave({force=false, auto=false, progress}={}){
     if (!auto) toast('GitHub에 저장했어요.');
   } catch(e){
     GH.busy = false; ghSetStatus('error');
-    if (e.code === 'conflict'){ S.ghNote = {kind:'conflict'}; renderNote(); window.scrollTo({top:0, behavior:'smooth'}); if (!auto) toast(ghErrText(e)); }
+    if (e.code === 'conflict'){ S.ghNote = {kind:'conflict'}; renderNote(); window.scrollTo({top:0, behavior:'smooth'}); y2kScrollTop(); if (!auto) toast(ghErrText(e)); }
     else if (!auto) toast(ghErrText(e));
     throw e;
   }
@@ -5919,13 +6158,241 @@ function dmArchiveImport(pairId){
     }});
 }
 
+const Y2K_IC = {"pc":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"4\" width=\"34\" height=\"26\" rx=\"2\" fill=\"#e8e4d4\" stroke=\"#7a7668\"/><rect x=\"10\" y=\"8\" width=\"26\" height=\"18\" fill=\"url(#y2bl)\"/><path d=\"M12 22l6-5 4 3 6-6 6 8z\" fill=\"#c070ff\" opacity=\".7\"/><rect x=\"10\" y=\"32\" width=\"30\" height=\"10\" rx=\"1\" fill=\"#e8e4d4\" stroke=\"#7a7668\"/><rect x=\"28\" y=\"36\" width=\"8\" height=\"2\" fill=\"#5a5a5a\"/><circle cx=\"14\" cy=\"37\" r=\"1.5\" fill=\"#2f9a1e\"/></svg>","folder":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M4 12h15l4 4h21v26H4z\" fill=\"url(#y2fy)\" stroke=\"#b07d12\"/><path d=\"M4 19h40l-3 23H4z\" fill=\"url(#y2fb)\" stroke=\"#c4901a\"/><path d=\"M6 21h36\" stroke=\"#fff\" stroke-opacity=\".7\"/></svg>","docs":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M4 12h15l4 4h21v26H4z\" fill=\"url(#y2fy)\" stroke=\"#b07d12\"/><rect x=\"14\" y=\"8\" width=\"22\" height=\"26\" fill=\"#fff\" stroke=\"#8a8a8a\" transform=\"rotate(8 25 20)\"/><g stroke=\"#5a8ad8\" transform=\"rotate(8 25 20)\"><line x1=\"17\" y1=\"14\" x2=\"33\" y2=\"14\"/><line x1=\"17\" y1=\"18\" x2=\"33\" y2=\"18\"/><line x1=\"17\" y1=\"22\" x2=\"30\" y2=\"22\"/></g><path d=\"M4 22h40l-3 20H4z\" fill=\"url(#y2fb)\" stroke=\"#c4901a\"/></svg>","trash":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 14h24l-3 30H15z\" fill=\"url(#y2gy)\" stroke=\"#5a6470\"/><rect x=\"9\" y=\"9\" width=\"30\" height=\"5\" rx=\"1\" fill=\"#c8ccd2\" stroke=\"#5a6470\"/><path d=\"M19 18v22M24 18v22M29 18v22\" stroke=\"#8a929c\"/><path d=\"M18 26l4-4 4 4M26 30l-4 4-4-4\" stroke=\"#2f9a1e\" stroke-width=\"2\" fill=\"none\"/></svg>","cpanel":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"6\" width=\"36\" height=\"36\" rx=\"3\" fill=\"url(#y2gy)\" stroke=\"#6a6a6a\"/><path d=\"M12 26l7 7 16-20\" fill=\"none\" stroke=\"#1a6fd6\" stroke-width=\"4\" stroke-linecap=\"round\"/><rect x=\"6\" y=\"6\" width=\"36\" height=\"8\" fill=\"#3a7ad8\" opacity=\".85\"/></svg>","palette":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M24 5a19 17 0 1 0 0 34c4 0 4-4 2-6s0-5 4-5h6a8 8 0 0 0 7-8C43 12 34 5 24 5z\" fill=\"#f4e4c0\" stroke=\"#8a6a3a\"/><circle cx=\"14\" cy=\"18\" r=\"3.5\" fill=\"#d4291a\"/><circle cx=\"22\" cy=\"12\" r=\"3.5\" fill=\"#1a6fd6\"/><circle cx=\"32\" cy=\"14\" r=\"3.5\" fill=\"#2f9a1e\"/><circle cx=\"12\" cy=\"28\" r=\"3.5\" fill=\"#f2b630\"/></svg>","up":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M4 14h15l4 4h21v24H4z\" fill=\"url(#y2fy)\" stroke=\"#b07d12\"/><path d=\"M4 20h40l-3 22H4z\" fill=\"url(#y2fb)\" stroke=\"#c4901a\"/><path d=\"M24 38V26M18 31l6-7 6 7\" stroke=\"#2f9a1e\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/></svg>","search":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"20\" cy=\"20\" r=\"12\" fill=\"#d6ecff\" stroke=\"#3a4a5a\" stroke-width=\"3\"/><path d=\"M16 14a8 8 0 0 1 8 0\" stroke=\"#fff\" stroke-width=\"2\" fill=\"none\"/><path d=\"M29 29l12 12\" stroke=\"#8a6a3a\" stroke-width=\"6\" stroke-linecap=\"round\"/></svg>","key":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"16\" cy=\"24\" r=\"10\" fill=\"url(#y2or)\" stroke=\"#8a5a10\"/><circle cx=\"14\" cy=\"24\" r=\"3\" fill=\"#fff\"/><path d=\"M25 24h18v6M37 24v5\" stroke=\"#8a5a10\" stroke-width=\"4\" fill=\"none\"/></svg>","power":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"3\" y=\"3\" width=\"42\" height=\"42\" rx=\"6\" fill=\"url(#y2rd)\" stroke=\"#8a1408\"/><path d=\"M16 16a12 12 0 1 0 16 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M24 10v14\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>","px_floppy":"<svg viewBox=\"0 0 11 11\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\"><rect x=\"0\" y=\"0\" width=\"10\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"1\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"1\" y=\"1\" width=\"1\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"2\" y=\"1\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"3\" y=\"1\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"4\" y=\"1\" width=\"2\" height=\"1\" fill=\"#d6dde8\"/><rect x=\"6\" y=\"1\" width=\"1\" height=\"1\" fill=\"#4a5568\"/><rect x=\"7\" y=\"1\" width=\"1\" height=\"1\" fill=\"#d6dde8\"/><rect x=\"8\" y=\"1\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"9\" y=\"1\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"10\" y=\"1\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"2\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"1\" y=\"2\" width=\"1\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"2\" y=\"2\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"3\" y=\"2\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"4\" y=\"2\" width=\"2\" height=\"1\" fill=\"#d6dde8\"/><rect x=\"6\" y=\"2\" width=\"1\" height=\"1\" fill=\"#4a5568\"/><rect x=\"7\" y=\"2\" width=\"1\" height=\"1\" fill=\"#d6dde8\"/><rect x=\"8\" y=\"2\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"9\" y=\"2\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"10\" y=\"2\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"3\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"1\" y=\"3\" width=\"1\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"2\" y=\"3\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"3\" y=\"3\" width=\"6\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"9\" y=\"3\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"10\" y=\"3\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"4\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"1\" y=\"4\" width=\"1\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"2\" y=\"4\" width=\"8\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"10\" y=\"4\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"5\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"1\" y=\"5\" width=\"1\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"2\" y=\"5\" width=\"7\" height=\"1\" fill=\"#ffffff\"/><rect x=\"9\" y=\"5\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"10\" y=\"5\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"6\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"1\" y=\"6\" width=\"1\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"2\" y=\"6\" width=\"7\" height=\"1\" fill=\"#ffffff\"/><rect x=\"9\" y=\"6\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"10\" y=\"6\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"7\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"1\" y=\"7\" width=\"1\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"2\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"3\" y=\"7\" width=\"5\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"8\" y=\"7\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"9\" y=\"7\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"10\" y=\"7\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"8\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"1\" y=\"8\" width=\"1\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"2\" y=\"8\" width=\"7\" height=\"1\" fill=\"#ffffff\"/><rect x=\"9\" y=\"8\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"9\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"1\" y=\"9\" width=\"1\" height=\"1\" fill=\"#8fc3ff\"/><rect x=\"2\" y=\"9\" width=\"7\" height=\"1\" fill=\"#ffffff\"/><rect x=\"9\" y=\"9\" width=\"1\" height=\"1\" fill=\"#2d6ef0\"/><rect x=\"10\" y=\"9\" width=\"1\" height=\"1\" fill=\"#1a1a2e\"/><rect x=\"0\" y=\"10\" width=\"11\" height=\"1\" fill=\"#1a1a2e\"/></svg>","star":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M24 3l6 14 15 1-11 10 4 15-14-8-14 8 4-15L3 18l15-1z\" fill=\"#111\" stroke=\"#fff\" stroke-width=\"2\"/></svg>","doc":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10 4h21l9 9v31H10z\" fill=\"#fff\" stroke=\"#6a6a6a\"/><path d=\"M31 4v9h9\" fill=\"#e4e4e4\" stroke=\"#6a6a6a\"/><g stroke=\"#9aa6b8\"><line x1=\"14\" y1=\"18\" x2=\"36\" y2=\"18\"/><line x1=\"14\" y1=\"23\" x2=\"36\" y2=\"23\"/><line x1=\"14\" y1=\"28\" x2=\"36\" y2=\"28\"/><line x1=\"14\" y1=\"33\" x2=\"30\" y2=\"33\"/></g><path d=\"M14 38h10\" stroke=\"#ff7ac8\" stroke-width=\"2\"/></svg>","mail":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"26\" rx=\"2\" fill=\"#fff\" stroke=\"#6a6a6a\"/><path d=\"M5 13l19 14 19-14\" fill=\"none\" stroke=\"#6a6a6a\" stroke-width=\"1.4\"/><circle cx=\"37\" cy=\"13\" r=\"7\" fill=\"url(#y2rd)\" stroke=\"#fff\" stroke-width=\"1.5\"/></svg>","cd":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"cdg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#e8e8f8\"/><stop offset=\".3\" stop-color=\"#ff9ad8\"/><stop offset=\".5\" stop-color=\"#9ad8ff\"/><stop offset=\".7\" stop-color=\"#d8ff9a\"/><stop offset=\"1\" stop-color=\"#e8e8f8\"/></linearGradient></defs><circle cx=\"24\" cy=\"24\" r=\"20\" fill=\"url(#cdg)\" stroke=\"#8a8aa8\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"#fff\" stroke=\"#8a8aa8\"/><circle cx=\"24\" cy=\"24\" r=\"2.5\" fill=\"#d8d8e8\"/></svg>","desktop":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"8\" width=\"40\" height=\"28\" rx=\"2\" fill=\"url(#y2bl)\" stroke=\"#0e4aa8\"/><path d=\"M4 30l12-10 10 8 8-6 10 8v6H4z\" fill=\"#2f9a1e\"/><rect x=\"18\" y=\"36\" width=\"12\" height=\"4\" fill=\"#9aa0a6\"/><rect x=\"12\" y=\"40\" width=\"24\" height=\"3\" fill=\"#7a8088\"/></svg>","help":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"24\" cy=\"24\" r=\"19\" fill=\"url(#y2bl)\" stroke=\"#0e4aa8\"/><path d=\"M24 7a17 12 0 0 1 14 7\" stroke=\"#fff\" stroke-opacity=\".5\" stroke-width=\"3\" fill=\"none\"/><text x=\"24\" y=\"32\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-weight=\"bold\" font-size=\"22\" fill=\"#fff\">?</text></svg>","pics":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M4 12h15l4 4h21v26H4z\" fill=\"url(#y2fy)\" stroke=\"#b07d12\"/><rect x=\"13\" y=\"8\" width=\"24\" height=\"20\" fill=\"#fff\" stroke=\"#8a8a8a\" transform=\"rotate(-8 25 18)\"/><rect x=\"15\" y=\"10\" width=\"20\" height=\"13\" fill=\"#7ab0e0\" transform=\"rotate(-8 25 18)\"/><path d=\"M16 21l6-6 5 4 4-3 4 5z\" fill=\"#3a8a2a\" transform=\"rotate(-8 25 18)\"/><path d=\"M4 22h40l-3 20H4z\" fill=\"url(#y2fb)\" stroke=\"#c4901a\"/></svg>","notes":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10 4h21l9 9v31H10z\" fill=\"#fff\" stroke=\"#6a6a6a\"/><path d=\"M31 4v9h9\" fill=\"#e4e4e4\" stroke=\"#6a6a6a\"/><rect x=\"10\" y=\"4\" width=\"21\" height=\"5\" fill=\"#5a8ad8\"/><g stroke=\"#8aa6d8\"><line x1=\"14\" y1=\"18\" x2=\"36\" y2=\"18\"/><line x1=\"14\" y1=\"24\" x2=\"36\" y2=\"24\"/><line x1=\"14\" y1=\"30\" x2=\"36\" y2=\"30\"/><line x1=\"14\" y1=\"36\" x2=\"30\" y2=\"36\"/></g></svg>","cal":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"9\" width=\"32\" height=\"32\" rx=\"2\" fill=\"#fff\" stroke=\"#4a5a78\"/><rect x=\"5\" y=\"9\" width=\"32\" height=\"8\" fill=\"url(#y2bl)\" stroke=\"#4a5a78\"/><g fill=\"#9aa6b8\"><rect x=\"9\" y=\"21\" width=\"4\" height=\"4\"/><rect x=\"16\" y=\"21\" width=\"4\" height=\"4\"/><rect x=\"23\" y=\"21\" width=\"4\" height=\"4\"/><rect x=\"9\" y=\"28\" width=\"4\" height=\"4\"/><rect x=\"16\" y=\"28\" width=\"4\" height=\"4\"/><rect x=\"9\" y=\"35\" width=\"4\" height=\"3\"/></g><rect x=\"23\" y=\"28\" width=\"4\" height=\"4\" fill=\"#e0392b\"/><path d=\"M12 5v7M30 5v7\" stroke=\"#4a5a78\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"35\" cy=\"35\" r=\"10\" fill=\"#fff\" stroke=\"#2a6a5a\" stroke-width=\"2\"/><path d=\"M35 29v6l4 3\" stroke=\"#00806f\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/></svg>","people":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"17\" cy=\"14\" r=\"7\" fill=\"url(#y2bl)\"/><path d=\"M5 40a12 13 0 0 1 24 0z\" fill=\"url(#y2bl)\"/><circle cx=\"31\" cy=\"17\" r=\"7\" fill=\"url(#y2rd)\"/><path d=\"M19 42a12 13 0 0 1 24 0z\" fill=\"url(#y2rd)\"/><path d=\"M26 4a8 6 0 0 1 14 0\" fill=\"#222\"/></svg>","back":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"24\" cy=\"24\" r=\"18\" fill=\"url(#y2gr)\" stroke=\"#1a6a10\"/><path d=\"M28 14l-10 10 10 10\" stroke=\"#fff\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","fwd":"<svg viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"24\" cy=\"24\" r=\"18\" fill=\"url(#y2gr)\" stroke=\"#1a6a10\"/><path d=\"M20 14l10 10-10 10\" stroke=\"#fff\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"};
+const Y2K_DEFS = "<defs><linearGradient id=\"y2fy\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffe9a0\"/><stop offset=\"1\" stop-color=\"#f2b630\"/></linearGradient><linearGradient id=\"y2fb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff4c8\"/><stop offset=\"1\" stop-color=\"#f7c948\"/></linearGradient><linearGradient id=\"y2bl\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8fd0ff\"/><stop offset=\"1\" stop-color=\"#1a6fd6\"/></linearGradient><linearGradient id=\"y2rd\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff8a6a\"/><stop offset=\"1\" stop-color=\"#c9230f\"/></linearGradient><linearGradient id=\"y2gr\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#9fe28a\"/><stop offset=\"1\" stop-color=\"#2f9a1e\"/></linearGradient><linearGradient id=\"y2gy\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f4f4f4\"/><stop offset=\"1\" stop-color=\"#b9bfc6\"/></linearGradient><linearGradient id=\"y2dk\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#5a6470\"/><stop offset=\"1\" stop-color=\"#1f252c\"/></linearGradient><linearGradient id=\"y2or\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffd27a\"/><stop offset=\"1\" stop-color=\"#e88a10\"/></linearGradient></defs>";
+/* ---------- Y2K desktop ---------- */
+const Y2K_AVATAR = 'data:image/png;base64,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';
+const yic = (n, cls) => `<i class="x-ic${cls ? ' ' + cls : ''}" aria-hidden="true">${Y2K_IC[n] || Y2K_IC.doc}</i>`;
+const yls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch(e){ return null; } };
+const Y2K = {min:false, max: yls('y2k-max') === '1', start:false, sel:null, back:[], fwd:[], nav:false, safe:false, clockT:null};
+const Y2K_DEF = {ui:'y2k', color:'#3a6ea5', bgImage:'', fit:'cover', avatar:'', name:'', font:'pixel'};
+const y2kCfg = () => ({...Y2K_DEF, ...((S.site && S.site.y2k) || {})});
+const y2kOn = () => y2kCfg().ui !== 'classic';
+const y2kTouch = () => window.matchMedia && matchMedia('(pointer:coarse)').matches;
+function y2kSiteTitle(){ return S.site.title || DEFAULT_SITE.title; }
+function y2kApply(locked){
+  const h = document.documentElement, on = y2kOn(), c = y2kCfg();
+  h.classList.toggle('y2k', on);
+  if (on){ h.dataset.theme = 'light'; h.dataset.y2kTheme = '1'; } else if (h.dataset.y2kTheme){ delete h.dataset.theme; delete h.dataset.y2kTheme; }
+  if (!on){ const r = $('#y2k-root'); if (r) r.innerHTML = ''; stopY2kClock(); return; }
+  h.classList.toggle('y2k-read', c.font === 'read');
+  h.classList.toggle('y2k-locked', !!locked);
+  h.classList.toggle('y2k-max', Y2K.max);
+  h.classList.toggle('y2k-min', Y2K.min && !locked);
+  h.style.setProperty('--x-desk', safeColor(c.color) || Y2K_DEF.color);
+  if (!locked) y2kWindow();
+  y2kDesk(locked);
+}
+function y2kWindow(){
+  const p = S.route.view === 'pair' ? S.pairs[S.route.pairId] : null;
+  const title = p ? pairTitle(p) : y2kSiteTitle();
+  try { document.title = title + (p ? ' - ' + y2kSiteTitle() : ''); } catch(e){}
+  $('#y2k-tb').innerHTML = `${yic(p ? 'folder' : 'pc')}<span class="xw-title">${esc(title)}</span><span class="xw-btns"><button type="button" class="mn" data-y2k="min" aria-label="최소화" title="최소화"></button><button type="button" class="mx" data-y2k="max" aria-label="${Y2K.max ? '이전 크기로' : '최대화'}" title="${Y2K.max ? '이전 크기로' : '최대화'}"></button><button type="button" class="cl" data-y2k="close" aria-label="닫기" title="${p ? '닫고 내 기록함으로' : '닫기'}"></button></span>`;
+  let n = 0;
+  if (p) n = itemsOf(S.route.pairId).filter(it => !isSubPart(it)).length; else n = Object.keys(S.pairs).length;
+  $('#y2k-st').innerHTML = `<span>${p ? `개체 ${n}개` : `페어 ${n}개`}</span><span>${yic('star')}${esc(y2kSiteTitle())}</span><span>${yic('pc')}내 컴퓨터</span>`;
+}
+function y2kTop(){
+  const p = S.route.view === 'pair' ? S.pairs[S.route.pairId] : null;
+  const lockLbl = disguiseOn() ? '숨기기' : '잠그기';
+  $('#topbar').innerHTML = `<div class="x-tools">
+      <button type="button" class="x-tool" data-y2k="back" ${Y2K.back.length ? '' : 'disabled'} title="뒤로"><span class="x-round">◀</span><span class="xl">뒤로</span></button>
+      <button type="button" class="x-tool" data-y2k="fwd" ${Y2K.fwd.length ? '' : 'disabled'} title="앞으로"><span class="x-round">▶</span></button>
+      <button type="button" class="x-tool" data-act="home" ${p ? '' : 'disabled'} title="위로 (내 기록함)">${yic('up')}</button>
+      <span class="x-sep"></span>
+      <button type="button" class="x-tool" data-y2k="search" title="검색">${yic('search')}<span class="xl">검색</span></button>
+      ${p && S.canWrite ? `<button type="button" class="x-tool" data-act="customize" title="레이아웃 꾸미기">${yic('palette')}<span class="xl">꾸미기</span></button>` : ''}
+      <button type="button" class="x-tool" data-act="settings" title="설정과 백업">${yic('cpanel')}<span class="xl">설정</span></button>
+      ${lockOf() ? `<button type="button" class="x-tool" data-act="lock-now" title="${disguiseOn() ? '계산기로 숨기기' : '지금 잠그기'}">${yic('key')}<span class="xl">${lockLbl}</span></button>` : ''}
+      ${ghTopHTML()}
+    </div>
+    <div class="x-addr"><span class="xa-l">주소(<u>D</u>)</span><span class="x-addr-f">${yic(p ? 'folder' : 'pc')}<span>C:\\${esc(y2kSiteTitle())}${p ? '\\' + esc(pairTitle(p)) : ''}</span></span><button type="button" class="x-go" data-act="home"><b>➜</b>이동</button></div>`;
+}
+function y2kDesk(locked){
+  const root = $('#y2k-root'); if (!root) return;
+  const c = y2kCfg();
+  const pairs = locked ? [] : sortedPairs().map(([id, pp]) => ({...pp, id}));
+  const icons = locked ? [] : [
+    {k:'home', ic:'pc', name:'내 기록함'},
+    ...pairs.slice(0, 14).map(p => ({k:'pair:' + p.id, ic:'folder', name:pairTitle(p)})),
+    ...(S.canWrite ? [{k:'trash', ic:'trash', name:'휴지통'}] : []),
+    {k:'settings', ic:'cpanel', name:'제어판'},
+  ];
+  const overlay = $('#rd-root').innerHTML ? {ic:'doc', t:'글 읽기'} : DMV ? {ic:'mail', t:'DM'} : TV ? {ic:'star', t:'트윗 보기'} : $('#lb-root').innerHTML ? {ic:'pics', t:'사진 보기'} : null;
+  const p = S.route.view === 'pair' ? S.pairs[S.route.pairId] : null;
+  const name = c.name || (S.site.me && S.site.me.name) || y2kSiteTitle();
+  const recent = pairs.slice(0, 8);
+  root.innerHTML = `<div class="x-wall fit-${esc(c.fit)}">${c.bgImage ? `<img alt="" src="${esc(imgSrc(c.bgImage))}">` : ''}</div>
+    <div class="x-icons" role="list" aria-label="바탕 화면">${icons.map(o => `<button type="button" class="x-dico ${Y2K.sel === o.k ? 'sel' : ''}" role="listitem" data-y2k-ico="${esc(o.k)}">${yic(o.ic)}<span>${esc(o.name)}</span></button>`).join('')}</div>
+    <div class="x-start ${Y2K.start && !locked ? 'open' : ''}" id="x-start" role="menu" aria-label="시작 메뉴">
+      <div class="x-start-h"><img class="x-avatar" alt="" src="${esc(c.avatar ? imgSrc(c.avatar) : Y2K_AVATAR)}"><span>${esc(name)}</span></div>
+      <div class="x-start-b">
+        <div class="x-start-l">
+          ${recent.length ? recent.map(rp => `<button type="button" class="x-si" data-y2k-go="pair:${esc(rp.id)}">${yic('folder')}<span><b>${esc(pairTitle(rp))}</b><small>기록 ${itemsOf(rp.id).filter(it => !isSubPart(it)).length}개</small></span></button>`).join('') : `<div class="x-si"><span><small>아직 페어가 없어요</small></span></div>`}
+          ${S.canWrite ? `<div class="x-ssp"></div><button type="button" class="x-si" data-y2k-go="new-pair">${yic('star')}<span><b>새 페어 만들기</b></span></button>` : ''}
+          <div class="x-ssp"></div>
+          <button type="button" class="x-all" data-y2k-go="home">모든 페어 <em>▶</em></button>
+        </div>
+        <div class="x-start-r">
+          <button type="button" class="x-si" data-y2k-go="home">${yic('pc')}<span>내 기록함</span></button>
+          ${p ? `<button type="button" class="x-si" data-y2k-go="pair:${esc(p.id)}">${yic('folder')}<span>${esc(pairTitle(p))}</span></button>` : ''}
+          ${S.canWrite ? `<button type="button" class="x-si" data-y2k-go="trash">${yic('trash')}<span>휴지통</span></button>` : ''}
+          <div class="x-ssp"></div>
+          <button type="button" class="x-si" data-y2k-go="settings">${yic('cpanel')}<span>설정 및 백업</span></button>
+          ${S.canWrite ? `<button type="button" class="x-si" data-y2k-go="look">${yic('palette')}<span>바탕 화면 꾸미기</span></button>` : ''}
+          ${p && S.canWrite ? `<button type="button" class="x-si" data-y2k-go="customize">${yic('docs')}<span>이 페어 꾸미기</span></button>` : ''}
+          <div class="x-ssp"></div>
+          <button type="button" class="x-si" data-y2k-go="classic">${yic('desktop')}<span>기본 화면으로 보기</span></button>
+        </div>
+      </div>
+      <div class="x-start-f">${lockOf() ? `<button type="button" data-y2k-go="lock">${yic('key')}로그오프(<u>L</u>)</button>` : ''}<button type="button" data-y2k-go="off">${yic('power')}끄기(<u>U</u>)</button></div>
+    </div>
+    <div class="x-task">
+      <button type="button" class="x-startbtn ${Y2K.start ? 'on' : ''}" data-y2k="start" aria-expanded="${Y2K.start}" aria-controls="x-start">${yic('px_floppy')}<span>시작</span></button>
+      <div class="x-ql"><button type="button" data-y2k="desktop" title="바탕 화면 보기">${yic('desktop')}</button><button type="button" data-y2k-go="home" title="내 기록함">${yic('pc')}</button></div>
+      <div class="x-tbtns">${locked ? '' : `<button type="button" class="x-tbtn ${!Y2K.min && !overlay ? 'act' : ''}" data-y2k="task">${yic(p ? 'folder' : 'pc')}<span>${esc(p ? pairTitle(p) : y2kSiteTitle())}</span></button>${overlay ? `<button type="button" class="x-tbtn act" data-y2k="task-ov">${yic(overlay.ic)}<span>${esc(overlay.t)}</span></button>` : ''}`}</div>
+      <div class="x-tray"><button type="button" class="x-clock" title="">${y2kClock()}</button></div>
+    </div>
+    <div class="x-safe ${Y2K.safe ? 'open' : ''}" data-y2k="wake"><p>이제 기록함을 꺼도 안전합니다.</p><small>아무 곳이나 누르면 다시 켜집니다.</small></div>`;
+  startY2kClock();
+}
+function y2kClock(){ const d = new Date(); const h = d.getHours(); return `${h < 12 ? '오전' : '오후'} ${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')}`; }
+function startY2kClock(){
+  if (Y2K.clockT) return;
+  const tick = () => { const el = $('#y2k-root .x-clock'); if (el){ el.textContent = y2kClock(); const d = new Date(); el.title = `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일`; } };
+  tick(); Y2K.clockT = setInterval(tick, 15000);
+}
+function stopY2kClock(){ if (Y2K.clockT){ clearInterval(Y2K.clockT); Y2K.clockT = null; } }
+function y2kRefreshTasks(){ if (y2kOn() && !calcActive() && S.mode !== 'loading') y2kDesk(isLocked()); }
+function y2kNavPush(from, to){
+  if (Y2K.nav || !from) return;
+  if (from.view === to.view && from.pairId === to.pairId) return;
+  Y2K.back.push({view:from.view, pairId:from.pairId}); if (Y2K.back.length > 30) Y2K.back.shift(); Y2K.fwd = [];
+}
+function y2kGoRoute(r){ if (r.view === 'pair' && !S.pairs[r.pairId]) r = {view:'home', pairId:null}; Y2K.nav = true; try { go(r); } finally { Y2K.nav = false; } }
+function y2kScrollTop(){ const v = $('#view'); if (v) v.scrollTop = 0; }
+async function y2kSave(patch){
+  const site = {...clone(S.site), y2k: {...y2kCfg(), ...patch}};
+  await put('site', 'main', site);
+}
+function y2kOpen(k){
+  Y2K.start = false; Y2K.min = false; Y2K.sel = null;
+  if (k === 'home') return go({view:'home', pairId:null});
+  if (k.startsWith('pair:')) return go({view:'pair', pairId:k.slice(5)});
+  if (k === 'trash') { render(); return openTrash(); }
+  if (k === 'settings') { render(); return settings(); }
+  if (k === 'look') { render(); return y2kLook(); }
+  if (k === 'customize') { render(); const b = document.querySelector('[data-act="customize"]'); if (b) b.click(); return; }
+  if (k === 'new-pair') { render(); return pairForm(null); }
+  if (k === 'lock') { render(); return lockNow(); }
+  if (k === 'classic') { render(); return y2kSave({ui:'classic'}).then(() => toast('기본 화면으로 바꿨어요. 설정 › 화면 스타일에서 다시 Y2K로 돌릴 수 있어요.')).catch(e => toast(errText(e))); }
+  if (k === 'off') { Y2K.safe = true; return render(); }
+  render();
+}
+document.addEventListener('click', e => {
+  if (!y2kOn()) return;
+  const t = e.target;
+  const go2 = t.closest('[data-y2k-go]');
+  if (go2){ y2kOpen(go2.dataset.y2kGo); return; }
+  const ico = t.closest('[data-y2k-ico]');
+  if (ico){
+    const k = ico.dataset.y2kIco;
+    if (y2kTouch() || e.detail >= 2){ y2kOpen(k); return; }
+    Y2K.sel = k; Y2K.start = false; $$('#y2k-root .x-dico').forEach(b => b.classList.toggle('sel', b === ico)); $('#x-start') && $('#x-start').classList.remove('open'); const sb = $('#y2k-root .x-startbtn'); if (sb) sb.classList.remove('on');
+    return;
+  }
+  const b = t.closest('[data-y2k]');
+  const a = b ? b.dataset.y2k : null;
+  if (a !== 'start' && Y2K.start && !t.closest('#x-start')){ Y2K.start = false; const m = $('#x-start'); if (m) m.classList.remove('open'); const sb = $('#y2k-root .x-startbtn'); if (sb){ sb.classList.remove('on'); sb.setAttribute('aria-expanded', 'false'); } }
+  if (!a){ if (Y2K.sel && t.closest('.x-wall, .x-icons')){ Y2K.sel = null; $$('#y2k-root .x-dico.sel').forEach(x => x.classList.remove('sel')); } return; }
+  switch (a){
+    case 'start': { if (isLocked()) break; Y2K.start = !Y2K.start; const m = $('#x-start'); if (m) m.classList.toggle('open', Y2K.start); b.classList.toggle('on', Y2K.start); b.setAttribute('aria-expanded', String(Y2K.start)); break; }
+    case 'min': Y2K.min = true; render(); break;
+    case 'max': Y2K.max = !Y2K.max; yls('y2k-max', Y2K.max ? '1' : null); render(); break;
+    case 'close': if (S.route.view === 'pair') go({view:'home', pairId:null}); else { Y2K.min = true; render(); } break;
+    case 'task': if (TV) closeTV(); else if (DMV) closeDM(); else { Y2K.min = !Y2K.min; render(); } break;
+    case 'desktop': Y2K.min = true; if (TV) closeTV(); if (DMV) closeDM(); render(); break;
+    case 'back': { const r = Y2K.back.pop(); if (!r) break; Y2K.fwd.push({view:S.route.view, pairId:S.route.pairId}); y2kGoRoute(r); break; }
+    case 'fwd': { const r = Y2K.fwd.pop(); if (!r) break; Y2K.back.push({view:S.route.view, pairId:S.route.pairId}); y2kGoRoute(r); break; }
+    case 'search': { const s = $('#view .search input'); if (s){ s.scrollIntoView({block:'center'}); s.focus(); } else toast('이 화면에는 검색 칸이 없어요.'); break; }
+    case 'wake': Y2K.safe = false; render(); break;
+  }
+});
+document.addEventListener('keydown', e => {
+  if (!y2kOn()) return;
+  if (e.key === 'Escape' && Y2K.start){ Y2K.start = false; const m = $('#x-start'); if (m) m.classList.remove('open'); const sb = $('#y2k-root .x-startbtn'); if (sb){ sb.classList.remove('on'); sb.focus(); } }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('[data-y2k-ico]')){ e.preventDefault(); y2kOpen(e.target.closest('[data-y2k-ico]').dataset.y2kIco); }
+});
+try { ['rd-root', 'dm-root', 'tv-root', 'lb-root'].forEach(id => { const el = document.getElementById(id); if (el) new MutationObserver(() => y2kRefreshTasks()).observe(el, {childList:true}); }); } catch(e){}
+
+function y2kSettingsHTML(){
+  if (!S.canWrite) return '';
+  const on = y2kOn();
+  return `<div class="section-h">화면 스타일</div>
+    <div class="seg" id="y2k-ui"><button type="button" data-v="y2k" class="${on ? 'on' : ''}">Y2K 데스크톱</button><button type="button" data-v="classic" class="${on ? '' : 'on'}">기본 화면</button></div>
+    ${on ? `<div><button type="button" class="btn small" id="y2k-look">${I.brush}바탕 화면 꾸미기</button></div>` : ''}`;
+}
+function y2kSettingsMount(root){
+  const seg = $('#y2k-ui', root); if (!seg) return;
+  seg.addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return; try { await y2kSave({ui:b.dataset.v}); closeModal(); settings(); } catch(er){ toast(errText(er)); } });
+  const lk = $('#y2k-look', root); if (lk) lk.onclick = () => y2kLook();
+}
+function y2kLook(){
+  const c = y2kCfg(); const st = {bg:c.bgImage, av:c.avatar, bgFile:null, avFile:null};
+  const prev = (ref, file, def) => file ? URL.createObjectURL(file) : ref ? imgSrc(ref) : def;
+  openModal({title:'디스플레이 등록 정보', body:`
+    <div class="field"><span class="flabel">바탕 화면 그림</span><div class="imgpick"><div class="prev" id="y-bgprev"></div>
+      <label class="btn small" for="y-bg">${I.up}그림 고르기</label><input type="file" id="y-bg" class="sr" accept="image/*"><button type="button" class="btn small" id="y-bgx">그림 빼기</button></div>
+      <span class="hint">비워 두면 아래 색 한 가지로 칠해요.</span></div>
+    <div class="field"><span class="flabel">그림 맞춤</span><div class="seg" id="y-fit">${[['cover','화면 꽉 채우기'],['contain','화면에 맞춤'],['center','가운데 (원래 크기)']].map(([v, l]) => `<button type="button" data-v="${v}" class="${c.fit === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>
+    <div class="field"><label for="y-color">바탕 화면 색</label><div style="display:flex;gap:8px;align-items:center"><input type="color" id="y-color" class="colorin" value="${esc(safeColor(c.color) || Y2K_DEF.color)}"><button type="button" class="btn small" id="y-color0">기본 색 (#3a6ea5)</button></div></div>
+    <div class="row2">
+      <div class="field"><span class="flabel">시작 메뉴 사진</span><div class="imgpick"><div class="prev" id="y-avprev" style="width:56px;aspect-ratio:1"></div>
+        <label class="btn small" for="y-av">${I.up}사진 고르기</label><input type="file" id="y-av" class="sr" accept="image/*"><button type="button" class="btn small" id="y-avx">기본 사진</button></div></div>
+      <div class="field"><label for="y-name">시작 메뉴 이름</label><input type="text" id="y-name" value="${esc(c.name)}" placeholder="${esc((S.site.me && S.site.me.name) || y2kSiteTitle())}"></div>
+    </div>
+    <div class="field"><span class="flabel">글자</span><div class="seg" id="y-font"><button type="button" data-v="pixel" class="${c.font !== 'read' ? 'on' : ''}">도트 글꼴 (갈무리)</button><button type="button" data-v="read" class="${c.font === 'read' ? 'on' : ''}">본문은 읽기 쉬운 글꼴</button></div>
+      <span class="hint">페어마다 꾸미기에서 고른 글꼴은 그대로 써요.</span></div>`,
+    foot:`<button class="btn" data-m="cancel">취소</button><button class="btn primary" id="y-ok">확인</button>`,
+    onMount(root){
+      const draw = () => {
+        $('#y-bgprev', root).style.background = (st.bgFile || st.bg) ? `url("${prev(st.bg, st.bgFile, '')}") center/cover, ${$('#y-color', root).value}` : $('#y-color', root).value;
+        $('#y-avprev', root).style.background = `url("${prev(st.av, st.avFile, Y2K_AVATAR)}") center/cover`;
+      };
+      const segs = (id) => $(id, root).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$(id + ' button', root).forEach(x => x.classList.toggle('on', x === b)); });
+      segs('#y-fit'); segs('#y-font');
+      $('#y-bg', root).onchange = e => { const f = e.target.files[0]; if (f){ st.bgFile = f; draw(); } };
+      $('#y-av', root).onchange = e => { const f = e.target.files[0]; if (f){ st.avFile = f; draw(); } };
+      $('#y-bgx', root).onclick = () => { st.bg = ''; st.bgFile = null; draw(); };
+      $('#y-avx', root).onclick = () => { st.av = ''; st.avFile = null; draw(); };
+      $('#y-color', root).oninput = draw;
+      $('#y-color0', root).onclick = () => { $('#y-color', root).value = Y2K_DEF.color; draw(); };
+      $('[data-m=cancel]', root).onclick = () => closeModal();
+      draw();
+      $('#y-ok', root).onclick = async (ev) => {
+        const btn = ev.currentTarget;
+        try {
+          setBusy(btn, '저장 중…');
+          const old = y2kCfg();
+          const bgImage = st.bgFile ? await uploadFile(st.bgFile) : st.bg;
+          const avatar = st.avFile ? await uploadFile(st.avFile) : st.av;
+          await y2kSave({bgImage, avatar, color:$('#y-color', root).value, fit:($('#y-fit .on', root) || {}).dataset?.v || 'cover', font:($('#y-font .on', root) || {}).dataset?.v || 'pixel', name:$('#y-name', root).value.trim()});
+          const gone = [old.bgImage, old.avatar].filter(r => r && r !== bgImage && r !== avatar);
+          if (gone.length) try { await dropAssets(gone); } catch(e){}
+          setBusy(btn); closeModal(); toast('바탕 화면을 바꿨어요.');
+        } catch(e){ setBusy(btn); toast(errText(e)); }
+      };
+    }});
+}
+
 /* ---------- navigation & events ---------- */
 function go(route){
+  y2kNavPush(S.route, route);
   S.route = route; S.addMenu = false; if (typeof MX !== 'undefined') MX.hidden = false;
   if (route.view === 'pair'){ S.tlView = null; S.tlOpen.clear(); S.tab = 'all'; S.q = ''; S.tag = null; S.favOnly = false; S.photoFolder = null; S.photoWall = false; S.auSel = null; S.auFilter = null; S.seriesSel = null; S.hlAll = false; }
   S.reorder = null; S.sel.on = false; S.sel.ids.clear(); S.calDay = null; if (TV) closeTV(); if (DMV) closeDM();
   try { history.replaceState(null, '', route.view === 'pair' ? '#p-' + route.pairId : location.pathname + location.search); } catch(e){}
-  render(); window.scrollTo(0, 0);
+  render(); window.scrollTo(0, 0); y2kScrollTop();
 }
 function openItem(id){
   const it = S.items[id]; if (!it) return;

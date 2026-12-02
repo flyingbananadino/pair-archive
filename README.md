@@ -2,15 +2,16 @@
 
 자컾·페어 기록을 페어별로 모아 두는 개인 백업 사이트예요. 파일 하나(`index.html`)로 돌아가고, 서버가 필요 없어요.
 
-A single-file personal archive for original-character pairs: photos, tweets, writing, and checklists, organized per pair. Records can be synced to a **private** GitHub repository.
+A single-file personal archive for original-character pairs: photos, tweets, writing, and Twitter DMs, organized per pair. Records can be synced to a **private** GitHub repository.
 
 ## 기능
 
-- **페어별 보기**: 페어마다 타임라인, 사진, 트윗, 글, 체크리스트, 프로필 탭
-- **사진**: 카테고리 폴더로 분류, 컴퓨터 폴더째 올리기, 사진마다 설명, 낱장 모아보기
-- **트윗**: 글만 트윗 모양으로 보관, 답글·인용·타래 지원, 여러 개 한꺼번에 붙여넣기
+- **페어별 보기**: 페어마다 타임라인, 사진, 트윗, 글, DM, AU, 달력, 프로필 탭
+- **사진·동영상**: 카테고리 폴더로 분류, 컴퓨터 폴더째 올리기, 사진마다 설명, 낱장 모아보기, 동영상(MP4·WebM·MOV)도 함께 넣고 바로 재생
+- **트윗**: 글만 트윗 모양으로 보관, 답글·인용·타래 지원, 여러 개 한꺼번에 붙여넣기 (사진·동영상 첨부)
 - **글**: AO3 HTML·EPUB, PDF, Word(.docx), TXT를 넣으면 같은 읽기 양식으로 정리. AO3 글은 팬덤·커플링·등급·요약·작가 노트·챕터·기울임까지 그대로, 연재 중인 글은 다시 넣으면 업데이트. 목차, 읽기 설정, 이어 읽기, TXT로 받기
-- **체크리스트**: 구글 시트에서 복사해 붙여 넣으면 색·합친 칸·체크박스 그대로 표시, .xlsx/.csv 올리기, 시트 링크 첨부
+- **DM**: 트위터 DM을 직접 옮겨 적어 말풍선 모양으로 보관. 보낸 사람·시각, 사진·동영상, 답장, 공유한 게시물, 반응까지 넣을 수 있고 단체 DM 지원. "이름: 메시지" 대화 붙여넣기, 대화 안 검색, 날짜로 이동
+- **Y2K 데스크톱 화면**: 2000년대 PC 바탕 화면 모양. 창(최소화·최대화·닫기), 뒤로·앞으로, 주소 표시줄, 바탕 화면 아이콘(페어 폴더·휴지통·제어판), 시작 메뉴, 작업 표시줄과 시계, 바탕 화면 그림·색·시작 메뉴 사진 바꾸기, 도트 글꼴(갈무리). 설정 › 화면 스타일에서 기본 화면으로 바꿀 수 있음
 - **꾸미기**: 페어마다 글꼴(내 글꼴 올리기 포함), 색, 머리 띠 무늬, 커버 이미지 크기·위치, 배경 무늬, 카드·탭 모양, 프리셋, CSS 직접 넣기
 - **음악**: 페어마다 재생 목록(mp3·m4a·ogg·wav·flac 파일, 유튜브 링크), 작은 플레이어, 반복·섞어 듣기, 페어에 들어오면 자동 재생
 - **AU**: 페어마다 AU(세계관)를 만들고 설정 메모를 적어 두고, 기록을 AU별로 모아 보기
@@ -26,7 +27,7 @@ A single-file personal archive for original-character pairs: photos, tweets, wri
 - **가리기**: 스포일러·민감한 내용은 목록에서 가려 두고 눌러야 보이기
 - **태그 고르기**: 이미 쓴 태그를 드롭다운에서 골라 넣기
 - **GitHub에 저장**: 기록과 사진을 비공개 저장소에 저장하고 다른 기기에서 불러오기, 자동 저장
-- **그 밖에**: 통합 검색, 태그, 즐겨찾기, 디데이, 지난 오늘, 전체 백업 .zip
+- **그 밖에**: 통합 검색, 태그, 즐겨찾기, 디데이, 전체 백업 .zip
 
 ## 저장소 두 개로 쓰기 (추천)
 
@@ -72,4 +73,5 @@ A single-file personal archive for original-character pairs: photos, tweets, wri
 - [JSZip](https://stuk.github.io/jszip/): 백업 .zip 만들기
 - [SheetJS](https://sheetjs.com/): .xlsx 시트 읽기
 - [mammoth](https://github.com/mwilliamson/mammoth.js): Word(.docx) 글 읽기
+- [Galmuri](https://github.com/quiple/galmuri) (SIL OFL 1.1): Y2K 화면 도트 글꼴
 - Google Fonts: Hahmlet, IBM Plex Sans KR, Gowun Dodum, Nanum Myeongjo, Gaegu, Jua
